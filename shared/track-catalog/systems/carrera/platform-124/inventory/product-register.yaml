@@ -759,6 +759,110 @@ records:
     identity_status: listed_in_catalogue
     lifecycle: unknown
 
+  - article_number: "30368"
+    exact_shop_article_number: "20030368"
+    commercial_name: "Single-lane adapter unit"
+    category: digital_adapter_module
+    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+    notes: "Shop listing establishes the product reference and name, not standalone rail geometry."
+  - article_number: "30361"
+    exact_shop_article_number: "20030361"
+    commercial_name: "Pit Stop Adapter Unit"
+    category: digital_pit_lane_adapter
+    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "30374"
+    exact_shop_article_number: "20030374"
+    commercial_name: "Pit Lane with Shoulder"
+    category: digital_pit_lane
+    applicable_ranges: [DIGITAL_124]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+    notes: "Only DIGITAL 124 applicability is shown on the reviewed shop listing."
+  - article_number: "30371"
+    exact_shop_article_number: "20030371"
+    commercial_name: "Check Lane"
+    category: digital_track_module
+    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "30367"
+    exact_shop_article_number: "20030367"
+    commercial_name: "Digital Extension Set"
+    category: track_expansion_set
+    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+    contents_summary: "Shop description lists four standard straights, one left lane-change section, one double lane-change section, connectors, and one lane-change curve."
+  - article_number: "30359"
+    exact_shop_article_number: "20030359"
+    commercial_name: "Shoulder Complement"
+    category: digital_shoulder_accessory
+    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+    notes: "Keep distinct from article 30358, listed as a shoulder connecting section."
+  - article_number: "30358"
+    exact_shop_article_number: "20030358"
+    commercial_name: "Shoulder Connecting Section"
+    category: digital_shoulder_accessory
+    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "20603"
+    exact_shop_article_number: "20020603"
+    commercial_name: "Shoulders for digital narrow section (6)"
+    category: digital_narrowing_shoulder
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "20768"
+    exact_shop_article_number: "20020768"
+    commercial_name: "Power Supply Digital 124 (EU), 18 V, 54 VA"
+    category: power_supply
+    applicable_ranges: [DIGITAL_124]
+    source_ids: [carrera.shop.digital-124-accessories]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "85201"
+    exact_shop_article_number: "20085201"
+    commercial_name: "Standard track supports set"
+    category: track_support
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    pack_quantity: 6
+    source_ids: [carrera.shop.digital-124-accessories, carrera.shop.track-supports.20085201]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+    contents_summary: "Two short supports, two long supports, and two feet, as described by Carrera."
+  - article_number: "85202"
+    exact_shop_article_number: "20085202"
+    commercial_name: "Track supports set for sharp corner"
+    category: track_support
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_ids: [carrera.shop.digital-124-accessories, carrera.shop.track-supports.20085202]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "21142"
+    exact_shop_article_number: "20021142"
+    commercial_name: "Guard-rail barriers with debris fencing, 2 m"
+    category: track_barrier
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    length_mm: 2000
+    source_ids: [carrera.shop.digital-124-accessories, carrera.shop.guard-rail-barriers.20021142]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+
 open_conflicts:
   - conflict_id: standard_straight_two_pack
     articles: ["20510", "20501", "20601"]
