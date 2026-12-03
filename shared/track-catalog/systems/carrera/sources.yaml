@@ -1,4 +1,4 @@
-schema_version: "1.2"
+schema_version: "1.3"
 sources:
   - source_id: carrera.catalog.2025-2026
     title: "Carrera catalogue 2025/2026 — Czech-language edition"
@@ -53,12 +53,20 @@ sources:
     supports: [curve_radii, curve_angles, historical_product_numbers]
     confidence: manufacturer_catalogue_archive
   - source_id: carrera.catalog.2024
-    title: "Carrera catalogue 2024"
+    title: "Carrera catalogue 2024 — Czech-language edition"
     kind: manufacturer_catalogue
     url: "https://www.toy.cz/db/downloads/409_carrera_katalog_2024_cz_web.pdf"
     market: CZ
     supports: [current_platform_crosscheck, d132_d124_product_numbers, straight_reference_variants]
     confidence: manufacturer_catalogue_secondary_host
+  - source_id: carrera.catalog.2024-de-en
+    title: "Carrera catalogue 2024 — German/English edition"
+    kind: manufacturer_catalogue
+    url: "https://com.cqe.cz/db/downloads/397_carrera_carrerarc_katalog_2024_de_en.pdf"
+    market: "European / German-English edition; distribution territory not specified"
+    supports: [platform_124_confirmation, exact_article_numbers_with_200_prefix, curve_radii_and_angles, straight_lengths, shoulders, digital_lane_change_modules, digital_control_modules, expansion_sets]
+    confidence: carrera_catalogue_copy_hosted_by_retailer
+    notes: "Pages 87–94 provide detailed rail and accessory article numbers. Article numbers are recorded with the printed 200 prefix; see platform-124/inventory/catalogue-reconciliation-2024.yaml."
   - source_id: carrera.catalog.2023
     title: "Carrera Catalogue 2023"
     kind: manufacturer_catalogue
@@ -73,15 +81,15 @@ sources:
     market: EU
     supports: [d124_spare_parts, d132_spare_parts, evolution_spare_parts, exclusiv_spare_parts]
     confidence: official
-    notes: "The page links separate July 2026 D124, D132 and Evolution spare-parts documents. They are linked but not yet fully parsed into the register."
+    notes: "The linked July 2026 documents are vehicle spare-parts matrices (vehicle item number and compatible car components), not a track-section catalogue. They are not evidence for the rail-piece inventory. The Carrera shop is a separate source for track accessories and replacement track parts."
   - source_id: carrera.spares.d124.2026-07
     title: "Carrera DIGITAL 124 spare parts overview — July 2026"
     kind: manufacturer_spare_parts_list
     url: "https://drive.google.com/file/d/1qqe4_zeFKsyPx4Q2WfvF7ahaXDOFoZtZ/view"
     market: EU
     supports: [d124_spare_parts]
-    confidence: official_document_linked_not_parsed
-    notes: "Linked from the official Carrera spare-parts finder. Google Drive preview did not expose document text in the current extraction."
+    confidence: official_document_linked_vehicle_spares_not_rail_catalogue
+    notes: "Officially linked vehicle spare-parts overview. This is a car-model/vehicle-component matrix, not a track-section parts list; do not use it to assert rail inventory completeness."
   - source_id: carrera.spares.d132.2026-07
     title: "Carrera DIGITAL 132 spare parts overview — July 2026"
     kind: manufacturer_spare_parts_list
