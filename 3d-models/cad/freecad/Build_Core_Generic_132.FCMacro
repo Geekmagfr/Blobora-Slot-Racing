@@ -1,0 +1,255 @@
+# -*- coding: utf-8 -*-
+"""
+Blobora Slot Racing - Core Generic 1:32
+FreeCAD macro: builds a first parametric layout/prototype model from the JSON parameter file.
+
+IMPORTANT:
+- This is a pre-CAD engineering prototype, not a validated race-ready chassis.
+- The structure Z, bearing boss dimensions, guide envelope and motor envelope are
+  explicit preview assumptions because physical components have not been measured.
+- Edit the JSON master parameters, then rerun this macro to regenerate the document.
+"""
+
+import os
+import json
+import FreeCAD as App
+import Part
+import FreeCADGui as Gui
+from FreeCAD import Vector
+
+try:
+    from PySide import QtGui
+except ImportError:
+    from PySide6 import QtWidgets as QtGui
+
+MACRO_DIR = os.path.dirname(os.path.abspath(globals().get("__file__", ""))) if globals().get("__file__", "") else ""
+DEFAULT_CONFIG = os.path.abspath(os.path.join(MACRO_DIR, "..", "..", "parameters", "core-generic-132.json")) if MACRO_DIR else ""
+
+def choose_config():
+    if DEFAULT_CONFIG and os.path.isfile(DEFAULT_CONFIG):
+        return DEFAULT_CONFIG
+    path, _ = QtGui.QFileDialog.getOpenFileName(
+        None, "Select Core parameter JSON", "", "JSON files (*.json)"
+    )
+    if not path:
+        raise RuntimeError("No parameter file selected. Macro cancelled.")
+    return path
+
+def add_feature(doc, name, label, shape, color, transparency=0, role="", status="prototype"):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = shape
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.12, 0.12, 0.12)
+    obj.ViewObject.Transparency = transparency
+    obj.addProperty("App::PropertyString", "Role", "Blobora")
+    obj.Role = role
+    obj.addProperty("App::PropertyString", "Maturity", "Blobora")
+    obj.Maturity = status
+    return obj
+
+def box(x, y, z, dx, dy, dz):
+    return Part.makeBox(dx, dy, dz, Vector(x, y, z))
+
+def axle_boss(x, y_min, z_center, length, outer_radius, bore_radius):
+    outer = Part.makeCylinder(outer_radius, length, Vector(x, y_min, z_center), Vector(0, 1, 0))
+    bore = Part.makeCylinder(bore_radius, length + 0.4, Vector(x, y_min - 0.2, z_center), Vector(0, 1, 0))
+    return outer.cut(bore)
+
+def compound(shapes):
+    return Part.makeCompound([s for s in shapes if not s.isNull()])
+
+config_path = choose_config()
+with open(config_path, "r", encoding="utf-8") as handle:
+    cfg = json.load(handle)
+
+g = cfg["geometry"]
+s = cfg["structure"]
+flex = s["flex_module"]
+
+# Master geometry from JSON.
+wheelbase = float(g["wheelbase"])
+front_x = float(g["front_axle_x"])
+rear_x = float(g["rear_axle_x"])
+core_width = float(g["core_width"])
+front_track = float(g["front_track"])
+rear_track = float(g["rear_track"])
+flex_length = float(flex["length"])
+flex_count = int(flex["count"])
+flex_width = float(flex["beam_width"])
+flex_thickness = float(flex["beam_thickness"])
+flex_y = float(flex["lateral_offset"])
+root_radius = float(flex["root_radius_min"])
+front_cross_thickness = float(s["front_crossmember_thickness"])
+rail_thickness = 3.0
+
+# Preview assumptions: not yet measured from real components.
+STRUCTURE_REFERENCE_Z = 5.0
+RIGID_BEAM_HEIGHT = 3.0
+BEARING_BOSS_OUTER_DIAMETER = 7.0
+BEARING_BOSS_LENGTH = 5.0
+AXLE_BORE_PREVIEW = float(cfg["mechanical_references"]["axle_bore_first_print_test"])
+GUIDE_OUTER_DIAMETER_PREVIEW = 10.0
+GUIDE_INNER_DIAMETER_PREVIEW = 5.0
+GUIDE_HEIGHT_PREVIEW = 3.0
+MOTOR_ENVELOPE = (18.0, 12.0, 8.0)  # visual envelope only; not a motor profile
+
+# Basic parameter sanity checks.
+if abs((front_x - rear_x) - wheelbase) > 0.01:
+    raise ValueError("Invalid configuration: front_axle_x - rear_axle_x must equal wheelbase.")
+if flex_count != 2:
+    raise ValueError("G4 prototype currently expects exactly two symmetric flexures.")
+if core_width <= 2.0 * (flex_y + flex_width / 2.0):
+    raise ValueError("Core width is too small for the selected flexure positions.")
+if flex_length <= 0 or flex_width <= 0 or flex_thickness <= 0:
+    raise ValueError("Flexure dimensions must be positive.")
+
+doc_name = "CORE_GENERIC_132"
+doc = App.getDocument(doc_name)
+if doc is None:
+    doc = App.newDocument(doc_name)
+else:
+    # Rebuild only this generated model document; unrelated documents are untouched.
+    for obj in list(doc.Objects):
+        doc.removeObject(obj.Name)
+
+# Structural reference plane. Z is a temporary packaging height until wheel and guide
+# dimensions are measured. It is intentionally not inferred from unknown wheel diameters.
+z0 = STRUCTURE_REFERENCE_Z
+rail_y = flex_y
+rail_y_min_left = rail_y - flex_width / 2.0
+rail_y_min_right = -rail_y - flex_width / 2.0
+front_x0 = front_x - front_cross_thickness / 2.0
+rear_x0 = rear_x - front_cross_thickness / 2.0
+
+# FRONT MODULE: crossmember, axle bearing-boss previews and rigid forward rail stubs.
+front_parts = [
+    box(front_x0, -core_width / 2.0 + 2.0, z0, front_cross_thickness, core_width - 4.0, RIGID_BEAM_HEIGHT),
+]
+boss_r = BEARING_BOSS_OUTER_DIAMETER / 2.0
+bore_r = AXLE_BORE_PREVIEW / 2.0
+boss_len = BEARING_BOSS_LENGTH
+for y_start in (flex_y - boss_len / 2.0, -flex_y - boss_len / 2.0):
+    front_parts.append(axle_boss(front_x, y_start, z0 + RIGID_BEAM_HEIGHT / 2.0, boss_len, boss_r, bore_r))
+for y_min in (rail_y_min_left, rail_y_min_right):
+    front_parts.append(box(front_x0 - 1.5, y_min, z0, front_x0 - 1.5 - (front_x0 - 1.5 - (flex_length / 2.0)), flex_width, RIGID_BEAM_HEIGHT))
+
+# Correctly sized front rigid rail stubs: from the flexure end to the front crossmember.
+front_parts = front_parts[:3]
+for y_min in (rail_y_min_left, rail_y_min_right):
+    front_parts.append(box(flex_length / 2.0, y_min, z0, front_x - front_cross_thickness / 2.0 - flex_length / 2.0, flex_width, RIGID_BEAM_HEIGHT))
+
+# FLEX MODULE: two longitudinal flexures.
+flex_parts = []
+for y_min in (rail_y_min_left, rail_y_min_right):
+    flex_parts.append(box(-flex_length / 2.0, y_min, z0 + (RIGID_BEAM_HEIGHT - flex_thickness) / 2.0,
+                          flex_length, flex_width, flex_thickness))
+
+# REAR MODULE: crossmember, rear bearing-boss previews and rigid rear rail stubs.
+rear_parts = [
+    box(rear_x0, -core_width / 2.0 + 2.0, z0, front_cross_thickness, core_width - 4.0, RIGID_BEAM_HEIGHT),
+]
+for y_start in (flex_y - boss_len / 2.0, -flex_y - boss_len / 2.0):
+    rear_parts.append(axle_boss(rear_x, y_start, z0 + RIGID_BEAM_HEIGHT / 2.0, boss_len, boss_r, bore_r))
+for y_min in (rail_y_min_left, rail_y_min_right):
+    rear_parts.append(box(rear_x + front_cross_thickness / 2.0, y_min, z0,
+                          -flex_length / 2.0 - (rear_x + front_cross_thickness / 2.0), flex_width, RIGID_BEAM_HEIGHT))
+
+# Group objects by subsystem. Separate objects preserve the modular design intent.
+root = doc.addObject("App::DocumentObjectGroup", "CORE_CHASSIS")
+root.Label = "CORE CHASSIS | Generic 1:32 | G4"
+
+front = add_feature(doc, "Front_Module", "01 Front Module", compound(front_parts),
+                    (0.82, 0.84, 0.88), role="Rigid front structure and axle support previews")
+flex_obj = add_feature(doc, "Flex_Module", "02 Flex Module", compound(flex_parts),
+                       (0.95, 0.62, 0.18), role="Two symmetric longitudinal flexures")
+rear = add_feature(doc, "Rear_Module", "03 Rear Module", compound(rear_parts),
+                   (0.35, 0.62, 0.82), role="Rigid rear structure and axle support previews")
+
+# Guide pivot envelope at the master origin. This is a placeholder, not a selected guide.
+guide_outer = Part.makeCylinder(GUIDE_OUTER_DIAMETER_PREVIEW / 2.0, GUIDE_HEIGHT_PREVIEW,
+                                Vector(0, 0, -GUIDE_HEIGHT_PREVIEW / 2.0), Vector(0, 0, 1))
+guide_inner = Part.makeCylinder(GUIDE_INNER_DIAMETER_PREVIEW / 2.0, GUIDE_HEIGHT_PREVIEW + 0.4,
+                                Vector(0, 0, -GUIDE_HEIGHT_PREVIEW / 2.0 - 0.2), Vector(0, 0, 1))
+guide_shape = guide_outer.cut(guide_inner)
+guide = add_feature(doc, "Guide_Interface_Preview", "04 Guide Pivot Envelope (preview)", guide_shape,
+                    (0.25, 0.75, 0.42), transparency=55,
+                    role="Guide pivot envelope only; actual guide and mount are not dimensioned")
+
+# Motor pod volume is a translucent packaging envelope, not a mount or motor model.
+mx, my, mz = MOTOR_ENVELOPE
+motor_shape = box(rear_x + 7.0, -my / 2.0, z0 - mz - 1.0, mx, my, mz)
+motor = add_feature(doc, "Motor_Pod_Envelope", "05 Motor Pod Envelope (not to scale)", motor_shape,
+                    (0.75, 0.30, 0.30), transparency=78,
+                    role="Illustrative volume only; replace with a measured motor/pod profile")
+
+# Removable LEGO adapter preview. Stud geometry is indicative and deliberately separate.
+adapter_base = box(-16.0, -12.0, z0 + RIGID_BEAM_HEIGHT + 1.0, 32.0, 24.0, 2.0)
+studs = []
+for x in (-12.0, -4.0, 4.0, 12.0):
+    for y in (-8.0, 0.0, 8.0):
+        studs.append(Part.makeCylinder(2.4, 1.8, Vector(x, y, z0 + RIGID_BEAM_HEIGHT + 3.0), Vector(0, 0, 1)))
+lego_shape = compound([adapter_base] + studs)
+lego = add_feature(doc, "Lego_Adapter_Preview", "06 Removable LEGO Adapter (indicative)", lego_shape,
+                   (0.88, 0.72, 0.22), transparency=18,
+                   role="Separate interface preview; stud geometry is not LEGO-certified")
+
+for obj in (front, flex_obj, rear, guide, motor, lego):
+    root.addObject(obj)
+
+# Attach model metadata and a human-readable parameter sheet.
+root.addProperty("App::PropertyString", "ModelVersion", "Blobora")
+root.ModelVersion = "G4-preCAD-0.1"
+root.addProperty("App::PropertyString", "Configuration", "Blobora")
+root.Configuration = cfg.get("configuration", {}).get("id", "core-generic-132")
+root.addProperty("App::PropertyString", "ParameterSource", "Blobora")
+root.ParameterSource = os.path.basename(config_path)
+
+sheet = doc.addObject("Spreadsheet::Sheet", "Parameters")
+sheet.Label = "G4 Parameters (source JSON)"
+rows = [
+    ("Parameter", "Value", "Status"),
+    ("WHEELBASE", str(wheelbase), "nominal"),
+    ("FRONT_AXLE_X", str(front_x), "nominal"),
+    ("REAR_AXLE_X", str(rear_x), "nominal"),
+    ("FRONT_TRACK", str(front_track), "nominal"),
+    ("REAR_TRACK", str(rear_track), "nominal"),
+    ("CORE_WIDTH", str(core_width), "nominal envelope"),
+    ("FLEX_LENGTH", str(flex_length), "prototype"),
+    ("FLEX_COUNT", str(flex_count), "prototype"),
+    ("FLEX_WIDTH", str(flex_width), "prototype"),
+    ("FLEX_THICKNESS", str(flex_thickness), "prototype"),
+    ("FLEX_OFFSET_Y", str(flex_y), "prototype"),
+    ("FLEX_ROOT_RADIUS", str(root_radius), "prototype; fillet not yet modeled"),
+    ("STRUCTURE_REFERENCE_Z", str(STRUCTURE_REFERENCE_Z), "preview assumption"),
+    ("BEARING_BOSS_OD", str(BEARING_BOSS_OUTER_DIAMETER), "preview assumption"),
+    ("BEARING_BOSS_LENGTH", str(BEARING_BOSS_LENGTH), "preview assumption"),
+    ("AXLE_BORE_PREVIEW", str(AXLE_BORE_PREVIEW), "print coupon only"),
+    ("GUIDE_ENVELOPE_OD", str(GUIDE_OUTER_DIAMETER_PREVIEW), "preview assumption"),
+    ("MOTOR_ENVELOPE", "18 x 12 x 8", "illustrative only"),
+    ("LEGO_STUD_PITCH", str(cfg["interfaces"]["lego"]["stud_pitch"]), "nominal interface pitch"),
+]
+for r, row in enumerate(rows, start=1):
+    for c, value in enumerate(row):
+        sheet.set(f"{chr(65+c)}{r}", value)
+sheet.setColumnWidth("A", 230)
+sheet.setColumnWidth("B", 150)
+sheet.setColumnWidth("C", 260)
+
+doc.recompute()
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+
+# Save beside this macro when possible; otherwise ask for a destination.
+if MACRO_DIR:
+    save_path = os.path.join(MACRO_DIR, "core-generic-132-G4.FCStd")
+else:
+    save_path, _ = QtGui.QFileDialog.getSaveFileName(
+        None, "Save G4 FreeCAD model", "core-generic-132-G4.FCStd", "FreeCAD document (*.FCStd)"
+    )
+if save_path:
+    doc.saveAs(save_path)
+
+App.Console.PrintMessage("\nBlobora Slot Racing: G4 model generated.\n")
+App.Console.PrintMessage("Parameter source: " + config_path + "\n")
+App.Console.PrintMessage("Preview assumptions are listed in the Parameters spreadsheet.\n")
