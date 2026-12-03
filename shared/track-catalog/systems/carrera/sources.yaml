@@ -141,4 +141,30 @@ sources:
     market: EU
     supports: [track_accessories, track_replacement_parts, expansion_sets]
     confidence: official_shop_category
-    notes: "Carrera states that the shop provides track connector clips, track locks, border strips and track sections. Individual product records still need to be collected and checked."
+    notes: "General Carrera racetrack-accessory collection. Used as a discovery index; products for non-1:24 platforms are excluded from the active inventory."
+  - source_id: carrera.shop.digital-124-accessories
+    title: "Carrera official shop — DIGITAL 124 accessories"
+    kind: manufacturer_shop_category
+    url: "https://carrera-toys.com/en-eu/collections/landing-page-digital-124-accessories-pimcore-import"
+    market: EU
+    supports: [platform_124_track_sections, digital_track_modules, shoulders, track_expansion_sets, power_supply, supports]
+    confidence: official_shop_category
+    last_reviewed: "2026-12-03"
+    notes: "Reviewed the current product listing and its second page for Carrera 1:24-platform pieces and track-connected modules. Listings support article number, shop name and stated range only; dimensions, geometry, lifecycle and unlisted/discontinued inventory remain unproven. Car-specific spares and controllers are excluded from this track-piece register."
+  - source_id: carrera.shop.guard-rail-barriers.20021142
+    title: "Carrera official shop — guard-rail barriers with debris fencing"
+    kind: manufacturer_shop_product_page
+    url: "https://carrera-toys.com/en-eu/products/20021142-guard-rail-barriers-with-debris-fencing-2m"
+    market: EU
+    supports: [guardrail_barriers, debris_fencing, applicable_ranges]
+    confidence: official_product_page
+    notes: "Product page identifies DIGITAL 124, DIGITAL 132 and EVOLUTION."
+  - source_id: carrera.shop.track-supports.20085202
+    title: "Carrera official shop — track supports set for sharp corner"
+    kind: manufacturer_shop_product_page
+    url: "https://carrera-toys.com/en/products/20085202-track-supports-set-sharp-corner"
+    market: EU
+    supports: [track_support_accessories, applicable_ranges]
+    confidence: official_product_page
+    notes: "Carrera product listing identifies the article and names the sharp-corner support set; no geometry is inferred."
+
