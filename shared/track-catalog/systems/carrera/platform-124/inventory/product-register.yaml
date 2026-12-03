@@ -68,6 +68,10 @@ sources:
     market: EU
     edition: "Official product page reviewed 2026-12-03"
     evidence: "Product page identifies 50 figures and DIGITAL 124/132 and EVOLUTION applicability."
+  - source_id: carrera.shop.guardrail.20085509
+    market: EU
+    edition: "Official product page reviewed 2026-12-03"
+    evidence: "Carrera specifies a 20 m flexible guardrail for the shared 1:24 platform."
 records:
   - article_number: "20577"
     commercial_name: "Standard curve R1 1/30°"
@@ -626,9 +630,9 @@ records:
     category: digital_chicane
     applicable_ranges: [DIGITAL_124, DIGITAL_132]
     source_ids: [carrera.catalog.2024-de-en, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
-    identity_status: conflicted_description
+    identity_status: corroborated
     lifecycle: unknown
-    notes: "The 2024 catalogue and current Carrera shop identify this as a chicane; the conflicting 2025/2026 catalogue extraction calls it a narrowing section. Keep the conflict visible pending inspection of the original pages."
+    notes: "User confirmation and both the 2024 catalogue and current Carrera shop identify this as a three-section chicane. The 2025/2026 catalogue extraction's "narrowing section" description is retained as a source transcription discrepancy, not an open identity conflict."
   - article_number: "20604"
     commercial_name: "Shoulders for digital narrowing section 30373"
     category: digital_narrowing_shoulder
@@ -777,8 +781,10 @@ records:
     lifecycle: unknown
     contents_summary: "4 standard straights, 2 lane-crossing sections, 2 narrowing sections, 4 R2 2/30° curves, clips."
   - article_number: "85245"
+    exact_shop_article_number: "20085245"
     commercial_name: "Track assembly clips, 20 pieces"
     category: track_fastener
+    pack_quantity: 20
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12]
     identity_status: listed_in_catalogue
@@ -792,23 +798,24 @@ records:
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "85509"
+    exact_shop_article_number: "20085509"
     commercial_name: "Track barrier, 20 m"
     category: track_barrier
+    length_mm: 20000
     applicable_ranges: [DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12]
+    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12, carrera.shop.guardrail.20085509]
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "21130"
     exact_shop_article_number: "20021130"
-    commercial_name: "Tire stacks"
-    category: trackside_accessory
+    commercial_name: "Tire wall (Tire Stacks)"
+    category: track_barrier
     applicable_ranges: [EVOLUTION, DIGITAL_124, DIGITAL_132]
     source_ids: [carrera.catalog.2025-2026, carrera.shop.track-decorations, carrera.shop.tire-stacks.20021130]
-    identity_status: conflicted_description
-    conflict_group: article_21130_identity
+    identity_status: corroborated
     lifecycle: unknown
     contents_summary: "Carrera states 24 mounts and six tire elements, each containing nine tire stacks of three tires."
-    notes: "The current official product page calls this a 1:24 tire-stack decoration set for DIGITAL 124, DIGITAL 132 and EVOLUTION. The 2025/2026 catalogue transcription calls the same reference a protective wall; retain the discrepancy."
+    notes: "User confirmed this as a tire wall; Carrera's current page calls it Tire Stacks and describes a 1:24 track accessory for DIGITAL 124, DIGITAL 132 and EVOLUTION. The 2025/2026 catalogue phrase "protective wall" is consistent with the tire-wall function."
 
   - article_number: "30368"
     exact_shop_article_number: "20030368"
@@ -986,17 +993,6 @@ open_conflicts:
     resolution: resolved_as_crossing_assembly_by_2024_catalogue
     authoritative_article_number: "20020587"
     notes: "2024 catalogue page 87 confirms a crossing assembly comprising four track sections. The exact relationship to the 2025/2026 overpass wording remains a naming/translation question, not evidence for a different moulded rail."
-  - conflict_id: article_30373_function
-    articles: ["30373"]
-    summary: "The 2024 catalogue identifies 20030373 as a three-section chicane; the 2025/2026 catalogue extraction labels 30373 as a digital narrowing section."
-    resolution: partially_resolved_by_2024_catalogue
-    authoritative_article_number: "20030373"
-    notes: "The 2024 catalogue and current official shop identify a three-section chicane. The 2025/2026 catalogue extraction still says narrowing section; inspect the original pages before closing the conflict."
-  - conflict_id: article_21130_identity
-    articles: ["21130"]
-    summary: "The 2025/2026 catalogue transcription labels 21130 as a protective wall, while the current official Carrera shop identifies it as Tire Stacks."
-    resolution: unresolved
-    notes: "The official product page describes a 1:24 track-decoration set compatible with DIGITAL 124, DIGITAL 132 and EVOLUTION. Keep both descriptions until the original 2025/2026 catalogue page is checked."
   - conflict_id: digital_pit_lane_generations
     articles: ["30346", "30356"]
     summary: "The 2012 and 2025/2026 catalogues use different article numbers for a Pit Stop/PIT Lane product."
