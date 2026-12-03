@@ -1,0 +1,44 @@
+schema_version: "1.0"
+systems:
+  - system_id: carrera.pro-x
+    family: PRO-X
+    status: historical
+    vehicle_scale: "1:32"
+    candidate_platform_id: carrera.track-platform.124
+    compatibility: generation_specific_validation_required
+    source_ids: [carrera.catalog.2025-2026, carrera.catalog.2009]
+  - system_id: carrera.exclusiv
+    family: EXCLUSIV
+    status: discontinued
+    vehicle_scale: "1:24"
+    candidate_platform_id: carrera.track-platform.124
+    compatibility: generation_specific_validation_required
+    source_ids: [carrera.catalog.2025-2026, carrera.catalog.2013]
+  - system_id: carrera.universal-124
+    family: "Universal 124 / Carrera 124"
+    status: historical
+    vehicle_scale: "1:24"
+    candidate_platform_id: null
+    compatibility: unknown
+    source_ids: [carrera.catalog.2025-2026]
+  - system_id: carrera.servo
+    family: SERVO
+    status: historical
+    vehicle_scale: unknown
+    candidate_platform_id: null
+    compatibility: separate_mechanical_system
+    source_ids: [carrera.catalog.2025-2026]
+  - system_id: carrera.digital-143
+    family: DIGITAL 143
+    status: historical
+    vehicle_scale: "1:43"
+    candidate_platform_id: carrera.track-platform.143
+    compatibility: physical_platform_related_electronics_separate
+    source_ids: [carrera.catalog.2013, carrera.catalog.2025-2026]
+  - system_id: carrera.go-plus
+    family: "GO!!! Plus"
+    status: historical_or_market_dependent
+    vehicle_scale: "1:43"
+    candidate_platform_id: carrera.track-platform.143
+    compatibility: part_level_validation_required
+    source_ids: [carrera.catalog.2025-2026]

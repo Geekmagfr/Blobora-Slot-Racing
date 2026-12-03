@@ -1,0 +1,18 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.digital-143
+  manufacturer: Carrera
+  family: DIGITAL 143
+  vehicle_scale: "1:43"
+  track_scale: "1:43"
+  physical_platform_id: carrera.track-platform.143
+  control: digital
+  max_simultaneous_cars: 3
+  status: historical
+  source_ids: [carrera.catalog.2013]
+shared_track_piece_catalog: ../go/catalog.yaml
+electronics_catalogue_status: not_yet_extracted
+notes:
+  - "The 2013 catalogue confirms DIGITAL 143 as a distinct digital range with 1:43 track and vehicles."
+  - "The physical family is related to GO!!!; digital control pieces and power/control units are not interchangeable."
+  - "Detailed part numbers and track geometry remain to be extracted."

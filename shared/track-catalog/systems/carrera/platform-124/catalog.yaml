@@ -1,0 +1,74 @@
+schema_version: "1.0"
+platform_id: carrera.track-platform.124
+manufacturer: Carrera
+units: mm
+source_ids: [carrera.catalog.2025-2026, carrera.catalog.2020]
+piece_families:
+  straight:
+    - {piece_id: carrera.track124.straight.standard, name: "Standard straight", product_numbers: ["20509", "20510"], length_mm: 345, geometry_status: incomplete}
+    - {piece_id: carrera.track124.straight.one-third, name: "1/3 straight", product_numbers: ["20511"], length_mm: 115, geometry_status: incomplete}
+    - {piece_id: carrera.track124.straight.one-quarter, name: "1/4 straight", product_numbers: ["20512"], length_mm: 86, geometry_status: incomplete}
+  standard_curve:
+    - {piece_id: carrera.track124.curve.r1.30, name: "R1 30 degree curve", product_numbers: ["20577"], radius_mm: 400, angle_deg: 30, geometry_status: approximate}
+    - {piece_id: carrera.track124.curve.r1.60, name: "R1 60 degree curve", product_numbers: ["20571"], radius_mm: 400, angle_deg: 60, geometry_status: approximate}
+    - {piece_id: carrera.track124.curve.r2.30, name: "R2 30 degree curve", product_numbers: ["20572"], radius_mm: 600, angle_deg: 30, geometry_status: approximate}
+    - {piece_id: carrera.track124.curve.r3.30, name: "R3 30 degree curve", product_numbers: ["20573"], radius_mm: 800, angle_deg: 30, geometry_status: approximate}
+    - {piece_id: carrera.track124.curve.r4.15, name: "R4 15 degree curve", product_numbers: ["20578"], radius_mm: 1000, angle_deg: 15, geometry_status: approximate}
+  inner_shoulders:
+    - {piece_id: carrera.track124.shoulder.inner.r1.30, product_numbers: ["20590"], radius_family: R1, angle_deg: 30}
+    - {piece_id: carrera.track124.shoulder.inner.r1.60, product_numbers: ["20551"], radius_family: R1, angle_deg: 60}
+    - {piece_id: carrera.track124.shoulder.inner.r2.30, product_numbers: ["20591"], radius_family: R2, angle_deg: 30}
+    - {piece_id: carrera.track124.shoulder.inner.r3.30, product_numbers: ["20592"], radius_family: R3, angle_deg: 30}
+    - {piece_id: carrera.track124.shoulder.inner.r4.15, product_numbers: ["20593"], radius_family: R4, angle_deg: 15}
+  outer_shoulders:
+    - {piece_id: carrera.track124.shoulder.outer.r1.30, product_numbers: ["20567"], radius_family: R1, angle_deg: 30}
+    - {piece_id: carrera.track124.shoulder.outer.r1.60, product_numbers: ["20561"], radius_family: R1, angle_deg: 60}
+    - {piece_id: carrera.track124.shoulder.outer.r2.30, product_numbers: ["20562"], radius_family: R2, angle_deg: 30}
+    - {piece_id: carrera.track124.shoulder.outer.r3.30, product_numbers: ["20563"], radius_family: R3, angle_deg: 30}
+    - {piece_id: carrera.track124.shoulder.outer.r4.15, product_numbers: ["20568"], radius_family: R4, angle_deg: 15}
+  straight_and_connector_pieces:
+    - {piece_id: carrera.track124.narrowing, name: "Narrowing / lane squeeze", product_numbers: ["20516"], geometry_status: unknown}
+    - {piece_id: carrera.track124.crossover, name: "Track crossover", product_numbers: ["20517"], geometry_status: unknown}
+    - {piece_id: carrera.track124.bridge, name: "Bridge set", product_numbers: ["20587"], components: 4, supports: 12, geometry_status: unknown}
+    - {piece_id: carrera.track124.straight.shoulder, name: "Straight shoulder", product_numbers: ["20560"], geometry_status: unknown}
+    - {piece_id: carrera.track124.straight.shoulder.one-third, product_numbers: ["20588"], geometry_status: unknown}
+    - {piece_id: carrera.track124.straight.shoulder.one-quarter, product_numbers: ["20589"], geometry_status: unknown}
+    - {piece_id: carrera.track124.bridge.shoulder, product_numbers: ["20597"], geometry_status: unknown}
+    - {piece_id: carrera.track124.shoulder.end, product_numbers: ["20598"], geometry_status: unknown}
+    - {piece_id: carrera.track124.shoulder.narrowed, product_numbers: ["20600"], geometry_status: unknown}
+  banked_curves:
+    - {piece_id: carrera.track124.banked.r1.30, product_numbers: ["20574"], radius_family: R1, angle_deg: 30, includes_supports: true, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.r2.30, product_numbers: ["20575"], radius_family: R2, angle_deg: 30, includes_supports: true, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.r3.30, product_numbers: ["20576"], radius_family: R3, angle_deg: 30, includes_supports: true, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.r4.15, product_numbers: ["20579"], radius_family: R4, angle_deg: 15, includes_supports: true, geometry_status: unknown}
+  banked_curve_shoulders:
+    - {piece_id: carrera.track124.banked.shoulder.inner.r1, product_numbers: ["20569"], radius_family: R1, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.inner.r2, product_numbers: ["20594"], radius_family: R2, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.inner.r3, product_numbers: ["20595"], radius_family: R3, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.inner.r4, product_numbers: ["20596"], radius_family: R4, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.outer.r1, product_numbers: ["20564"], radius_family: R1, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.outer.r2, product_numbers: ["20565"], radius_family: R2, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.outer.r3, product_numbers: ["20566"], radius_family: R3, geometry_status: unknown}
+    - {piece_id: carrera.track124.banked.shoulder.outer.r4, product_numbers: ["20580"], radius_family: R4, geometry_status: unknown}
+  special:
+    - {piece_id: carrera.track124.turn.180, name: "180 degree turn set", product_numbers: ["20613"], geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.lane-change.left, name: "Digital lane change left", product_numbers: ["30343"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.lane-change.right, name: "Digital lane change right", product_numbers: ["30345"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.lane-change.double, name: "Double lane change", product_numbers: ["30347"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.chicane.left, name: "Narrowing left", product_numbers: ["30350"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.chicane.right, name: "Narrowing right", product_numbers: ["30351"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.chicane.shoulder, name: "Narrowing shoulders", product_numbers: ["20603"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.curve-change.left.outer, name: "Curve lane change left outer", product_numbers: ["30362"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.curve-change.left.inner, name: "Curve lane change left inner", product_numbers: ["30363"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.curve-change.right.outer, name: "Curve lane change right outer", product_numbers: ["30364"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.curve-change.right.inner, name: "Curve lane change right inner", product_numbers: ["30365"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.pit-lane, name: "Pit Lane", product_numbers: ["30356"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.pit-shoulder, name: "Pit Lane shoulders", product_numbers: ["20602"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.pit-extension, name: "Pit stop extension straight", product_numbers: ["30341"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.narrowing, name: "Digital narrowing", product_numbers: ["30373"], system_specific: carrera.digital-132, geometry_status: unknown}
+    - {piece_id: carrera.track124.digital.narrowing-shoulder, name: "Digital narrowing shoulders", product_numbers: ["20604"], system_specific: carrera.digital-132, geometry_status: unknown}
+notes:
+  - "Product numbers and catalogue descriptions are sourced from Carrera catalogue 2025/2026, pages 40-43 and 52-58 (PDF page labels vary by edition)."
+  - "The 180-degree set 20613 is a pack/set, not one monolithic rail."
+  - "Dimensions beyond the listed straight lengths and curve labels are intentionally not populated."
+  - "Curve radii are catalogue nominal values; lane centre-line radius convention and actual geometry require measurement."

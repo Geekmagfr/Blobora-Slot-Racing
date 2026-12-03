@@ -1,0 +1,51 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.go
+  manufacturer: Carrera
+  family: GO!!!
+  vehicle_scale: "1:43"
+  track_scale: "1:43"
+  physical_platform_id: carrera.track-platform.143
+  control: analogue
+  source_ids: [carrera.catalog.2025-2026, slotcar-union.go-2009]
+catalogue_products:
+  - {product_number: "61602", name: "342 mm straight (2 pcs)", category: straight, length_mm: 342, geometry_status: incomplete}
+  - {product_number: "61656", name: "170 mm straight (4 pcs)", category: straight, length_mm: 170, geometry_status: incomplete}
+  - {product_number: "61603", name: "90 degree curve (2 pcs)", category: curve, angle_deg: 90, geometry_status: incomplete}
+  - {product_number: "61644", name: "90 degree snow/ice curve (2 pcs)", category: curve, angle_deg: 90, geometry_status: incomplete}
+  - {product_number: "61610", name: "Narrowing (2 pcs)", category: chicane, geometry_status: unknown}
+  - {product_number: "61609", name: "Crossover (2 pcs)", category: crossing, geometry_status: unknown}
+  - {product_number: "61655", name: "Curve crossover 1/90 degree (2 pcs)", category: crossing, geometry_status: unknown}
+  - {product_number: "61613", name: "Looping", category: loop, geometry_status: unknown}
+  - {product_number: "61649", name: "Uneven track / bridge", category: bridge, geometry_status: unknown}
+  - {product_number: "61642", name: "3D curve support", category: support}
+  - {product_number: "61651", name: "Barrier / fence", category: safety_barrier}
+  - {product_number: "61617", name: "Barrier holders", category: accessory}
+  - {product_number: "61650", name: "Flags (10 pcs)", category: scenery}
+  - {product_number: "61648", name: "Roundabout", category: special}
+  - {product_number: "61659", name: "Swinging obstacle", category: obstacle}
+  - {product_number: "61643", name: "Rally expansion set", category: track_pack}
+  - {product_number: "61600", name: "Expansion set 1", category: track_pack}
+  - {product_number: "61601", name: "Expansion set 2", category: track_pack}
+  - {product_number: "61614", name: "Expansion set 3", category: track_pack}
+  - {product_number: "61657", name: "Expansion set 4", category: track_pack}
+  - {product_number: "71599", name: "Action Pack jump", category: jump}
+  - {product_number: "71598", name: "Lap counter", category: electronics}
+  - {product_number: "61676", name: "Wireless controller upgrade kit", category: electronics}
+  - {product_number: "61677", name: "Wireless speed controller", category: controller}
+  - {product_number: "61663", name: "Electronic speed controller", category: controller}
+  - {product_number: "61510", name: "Contact brushes (10 pcs)", category: consumable}
+  - {product_number: "61639", name: "Special surface curve pair (historical)", category: historical_track}
+  - {product_number: "61640", name: "Special surface straight set (historical)", category: historical_track}
+  - {product_number: "61643", name: "Rally curve/narrowing pack", category: track_pack}
+  - {product_number: "61644", name: "Snow/ice curve pair", category: special_track}
+  - {product_number: "61612", name: "Curve pack", category: curve, geometry_status: unknown}
+  - {product_number: "61611", name: "Tight curve pack", category: curve, geometry_status: unknown}
+  - {product_number: "61617", name: "Barrier holders", category: accessory}
+geometry_status: incomplete
+placement_ready: false
+notes:
+  - "Carrera GO!!! is a 1:43 system; the 2025/2026 catalogue lists 342 mm and 170 mm straight pieces."
+  - "Historical 2009/2010 accessory references are retained as historical candidates."
+  - "Pack references and individual rail references are distinguished only where the catalogue supports it."
+  - "No lane centre-line, slot or connector geometry has been inferred."

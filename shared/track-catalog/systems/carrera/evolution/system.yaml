@@ -1,0 +1,17 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.evolution
+  manufacturer: Carrera
+  family: EVOLUTION
+  vehicle_scale: "1:32"
+  track_scale: "1:24"
+  physical_platform_id: carrera.track-platform.124
+  control: analogue
+  source_ids: [carrera.catalog.2025-2026, carrera.catalog.2013]
+shared_track_piece_catalog: ../platform-124/catalog.yaml
+range_specific_products:
+  - {product_number: "71590", name: "Electronic lap counter", category: accessory}
+  - {product_number: "61671", name: "Speed controller without turbo", category: controller}
+notes:
+  - "The 2025/2026 catalogue repeats the standard curves, shoulders, straights, narrowing, crossover, bridge and banked curves for EVOLUTION."
+  - "The shared physical platform does not make DIGITAL-only lane-change electronics compatible with analogue EVOLUTION."

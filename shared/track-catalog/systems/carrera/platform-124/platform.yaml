@@ -1,0 +1,38 @@
+schema_version: "1.0"
+platform_id: carrera.track-platform.124
+manufacturer: Carrera
+name: "Carrera 1:24 track platform"
+track_scale: "1:24"
+nominal_track_width_mm:
+  value: 198
+  status: secondary_source
+  source_id: carreraslots.track-measurements
+units: mm
+compatible_ranges:
+  - carrera.digital-132
+  - carrera.digital-124
+  - carrera.evolution
+compatibility_status: manufacturer_documented_platform_relationship
+geometry_status: incomplete
+placement_ready: false
+known_straight_lengths_mm:
+  - value: 345
+    product_numbers: ["20509", "20510"]
+    source_id: carrera.catalog.2025-2026
+  - value: 115
+    product_numbers: ["20511"]
+    source_id: carrera.catalog.2025-2026
+  - value: 86
+    product_numbers: ["20512"]
+    source_id: carrera.catalog.2025-2026
+unknown_interfaces:
+  lane_center_spacing_mm: null
+  slot_width_mm: null
+  slot_depth_mm: null
+  connector_profile: null
+  port_transforms: null
+  connection_tolerance_mm: null
+notes:
+  - "DIGITAL 132, DIGITAL 124 and EVOLUTION share the modern Carrera 1:24 track platform."
+  - "Do not infer electrical or accessory compatibility from the shared physical platform."
+  - "Historic Carrera 124/EXCLUSIV/PRO-X generations require generation-specific validation."

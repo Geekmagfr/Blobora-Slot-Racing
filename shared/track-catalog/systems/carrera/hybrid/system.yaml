@@ -1,0 +1,18 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.hybrid
+  manufacturer: Carrera
+  family: HYBRID
+  vehicle_scale: "1:50"
+  track_scale: null
+  physical_platform_id: carrera.track-platform.hybrid
+  control: app_assisted_free_running
+  introduced: 2024
+  source_ids: [carrera.catalog.2025-2026]
+catalogue_status:
+  surface_piece_inventory: not_yet_extracted
+  geometry_status: unknown
+  slot_rail_system: false
+builder_policy:
+  include_in_slot_rail_builder: false
+  future_surface_builder: possible

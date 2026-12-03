@@ -1,0 +1,17 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.digital-124
+  manufacturer: Carrera
+  family: DIGITAL 124
+  vehicle_scale: "1:24"
+  track_scale: "1:24"
+  physical_platform_id: carrera.track-platform.124
+  control: digital
+  max_simultaneous_cars: 4
+  source_ids: [carrera.catalog.2025-2026, carrera.catalog.2013]
+shared_track_piece_catalog: ../platform-124/catalog.yaml
+digital_accessory_catalog: ../digital-132/catalog.yaml
+notes:
+  - "The 2025/2026 catalogue lists the same 1:24 track-piece references for DIGITAL 124 and DIGITAL 132."
+  - "Do not duplicate the physical rail catalogue."
+  - "Confirm firmware, controller and accessory compatibility separately from rail compatibility."

@@ -1,0 +1,15 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.go-plus
+  manufacturer: Carrera
+  family: GO!!! Plus
+  vehicle_scale: "1:43"
+  track_scale: "1:43"
+  physical_platform_id: carrera.track-platform.143
+  control: analogue_plus_electronic_features
+  status: historical_or_market_dependent
+  source_ids: [carrera.catalog.2025-2026]
+shared_track_piece_catalog: ../go/catalog.yaml
+notes:
+  - "Introduced in 2017 according to Carrera 2025/2026 catalogue history."
+  - "GO!!! platform relationship is a candidate; verify compatibility by article number and physical test."

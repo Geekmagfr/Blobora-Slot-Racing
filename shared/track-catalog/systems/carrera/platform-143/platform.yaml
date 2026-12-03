@@ -1,0 +1,38 @@
+schema_version: "1.0"
+platform_id: carrera.track-platform.143
+manufacturer: Carrera
+name: "Carrera 1:43 track platform"
+track_scale: "1:43"
+nominal_track_width_mm:
+  value: null
+  status: unknown
+  candidates:
+    - value: 114
+      status: manufacturer_catalogue
+      source_id: carrera.catalog.2013
+    - value: 110
+      status: manufacturer_catalogue
+      source_id: carrera.catalog.2025-2026
+  note: "Different published values/conventions; resolve by measuring a physical track section."
+units: mm
+compatible_ranges:
+  - carrera.go
+  - carrera.digital-143
+  - carrera.go-plus
+compatibility_status: shared_family_relationship_requires_part_level_validation
+geometry_status: incomplete
+placement_ready: false
+known_straight_lengths_mm:
+  - value: 342
+    product_numbers: ["61602"]
+    source_id: carrera.catalog.2025-2026
+unknown_interfaces:
+  lane_center_spacing_mm: null
+  slot_width_mm: null
+  slot_depth_mm: null
+  connector_profile: null
+  port_transforms: null
+  connection_tolerance_mm: null
+notes:
+  - "DIGITAL 143 is a historical digital system, not an electronics-compatible GO!!! system."
+  - "GO!!! Plus is tracked as a related range; do not assume every accessory is interchangeable."

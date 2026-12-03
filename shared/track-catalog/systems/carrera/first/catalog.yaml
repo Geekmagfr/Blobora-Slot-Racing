@@ -1,0 +1,30 @@
+schema_version: "1.0"
+system:
+  system_id: carrera.first
+  manufacturer: Carrera
+  family: FIRST
+  vehicle_scale: "1:50"
+  track_scale: "1:50"
+  physical_platform_id: carrera.track-platform.first
+  control: battery_powered_analogue
+  source_ids: [carrera.catalog.2025-2026]
+catalogue_products:
+  - product_number: "67001"
+    name: "FIRST One Fits All extension pack"
+    contents: [straight, narrowing_section, rotating_gate, supports]
+    geometry_status: unknown
+  - product_number: "67002"
+    name: "FIRST Track Pack"
+    contents: [straight, narrowing_section, curve_x2, supports]
+    geometry_status: unknown
+  - product_number: "65500"
+    name: "Speed controller"
+    category: controller
+  - product_number: "65508"
+    name: "Double contact cards, 8 pieces"
+    category: electrical_consumable
+piece_definitions: []
+notes:
+  - "Pack contents are not individual part numbers."
+  - "No individual rail geometry or dimensions have been asserted."
+  - "This family is intentionally separate from GO!!!."

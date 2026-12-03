@@ -1,53 +1,34 @@
 # BLOBORA shared track catalog
 
-Canonical, application-independent catalog of physical slot-car track systems and track pieces.
+Canonical, application-independent catalog of Carrera and other slot-car track systems.
 
-## Why this exists
+## Architecture
 
-The Builder needs a reliable description of every piece that can be placed in a circuit. The same definition must also be usable by:
+The catalog distinguishes three layers:
 
-- 2D circuit layout and snapping;
-- 3D circuit preview and scene generation;
-- circuit closure, collision and lane-length validation;
-- inventory and shopping/parts lists;
-- CAD models and printable adapters;
-- importers/exporters for external track-planning software.
+1. **Physical platform** — rail dimensions, lane/slot geometry, connection profile and physical piece definitions.
+2. **Commercial/electronic system** — DIGITAL 132, DIGITAL 124, EVOLUTION, GO!!!, FIRST, etc.; describes vehicle scale, control technology and supported features.
+3. **Product reference** — Carrera article number, market/year, pack quantity and lifecycle status.
 
-This catalog is shared project data, not Builder UI data and not a 3D-model collection.
+A commercial range is not automatically a distinct physical platform. DIGITAL 132, DIGITAL 124 and EVOLUTION use the Carrera 1:24 track platform; their electronic capabilities and vehicle scales differ. GO!!! and DIGITAL 143 belong to the narrower 1:43 platform. FIRST and HYBRID are separate families and must not be merged into either platform.
 
-## Layout
+## Repository layout
 
 - `schema/`: versioned machine-readable contracts.
-- `systems/<manufacturer>/<system>/`: one catalog per physical track system.
-- `imports/`: temporary or reviewed source imports; never treat raw imports as canonical without normalization and provenance.
+- `systems/carrera/`: Carrera platform and range definitions.
+- `systems/carrera/digital-132/`: compatibility view and D132-specific catalogue.
+- `imports/`: reviewed source imports only; raw third-party data is never canonical by default.
 
-## Canonical identity
+## Data quality rules
 
-Every physical piece has a stable `piece_id` independent of product name, language, image, product number or UI label. Product numbers are identifiers supplied by the manufacturer and may vary by market or edition.
+- All dimensions use millimetres.
+- Every known value records its source and evidence class.
+- `unknown` is a valid and preferred value when evidence is absent.
+- Catalogue radius labels are not enough to define lane centre-lines or connector transforms.
+- A catalogue entry is not placement-ready until footprint, lane paths, slots and ports are defined and validated.
+- A product number identifies a marketed item, not necessarily a unique geometry.
+- No third-party library, image or database is redistributed until its licence permits it.
 
-## Geometry contract
+## Carrera coverage
 
-A piece definition separates:
-1. physical footprint;
-2. track/lane centreline geometry;
-3. slot/guide geometry;
-4. electrical rails and contacts;
-5. connection ports and mating rules;
-6. elevation and banking;
-7. visual/3D assets.
-
-Unknown dimensions remain null with an explicit status. Never derive slot centre lines from the outside footprint unless the source explicitly supports that derivation.
-
-## Builder contract
-
-The Builder places catalog pieces by connecting compatible ports. It reads geometry from this catalog and stores placed-piece transforms and user choices in a circuit document. It must not rewrite catalog definitions when a user edits a circuit.
-
-See [Builder integration](BUILDER_INTEGRATION.md) and [the data schema](schema/track-piece.schema.json).
-
-## Current systems
-
-- [Carrera DIGITAL 132](systems/carrera/digital-132/README.md) — initial source-backed catalog; geometry is intentionally incomplete pending measurements.
-
-## Provenance and licensing
-
-Each value carries a source reference and confidence/status. External software databases and community files are research inputs only. Do not copy or redistribute third-party catalogs, images or source files until their license and terms permit it.
+See [Carrera systems index](systems/carrera/README.md) and [source register](systems/carrera/sources.yaml).

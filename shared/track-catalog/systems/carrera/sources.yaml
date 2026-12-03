@@ -1,0 +1,82 @@
+schema_version: "1.0"
+sources:
+  - source_id: carrera.catalog.2025-2026
+    title: "Carrera catalogue 2025/2026 (Czech edition)"
+    kind: manufacturer_catalogue
+    url: "https://shopsys.gamehouse.cz/db/downloads/416_carrera_katalog_2025_cz_web.indd.pdf"
+    supports: [range_history, platform_families, d132_track_parts, d124_track_parts, evolution_track_parts, go_track_parts, first_track_parts, hybrid_range]
+    confidence: manufacturer_catalogue_secondary_host
+    notes: "Carrera-branded catalogue. Used for product numbers, family names and explicit dimensions/features. Page/line references are recorded in the system files."
+  - source_id: carrera.catalog.2024
+    title: "Carrera catalogue 2024"
+    kind: manufacturer_catalogue
+    url: "https://device.report/m/7b070ecd60574c731a59541bcc47e1b6c9091f097e8e5d86ce6aed1792201d67"
+    supports: [range_crosscheck, d132_curve_radii, product_numbers]
+    confidence: manufacturer_catalogue_secondary_host
+  - source_id: carrera.catalog.2023
+    title: "Carrera Catalogue 2023"
+    kind: manufacturer_catalogue
+    url: "https://www.toy.cz/db/downloads/370_carrera_katalog_2023_original.pdf"
+    supports: [track_scale, curve_radii, product_numbers, straight_lengths]
+    confidence: manufacturer_catalogue_secondary_host
+  - source_id: carrera.catalog.2020
+    title: "Carrera Catalog 2020"
+    kind: manufacturer_catalogue_archive
+    url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202020.pdf"
+    supports: [curve_radii, curve_angles, historical_product_numbers]
+    confidence: manufacturer_catalogue_archive
+  - source_id: carrera.catalog.2013
+    title: "Carrera Catalogue ROW 2013"
+    kind: manufacturer_catalogue
+    url: "https://www.carreraclub.com/fileadmin/user_upload/downloads/Carrera_Catalogue_ROW_2013_screen.pdf"
+    supports: [system_scale_comparison, digital143, digital124, digital132, evolution, go]
+    confidence: manufacturer_catalogue_archive
+  - source_id: carrera.catalog.2009
+    title: "Carrera Catalog 2009"
+    kind: manufacturer_catalogue_archive
+    url: "https://slot32.de/media/files/pdf/carrera/car-cat/carrera_folder_2009_us.pdf"
+    supports: [historical_track_part_numbers, d132_d124_track_parts]
+    confidence: manufacturer_catalogue_archive
+  - source_id: carrera.official.spare-parts
+    title: "Carrera official spare parts and downloads"
+    kind: manufacturer_website
+    url: "https://carrera-toys.com/fr-eu/pages/page-de-destination-recherche-de-pieces-detachees"
+    supports: [range_existence, spare_parts_entry_points]
+    confidence: official
+  - source_id: carrera-fun.slot-track-architect
+    title: "Slot Track Architect / AutoGen / Mapper"
+    kind: third_party_software
+    url: "https://www.carrera-fun.com/track_architect/"
+    supports: [cross_range_piece_inventory_candidate, software_crosscheck]
+    confidence: candidate_not_extracted
+    notes: "Tool advertises support for FIRST, GO, EVOLUTION, DIGITAL 132, DIGITAL 124 and HYBRID. No underlying data has been imported."
+  - source_id: carrera-fun.slot-track-mapper
+    title: "Slot Track Mapper"
+    kind: third_party_software
+    url: "https://www.carrera-fun.com/?page_id=9456"
+    supports: [cross_range_mapping_candidate]
+    confidence: candidate_not_extracted
+  - source_id: dienstac.carrera-database
+    title: "Carrera-Datenbank ADi"
+    kind: community_database
+    url: "https://www.dienstac.de/adi/fl_07G.php"
+    supports: [historical_range_and_product_crosscheck]
+    confidence: community_reference_not_geometry
+  - source_id: carreraslots.track-measurements
+    title: "Carrera Track Measurements"
+    kind: specialist_retailer_reference
+    url: "https://www.carreraslots.com/cp_carrera_help.html"
+    supports: [track_width, shoulder_width, edge_radii]
+    confidence: secondary_source
+  - source_id: slotcar-union.go-2009
+    title: "Carrera GO!!! accessory catalogue 2009/2010"
+    kind: manufacturer_catalogue_archive
+    url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202009-2010.pdf"
+    supports: [go_historical_piece_numbers]
+    confidence: manufacturer_catalogue_archive
+  - source_id: ur30.track-library-format
+    title: "Ultimate Racer 3.0 track library format guide"
+    kind: software_documentation
+    url: "https://www.phantomdrum.co.uk/scalexracer/circuits/ur/sxr-user-guide.pdf"
+    supports: [external_library_format_research]
+    confidence: format_example_only
