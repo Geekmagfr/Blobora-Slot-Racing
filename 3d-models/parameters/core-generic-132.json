@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.1.0",
+  "configuration": {
+    "id": "core-generic-132",
+    "name": "Core Generic 1:32",
+    "status": "pre-cad",
+    "units": "mm",
+    "scale": "1:32"
+  },
+  "datum": {
+    "origin": [0.0, 0.0, 0.0],
+    "origin_description": "Centre du pivot du guide",
+    "x_positive": "forward",
+    "y_positive": "left",
+    "z_positive": "up",
+    "track_plane_z": 0.0,
+    "symmetry_plane_y": 0.0
+  },
+  "geometry": {
+    "wheelbase": 72.0,
+    "front_axle_x": 36.0,
+    "rear_axle_x": -36.0,
+    "front_track": 54.0,
+    "rear_track": 56.0,
+    "core_width": 44.0,
+    "core_length": 80.0,
+    "core_front_x": 40.0,
+    "core_rear_x": -40.0,
+    "front_wheel_diameter": null,
+    "rear_wheel_diameter": null,
+    "front_axle_z_expression": "front_wheel_diameter / 2",
+    "rear_axle_z_expression": "rear_wheel_diameter / 2"
+  },
+  "structure": {
+    "base_thickness": 2.5,
+    "front_crossmember_thickness": 3.0,
+    "flex_module": {
+      "length": 36.0,
+      "count": 2,
+      "beam_width": 3.0,
+      "beam_thickness": 1.2,
+      "lateral_offset": 18.0,
+      "root_radius_min": 2.0
+    },
+    "rear_module": {
+      "rigidity_target": "high",
+      "bearing_boss_dimensions": null,
+      "crown_clearance": null
+    }
+  },
+  "mechanical_references": {
+    "axle_diameter_reference": 2.38,
+    "axle_bore_first_print_test": 2.41,
+    "crown_teeth_reference": 27,
+    "gear_profile": {
+      "pinion_teeth": null,
+      "module": null,
+      "pressure_angle_degrees": null,
+      "tooth_width": null,
+      "backlash": null,
+      "status": "not_measured"
+    }
+  },
+  "interfaces": {
+    "motor": {
+      "mount_type": "replaceable_motor_pod",
+      "motor_family": null,
+      "adjustment_x": null,
+      "adjustment_z": null
+    },
+    "guide": {
+      "pivot_x": 0.0,
+      "pivot_y": 0.0,
+      "vertical_play": null,
+      "rotation_limit_degrees": null
+    },
+    "lego": {
+      "adapter": "removable",
+      "stud_pitch": 8.0
+    },
+    "electrical_contacts": {
+      "left_channel": null,
+      "right_channel": null
+    }
+  },
+  "manufacturing": {
+    "process": "FDM",
+    "candidate_materials": ["PETG", "PA12"],
+    "xy_compensation": 0.0,
+    "z_compensation": 0.0,
+    "hole_compensation": 0.0,
+    "fit_clearance": null,
+    "status": "requires_printer_calibration"
+  },
+  "validation": {
+    "dimensional": "not_tested",
+    "fit": "not_tested",
+    "flex": "not_tested",
+    "track": "not_tested"
+  },
+  "notes": [
+    "Valeurs initiales de conception, non validées par essais.",
+    "Les champs null doivent être renseignés à partir de composants mesurés.",
+    "Ne pas déduire la compatibilité d'un engrenage du seul nombre de dents.",
+    "Les paramètres dérivés doivent être recalculés dans le modèle CAO."
+  ]
+}
