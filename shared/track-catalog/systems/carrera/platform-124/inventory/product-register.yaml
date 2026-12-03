@@ -48,6 +48,26 @@ sources:
     market: EU
     edition: "Official shop category reviewed 2026-12-03"
     evidence: "General racetrack accessories collection used as a discovery index; non-1:24 platform products are excluded."
+  - source_id: carrera.shop.track-components.2026-12
+    market: EU
+    edition: "Official shop listing reviewed 2026-12-03"
+    evidence: "Current Carrera listings for 20085020, 20085219 and 20085220."
+  - source_id: carrera.shop.track-decorations
+    market: EU
+    edition: "Official shop category reviewed 2026-12-03"
+    evidence: "Official trackside decoration listings; target-system compatibility recorded only when manufacturer-stated."
+  - source_id: carrera.shop.digital-124-range
+    market: EU
+    edition: "Official DIGITAL 124 product listing reviewed 2026-12-03"
+    evidence: "Pages 13–14 include current trackside structures and decoration references."
+  - source_id: carrera.shop.tire-stacks.20021130
+    market: EU
+    edition: "Official product page reviewed 2026-12-03"
+    evidence: "1:24 Tire Stacks product page with stated range applicability and included components."
+  - source_id: carrera.shop.grandstand-figures.20021146
+    market: EU
+    edition: "Official product page reviewed 2026-12-03"
+    evidence: "Product page identifies 50 figures and DIGITAL 124/132 and EVOLUTION applicability."
 records:
   - article_number: "20577"
     commercial_name: "Standard curve R1 1/30°"
@@ -764,10 +784,11 @@ records:
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "85220"
-    commercial_name: "Track barrier and barrier holders, 3 m"
+    exact_shop_article_number: "20085220"
+    commercial_name: "Guardrail Set (catalogue description: barrier and holders, 3 m)"
     category: track_barrier
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
-    source_ids: [carrera.catalog.2025-2026]
+    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12]
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "85509"
@@ -778,12 +799,16 @@ records:
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "21130"
-    commercial_name: "Protective wall"
-    category: track_barrier
+    exact_shop_article_number: "20021130"
+    commercial_name: "Tire stacks"
+    category: trackside_accessory
     applicable_ranges: [EVOLUTION, DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.catalog.2025-2026]
-    identity_status: listed_in_catalogue
+    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-decorations, carrera.shop.tire-stacks.20021130]
+    identity_status: conflicted_description
+    conflict_group: article_21130_identity
     lifecycle: unknown
+    contents_summary: "Carrera states 24 mounts and six tire elements, each containing nine tire stacks of three tires."
+    notes: "The current official product page calls this a 1:24 tire-stack decoration set for DIGITAL 124, DIGITAL 132 and EVOLUTION. The 2025/2026 catalogue transcription calls the same reference a protective wall; retain the discrepancy."
 
   - article_number: "30368"
     exact_shop_article_number: "20030368"
@@ -881,6 +906,55 @@ records:
     identity_status: listed_in_official_shop
     lifecycle: unknown
 
+  - article_number: "85020"
+    exact_shop_article_number: "20085020"
+    commercial_name: "Guardrail Holder Set"
+    category: track_barrier_accessory
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_ids: [carrera.shop.track-components.2026-12]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "85219"
+    exact_shop_article_number: "20085219"
+    commercial_name: "Guardrail mounts"
+    category: track_barrier_accessory
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_ids: [carrera.shop.track-components.2026-12]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "21143"
+    exact_shop_article_number: "20021143"
+    commercial_name: "Grand Stand Building"
+    category: trackside_building
+    applicable_ranges: [DIGITAL_124]
+    source_ids: [carrera.shop.digital-124-range]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "21144"
+    exact_shop_article_number: "20021144"
+    commercial_name: "Pit Stop Building with VIP Floor"
+    category: trackside_building
+    applicable_ranges: [DIGITAL_124]
+    source_ids: [carrera.shop.digital-124-range]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "21145"
+    exact_shop_article_number: "20021145"
+    commercial_name: "Advertising Arch Building"
+    category: trackside_building
+    applicable_ranges: [DIGITAL_124]
+    source_ids: [carrera.shop.digital-124-range]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+  - article_number: "21146"
+    exact_shop_article_number: "20021146"
+    commercial_name: "Unpainted Figure Set: Grandstand Kit"
+    category: trackside_decoration
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_ids: [carrera.shop.digital-124-range, carrera.shop.grandstand-figures.20021146]
+    identity_status: listed_in_official_shop
+    lifecycle: unknown
+    pack_quantity: 50
 open_conflicts:
   - conflict_id: standard_straight_two_pack
     articles: ["20510", "20501", "20601"]
@@ -918,6 +992,11 @@ open_conflicts:
     resolution: partially_resolved_by_2024_catalogue
     authoritative_article_number: "20030373"
     notes: "The 2024 catalogue and current official shop identify a three-section chicane. The 2025/2026 catalogue extraction still says narrowing section; inspect the original pages before closing the conflict."
+  - conflict_id: article_21130_identity
+    articles: ["21130"]
+    summary: "The 2025/2026 catalogue transcription labels 21130 as a protective wall, while the current official Carrera shop identifies it as Tire Stacks."
+    resolution: unresolved
+    notes: "The official product page describes a 1:24 track-decoration set compatible with DIGITAL 124, DIGITAL 132 and EVOLUTION. Keep both descriptions until the original 2025/2026 catalogue page is checked."
   - conflict_id: digital_pit_lane_generations
     articles: ["30346", "30356"]
     summary: "The 2012 and 2025/2026 catalogues use different article numbers for a Pit Stop/PIT Lane product."
