@@ -1,36 +1,55 @@
-# BLOBORA Slot Racing — Roadmap
+# Blobora Slot Racing — Feuille de route
 
-## Track catalog and Builder data
+Cette feuille décrit l'ordre de livraison. Un élément prévu ou à étudier n'est pas une fonction disponible. L'état du catalogue et ses critères de complétude figurent dans [shared/track-catalog/README.md](shared/track-catalog/README.md).
 
-### Active scope — Carrera 1:24 track platform / vehicle scales 1:24 and 1:32
+## Fondations existantes
 
-The exhaustive catalog work in the current roadmap is restricted to Carrera's 1:24 physical track platform, used by:
+Le dépôt contient un registre Carrera sourcé, avec des références confirmées et des réconciliations de catalogue. Le périmètre exhaustif actif porte sur la plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION. Les voitures DIGITAL 132 sont à l'échelle 1:32; leurs rails appartiennent à cette plateforme 1:24. Il ne faut pas confondre l'échelle des voitures avec celle des rails.
 
-- Carrera DIGITAL 124 — cars 1:24, track 1:24.
-- Carrera DIGITAL 132 — cars 1:32, track 1:24.
-- Carrera EVOLUTION — cars 1:32, track 1:24.
-- Relevant historical ranges only where their rails can be demonstrated to belong to this platform (for example selected EXCLUSIV / PRO-X generations). Historical connector and electrical compatibility must be assessed separately.
+## Jalons applicatifs — progression
 
-The catalog is maintained once in `shared/track-catalog/systems/carrera/platform-124/`. Range profiles reference that physical catalog and define their own electronic/control features. No duplicated rail geometry per range.
+### J0 — Intégration visible dans Blobora Portal
+Afficher Blobora SR dans le portail, avec sa propre entrée dans le menu latéral et une page d'accueil fonctionnelle. Examiner d'abord les conventions du dépôt Portal : découverte/activation des modules, navigation, authentification, rôles, migrations, traductions et Stock.  
+**Acceptation :** le module est détecté selon le contrat existant, l'entrée et ses liens fonctionnent, l'accès est autorisé par le portail et le français est la langue initiale.
 
-#### Work packages
+### J1 — Rôles et périmètre
+Définir les permissions lecteur, gestionnaire et administrateur en réutilisant le noyau. Distinguer consultation, modification et administration; vérifier les droits côté serveur et l'isolation des organisations.
 
-- [ ] **CAT-124-01 — Exhaustive product inventory:** collect every Carrera 1:24-platform track-piece and accessory reference across official catalogues, spare-parts lists and historical editions; record market, year, status, pack quantity and source.
-- [ ] **CAT-124-02 — Source reconciliation:** compare manufacturer catalogues with software libraries and specialist databases; document conflicts and licensing; do not redistribute restricted datasets.
-- [ ] **CAT-124-03 — Geometric specification:** establish footprint, track width, lane centre-lines, slot path, curve centre-line radii, angles, elevation/banking, shoulder dimensions and connection ports for each unique piece.
-- [ ] **CAT-124-04 — Digital-specific components:** document D124/D132 lane changes, pit modules, narrowing sections, sensors and electrical interfaces independently from passive track geometry.
-- [ ] **CAT-124-05 — Physical validation:** measure representative rails and connectors; publish measurement method, tolerances, confidence and test evidence.
-- [ ] **CAT-124-06 — Builder-ready release:** validate catalog files against JSON Schema, run consistency tests, and only mark pieces placement-ready when all required geometry and ports are authoritative or validated.
-- [ ] **CAT-124-07 — CAD/3D assets:** create parametric source models and derived exports for the validated 1:24-platform parts.
+### J2 — Inventaire
+Créer et consulter des articles, catégories, quantités, état, références, compatibilités et emplacements. Inclure rails, voitures, pièces, alimentation, manettes, adaptateurs et accessoires. Examiner le module Stock du portail avant réutilisation. Distinguer quantité possédée, requise, disponible et prêtée.
 
-### Deferred scope — all other scales and track platforms
+### J3 — Catalogue de rails utilisable
+Stabiliser schéma, unités, profils de gamme, niveaux de validation et ports géométriques. Préserver le catalogue existant. Commencer par les rails Carrera de la plateforme 1:24 nécessaires à DIGITAL 132. Les pièces incomplètes ne sont pas prêtes pour un placement exact.
 
-- [ ] **MILESTONE TBD — Other Carrera scales/platforms:** future work to inventory and model all other Carrera scales and track families, including 1:43 (GO!!! / DIGITAL 143 / GO!!! Plus), 1:50 (FIRST), HYBRID surface layouts and other vintage/non-1:24 systems.
+### J4 — Conception 2D
+Créer, modifier et enregistrer un circuit avec des pièces validées. Afficher échelle, dimensions, nombre de pièces, longueurs estimées et erreurs de fermeture. Les incompatibilités doivent être explicites; ne jamais inventer une correction géométrique.
 
-**Schedule: not defined. Priority: not scheduled. Start condition: to be decided in a future roadmap revision.**
+### J5 — Stock et partage des circuits
+Relier le circuit à un stock réel ou à un inventaire théorique. Exporter une liste de pièces et partager selon les permissions. Distinguer clairement les pièces possédées des pièces requises.
 
-Until that milestone is defined, other-scale folders and records are placeholders/reference notes only. They are outside the current exhaustive-catalog commitment and must not be presented as complete or Builder-ready.
+### J6 — Ergonomie 2D et tactile
+Améliorer sélection, déplacement, rotation, annulation/rétablissement, zoom, clavier et gestes tactiles. Garder les interactions accessibles et compréhensibles.
 
-## Completion definition
+### J7 — Vue 3D
+Construire une visualisation dérivée de la géométrie validée. Ajouter caméra, zoom, rotation et commandes souris/clavier/tactile. Évaluer la manette et prévoir un mode de secours. Mesurer les performances.
 
-The 1:24-platform catalog is not considered exhaustive merely because current catalogue pages are listed. Exhaustiveness requires a documented review of available Carrera catalogue editions and spare-parts sources, a deduplicated article-number register, a status for discontinued items, source traceability, and an explicit unresolved-items report. Geometric completeness is a separate acceptance gate.
+### J8 — Relief et environnement réel
+Modéliser élévations, pentes et inclinaisons lorsque des limites fiables sont disponibles. Considérer l'espace d'une pièce, les meubles et les décors 3D après maîtrise des formats, licences et unités.
+
+### J9 — Échange et interopérabilité
+Évaluer les formats ouverts et logiciels existants selon fidélité, licence, documentation et maintenabilité. Choisir les formats avant d'implémenter import/export.
+
+### J10 — Génération locale
+Étudier un générateur déterministe fonctionnant localement sans modèle distant ni jetons. Contraintes possibles : pièces en stock, quantité, dimensions, longueur, voies et difficulté. Toute proposition passe le validateur géométrique.
+
+### J11 — Gestion associative
+Étudier les liens vers Adhérents et Cotisations du portail. Ne pas dupliquer la source de vérité sur membres et groupes.
+
+### J12 — Simulation et fonctions avancées
+Évaluer physique, grip, dérapage, commandes et accélération GPU après validation des fondations. La simulation n'est pas une promesse de réalisme sans modèle explicité, mesures et calibrage.
+
+## Périmètres différés
+Les autres familles de rails et échelles restent hors engagement exhaustif courant. Les fonctions de fabrication additive (loopings, adaptateurs, supports, châssis), les décors importés et les simulations restent des pistes à étudier dans [la liste dédiée](docs/FONCTIONS_DIFFEREES.md).
+
+## Conditions de livraison
+Chaque jalon a un objectif démontrable, des critères d'acceptation, un plan de contrôle adapté, une stratégie de compatibilité et une PR assez petite pour être revue. Toute dépendance de 3D, import ou simulation nécessite une étude des licences, performances, risques et modes dégradés.
