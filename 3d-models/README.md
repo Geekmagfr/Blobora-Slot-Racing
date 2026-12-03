@@ -4,6 +4,16 @@ Ce dossier regroupe la conception mécanique, les spécifications paramétriques
 
 L'objectif est de concevoir un **Core Chassis indépendant des fabricants**, auquel pourront être raccordés des modules et adaptateurs pour différents moteurs, trains roulants, guides, transmissions et carrosseries.
 
+## Auteur et attribution
+
+**Auteur original : Eric Fourchon**, à l'origine des projets Blobora publiés depuis [Geekmag.fr](https://Geekmag.fr).
+
+Le Core Chassis présenté dans ce dossier est une conception originale du projet Blobora Slot Racing. Toute redistribution des fichiers de conception et tout produit fabriqué à partir de ceux-ci doivent conserver les mentions d'attribution et de licence applicables. Les adaptations redistribuées doivent également signaler les modifications apportées, avec leur date et une brève description, conformément à la licence.
+
+## Licence
+
+Les fichiers de conception matérielle contenus dans ce dossier sont publiés sous **CERN Open Hardware Licence Version 2 – Permissive (`CERN-OHL-P-2.0`)**. Voir le fichier [LICENSE](LICENSE) pour le texte intégral. Cette licence couvre le contenu de `3d-models/` uniquement ; elle ne détermine pas la licence du reste du dépôt.
+
 ## État du projet
 
 | Étape | Sujet | État |
