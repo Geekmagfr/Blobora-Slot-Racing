@@ -8,24 +8,28 @@
     "scale": "1:32"
   },
   "datum": {
-    "origin": [0.0, 0.0, 0.0],
+    "origin": [
+      0,
+      0,
+      0
+    ],
     "origin_description": "Centre du pivot du guide",
     "x_positive": "forward",
     "y_positive": "left",
     "z_positive": "up",
-    "track_plane_z": 0.0,
-    "symmetry_plane_y": 0.0
+    "track_plane_z": 0,
+    "symmetry_plane_y": 0
   },
   "geometry": {
-    "wheelbase": 72.0,
-    "front_axle_x": 36.0,
-    "rear_axle_x": -36.0,
-    "front_track": 54.0,
-    "rear_track": 56.0,
-    "core_width": 44.0,
-    "core_length": 80.0,
-    "core_front_x": 40.0,
-    "core_rear_x": -40.0,
+    "wheelbase": 72,
+    "front_axle_x": 36,
+    "rear_axle_x": -36,
+    "front_track": 54,
+    "rear_track": 56,
+    "core_width": 44,
+    "core_length": 80,
+    "core_front_x": 40,
+    "core_rear_x": -40,
     "front_wheel_diameter": null,
     "rear_wheel_diameter": null,
     "front_axle_z_expression": "front_wheel_diameter / 2",
@@ -33,14 +37,14 @@
   },
   "structure": {
     "base_thickness": 2.5,
-    "front_crossmember_thickness": 3.0,
+    "front_crossmember_thickness": 3,
     "flex_module": {
-      "length": 36.0,
+      "length": 36,
       "count": 2,
-      "beam_width": 3.0,
+      "beam_width": 3,
       "beam_thickness": 1.2,
-      "lateral_offset": 18.0,
-      "root_radius_min": 2.0
+      "lateral_offset": 14,
+      "root_radius_min": 2
     },
     "rear_module": {
       "rigidity_target": "high",
@@ -69,14 +73,14 @@
       "adjustment_z": null
     },
     "guide": {
-      "pivot_x": 0.0,
-      "pivot_y": 0.0,
+      "pivot_x": 0,
+      "pivot_y": 0,
       "vertical_play": null,
       "rotation_limit_degrees": null
     },
     "lego": {
       "adapter": "removable",
-      "stud_pitch": 8.0
+      "stud_pitch": 8
     },
     "electrical_contacts": {
       "left_channel": null,
@@ -85,10 +89,13 @@
   },
   "manufacturing": {
     "process": "FDM",
-    "candidate_materials": ["PETG", "PA12"],
-    "xy_compensation": 0.0,
-    "z_compensation": 0.0,
-    "hole_compensation": 0.0,
+    "candidate_materials": [
+      "PETG",
+      "PA12"
+    ],
+    "xy_compensation": 0,
+    "z_compensation": 0,
+    "hole_compensation": 0,
     "fit_clearance": null,
     "status": "requires_printer_calibration"
   },
@@ -102,6 +109,7 @@
     "Valeurs initiales de conception, non validées par essais.",
     "Les champs null doivent être renseignés à partir de composants mesurés.",
     "Ne pas déduire la compatibilité d'un engrenage du seul nombre de dents.",
-    "Les paramètres dérivés doivent être recalculés dans le modèle CAO."
+    "Les paramètres dérivés doivent être recalculés dans le modèle CAO.",
+    "G4 geometry review: flexure lateral offset changed from the initial ±18 mm sketch to ±14 mm to keep the longitudinal flexures clear of the transverse axle-bearing bores. This is a revised prototype layout, subject to CAD inspection."
   ]
 }
