@@ -1,5 +1,14 @@
 schema_version: "1.3"
 sources:
+  - source_id: carrera.shop.guardrail.20085509
+    title: "Carrera official shop — 20 m guardrail"
+    kind: manufacturer_shop_product_page
+    url: "https://carrera-toys.com/en-eu/products/20085509-carrera-guardrail-20m-digital-124-132-evolution"
+    market: EU
+    supports: [guardrail, length, scale_124, applicable_ranges, replacement_track_accessory]
+    confidence: official_product_page
+    last_reviewed: "2026-12-03"
+    notes: "Carrera states 20 m length and compatibility with DIGITAL 124, DIGITAL 132 and EVOLUTION."
   - source_id: carrera.shop.track-components.2026-12
     title: "Carrera official shop — track barriers and holders"
     kind: manufacturer_shop_category
