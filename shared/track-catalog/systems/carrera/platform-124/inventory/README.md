@@ -23,3 +23,23 @@ Known discrepancies are recorded under `open_conflicts` in the YAML. In particul
 - the Pit Lane reference differs between the 2012 and 2025/2026 catalogues.
 
 Do not merge or rename these records until the original catalogue pages, spare-parts lists and physical parts have been cross-checked.
+
+## 2024 catalogue reconciliation
+
+A detailed transcription of the 2024 German/English Carrera catalogue is maintained in [catalogue-reconciliation-2024.yaml](catalogue-reconciliation-2024.yaml). It records exact article numbers as printed, including the leading `200` prefix, the catalogue page, pack quantity and applicable range.
+
+This evidence materially clarifies several earlier ambiguities:
+
+- the two-piece 345 mm standard-straight pack is printed as `20020601`;
+- the 115 mm and 86 mm short straights are printed as `20020611` and `20020612`;
+- `20020517` is a passive lane-change section (two sections), not a powered digital lane-change assembly;
+- `20020587` is a four-section crossing assembly;
+- digital lane-change and pit-lane products use the `200303xx` family, while older catalogues may display the same suffix without the leading `200`.
+
+For data interchange, retain both the exact printed manufacturer article number and the legacy number without the leading `200` as separate fields. Do not assume every historical catalogue used the same printed format.
+
+## Important correction about Carrera spare-parts lists
+
+The official July 2026 DIGITAL 124, DIGITAL 132 and EVOLUTION documents linked by Carrera are vehicle spare-parts overviews. They associate car model item numbers with replacement vehicle components (axles, tyres, guide keels, circuit boards, etc.). They are **not** rail-section catalogues and cannot establish the completeness of the track-piece inventory.
+
+The official Carrera shop is useful for track accessories and replacement pieces; for example, article `20085201` is the standard track-support set, described by Carrera as six components. Such shop listings must be classified separately from car spare parts and from the physical rail geometry library.
