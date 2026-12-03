@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geekmag.fr/blobora/schemas/track-catalog.schema.json",
+  "title": "BLOBORA Track Catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "system",
+    "geometry_status",
+    "placement_ready"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "catalog_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "platform_id": {
+      "type": "string"
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "manufacturer",
+        "family"
+      ],
+      "properties": {
+        "system_id": {
+          "type": "string"
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "vehicle_scale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "track_scale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "physical_platform_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "control": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_simultaneous_cars": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "units": {
+      "const": "mm"
+    },
+    "shared_platform_catalog": {
+      "type": "string"
+    },
+    "piece_families": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/piece"
+        }
+      }
+    },
+    "catalogue_products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "electronics_and_system_accessories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "accessory_products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "geometry_status": {
+      "enum": [
+        "authoritative",
+        "derived",
+        "approximate",
+        "incomplete",
+        "unknown"
+      ]
+    },
+    "placement_ready": {
+      "type": "boolean"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "piece": {
+      "type": "object",
+      "properties": {
+        "piece_id": {
+          "type": "string"
+        },
+        "product_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "product_number": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "length_mm": {
+          "type": "number"
+        },
+        "radius_mm": {
+          "type": "number"
+        },
+        "angle_deg": {
+          "type": "number"
+        },
+        "geometry_status": {
+          "enum": [
+            "authoritative",
+            "derived",
+            "approximate",
+            "incomplete",
+            "unknown"
+          ]
+        },
+        "system_specific": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "product_number",
+        "name"
+      ],
+      "properties": {
+        "product_number": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "geometry_status": {
+          "type": "string"
+        },
+        "length_mm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

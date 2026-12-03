@@ -12,7 +12,7 @@ catalogue_products:
   - {product_number: "61602", name: "342 mm straight (2 pcs)", category: straight, length_mm: 342, geometry_status: incomplete}
   - {product_number: "61656", name: "170 mm straight (4 pcs)", category: straight, length_mm: 170, geometry_status: incomplete}
   - {product_number: "61603", name: "90 degree curve (2 pcs)", category: curve, angle_deg: 90, geometry_status: incomplete}
-  - {product_number: "61644", name: "90 degree snow/ice curve (2 pcs)", category: curve, angle_deg: 90, geometry_status: incomplete}
+  - {product_number: "61644", name: "Snow/ice curve (2 pcs)", category: curve, angle_deg: 90, geometry_status: incomplete, historical_description_conflict: "A 2009/2010 archive also depicts article 61644 as a special curved pair; exact revision/finish relationship needs verification."}
   - {product_number: "61610", name: "Narrowing (2 pcs)", category: chicane, geometry_status: unknown}
   - {product_number: "61609", name: "Crossover (2 pcs)", category: crossing, geometry_status: unknown}
   - {product_number: "61655", name: "Curve crossover 1/90 degree (2 pcs)", category: crossing, geometry_status: unknown}
@@ -37,15 +37,13 @@ catalogue_products:
   - {product_number: "61510", name: "Contact brushes (10 pcs)", category: consumable}
   - {product_number: "61639", name: "Special surface curve pair (historical)", category: historical_track}
   - {product_number: "61640", name: "Special surface straight set (historical)", category: historical_track}
-  - {product_number: "61643", name: "Rally curve/narrowing pack", category: track_pack}
-  - {product_number: "61644", name: "Snow/ice curve pair", category: special_track}
   - {product_number: "61612", name: "Curve pack", category: curve, geometry_status: unknown}
   - {product_number: "61611", name: "Tight curve pack", category: curve, geometry_status: unknown}
-  - {product_number: "61617", name: "Barrier holders", category: accessory}
 geometry_status: incomplete
 placement_ready: false
 notes:
   - "Carrera GO!!! is a 1:43 system; the 2025/2026 catalogue lists 342 mm and 170 mm straight pieces."
   - "Historical 2009/2010 accessory references are retained as historical candidates."
+  - "Article 61644 has a description/finish discrepancy between archive and current catalogue; keep as one reference pending verification."
   - "Pack references and individual rail references are distinguished only where the catalogue supports it."
   - "No lane centre-line, slot or connector geometry has been inferred."
