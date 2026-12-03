@@ -1,60 +1,103 @@
-schema_version: "1.1"
+schema_version: "1.2"
 sources:
   - source_id: carrera.catalog.2025-2026
-    title: "Carrera catalogue 2025/2026"
+    title: "Carrera catalogue 2025/2026 — Czech-language edition"
     kind: manufacturer_catalogue
     url: "https://shopsys.gamehouse.cz/db/downloads/416_carrera_katalog_2025_cz_web.indd.pdf"
-    supports: [platform_124, d124_d132_evolution_current_parts]
+    market: CZ
+    supports: [platform_124, standard_curves, shoulders, banked_curves, passive_track_sections, digital_track_modules, expansion_sets]
     confidence: manufacturer_catalogue_secondary_host
+    notes: "Pages 34 and 40-43 provide a parts inventory. The same catalogue text extraction contains conflicting article numbers for two-piece standard straights; retain this conflict."
+  - source_id: carrera.catalog.2025-us
+    title: "Carrera US Catalog 2025"
+    kind: manufacturer_catalogue
+    url: "https://www.carreraslots.com/Merchant5/graphics/00000001/Carrera%202025%20Catalog%20%282%29.pdf"
+    market: US
+    supports: [digital_124_scale, track_scale, current_system_overview]
+    confidence: manufacturer_catalogue_secondary_host
+    notes: "US/Canada assortment; use as a market-specific cross-check, not as the sole source for European article-number variants."
   - source_id: carrera.catalog.2012
     title: "Carrera Catalogue US 2012"
     kind: manufacturer_catalogue_archive
     url: "https://www.carreraclub.com/fileadmin/user_upload/downloads/Carrera_Catalogue_US_2012.pdf"
-    supports: [platform_124_piece_numbers, curve_families, shoulders, straights, digital_lane_changes, pit_stop_lane]
+    market: US
+    supports: [platform_124_piece_numbers, curve_families, shoulders, straights, passive_track_sections, historical_connectors, digital_lane_changes, pit_stop_lane]
     confidence: manufacturer_catalogue_archive
-    notes: "Pages 86-87 provide a detailed numbered parts inventory shared by DIGITAL 124, DIGITAL 132 and EVOLUTION."
+    notes: "Page 86 lists the shared 1:24 platform and separates Exclusiv/Evolution-only and Digital 124/132-only modules. It conflicts with later catalogues on several product identities."
   - source_id: carrera.catalog.2010-2011
     title: "Carrera Catalog 2010/2011"
     kind: manufacturer_catalogue_archive
     url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202010-2011.pdf"
+    market: unknown
     supports: [historical_124_platform_parts, digital_track_parts]
     confidence: manufacturer_catalogue_archive
   - source_id: carrera.catalog.2009-2010
     title: "Carrera Catalog 2009/2010"
     kind: manufacturer_catalogue_archive
     url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202009-2010.pdf"
+    market: unknown
     supports: [historical_124_platform_parts, product_number_history]
     confidence: manufacturer_catalogue_archive
   - source_id: carrera.catalog.2008-2009
     title: "Carrera Catalog 2008/2009"
     kind: manufacturer_catalogue_archive
     url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202008-2009.pdf"
+    market: US
     supports: [historical_124_platform_parts, product_number_history]
     confidence: manufacturer_catalogue_archive
   - source_id: carrera.catalog.2020
     title: "Carrera Catalog 2020"
     kind: manufacturer_catalogue_archive
     url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202020.pdf"
+    market: unknown
     supports: [curve_radii, curve_angles, historical_product_numbers]
     confidence: manufacturer_catalogue_archive
   - source_id: carrera.catalog.2024
     title: "Carrera catalogue 2024"
     kind: manufacturer_catalogue
-    url: "https://device.report/m/7b070ecd60574c731a59541bcc47e1b6c9091f097e8e5d86ce6aed1792201d67"
-    supports: [current_platform_crosscheck, d132_d124_product_numbers]
+    url: "https://www.toy.cz/db/downloads/409_carrera_katalog_2024_cz_web.pdf"
+    market: CZ
+    supports: [current_platform_crosscheck, d132_d124_product_numbers, straight_reference_variants]
     confidence: manufacturer_catalogue_secondary_host
   - source_id: carrera.catalog.2023
     title: "Carrera Catalogue 2023"
     kind: manufacturer_catalogue
     url: "https://www.toy.cz/db/downloads/370_carrera_katalog_2023_original.pdf"
+    market: CZ
     supports: [track_scale, curve_radii, product_numbers, straight_lengths]
     confidence: manufacturer_catalogue_secondary_host
   - source_id: carrera.official.spare-parts
-    title: "Carrera official spare parts and downloads"
+    title: "Carrera official spare-parts finder"
     kind: manufacturer_website
-    url: "https://carrera-toys.com/en-eu/pages/landing-page-spare-parts-finder"
+    url: "https://carrera-toys.com/fr-eu/pages/page-de-destination-recherche-de-pieces-detachees"
+    market: EU
     supports: [d124_spare_parts, d132_spare_parts, evolution_spare_parts, exclusiv_spare_parts]
     confidence: official
+    notes: "The page links separate July 2026 D124, D132 and Evolution spare-parts documents. They are linked but not yet fully parsed into the register."
+  - source_id: carrera.spares.d124.2026-07
+    title: "Carrera DIGITAL 124 spare parts overview — July 2026"
+    kind: manufacturer_spare_parts_list
+    url: "https://drive.google.com/file/d/1qqe4_zeFKsyPx4Q2WfvF7ahaXDOFoZtZ/view"
+    market: EU
+    supports: [d124_spare_parts]
+    confidence: official_document_linked_not_parsed
+    notes: "Linked from the official Carrera spare-parts finder. Google Drive preview did not expose document text in the current extraction."
+  - source_id: carrera.spares.d132.2026-07
+    title: "Carrera DIGITAL 132 spare parts overview — July 2026"
+    kind: manufacturer_spare_parts_list
+    url: "https://drive.google.com/file/d/1-kxaRNEMZewPyYNtMtdzTX3PbW8C9pJr/view"
+    market: EU
+    supports: [d132_spare_parts]
+    confidence: official_document_linked_not_parsed
+    notes: "Linked from the official Carrera spare-parts finder. Google Drive preview did not expose document text in the current extraction."
+  - source_id: carrera.spares.evolution.2026-07
+    title: "Carrera EVOLUTION spare parts overview — July 2026"
+    kind: manufacturer_spare_parts_list
+    url: "https://drive.google.com/file/d/11YfwAQm4N6Q7OzWfah2KPZdJglCpNuNK/view"
+    market: EU
+    supports: [evolution_spare_parts]
+    confidence: official_document_linked_not_parsed
+    notes: "Linked from the official Carrera spare-parts finder. Google Drive preview did not expose document text in the current extraction."
   - source_id: carrera-fun.slot-track-architect
     title: "Carrera-Fun Slot Track Architect"
     kind: third_party_software
