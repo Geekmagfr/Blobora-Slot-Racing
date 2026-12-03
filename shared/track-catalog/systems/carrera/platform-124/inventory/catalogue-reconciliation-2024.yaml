@@ -243,6 +243,27 @@ products:
     pack_quantity: 4
     ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     page: 87
+  - article_number: "20020574"
+    legacy_number_without_prefix: "20574"
+    name: "High banked curve R1 1/30°"
+    category: banked_curve
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020575"
+    legacy_number_without_prefix: "20575"
+    name: "High banked curve R2 2/30°"
+    category: banked_curve
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020576"
+    legacy_number_without_prefix: "20576"
+    name: "High banked curve R3 3/30°"
+    category: banked_curve
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
   - article_number: "20020579"
     legacy_number_without_prefix: "20579"
     name: "High banked curve R4 4/15°"
