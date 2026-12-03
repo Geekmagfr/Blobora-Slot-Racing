@@ -780,7 +780,7 @@ records:
     commercial_name: "Track assembly clips, 20 pieces"
     category: track_fastener
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
-    source_ids: [carrera.catalog.2025-2026]
+    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12]
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "85220"
@@ -795,7 +795,7 @@ records:
     commercial_name: "Track barrier, 20 m"
     category: track_barrier
     applicable_ranges: [DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.catalog.2025-2026]
+    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12]
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "21130"
