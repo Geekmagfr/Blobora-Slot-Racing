@@ -790,6 +790,12 @@ open_conflicts:
     resolution: resolved_as_crossing_assembly_by_2024_catalogue
     authoritative_article_number: "20020587"
     notes: "2024 catalogue page 87 confirms a crossing assembly comprising four track sections. The exact relationship to the 2025/2026 overpass wording remains a naming/translation question, not evidence for a different moulded rail."
+  - conflict_id: article_30373_function
+    articles: ["30373"]
+    summary: "The 2024 catalogue identifies 20030373 as a three-section chicane; the 2025/2026 catalogue extraction labels 30373 as a digital narrowing section."
+    resolution: partially_resolved_by_2024_catalogue
+    authoritative_article_number: "20030373"
+    notes: "Use the 2024 catalogue identity (three-section chicane) as the current evidence. The 2025/2026 label remains a source conflict pending original-page inspection."
   - conflict_id: digital_pit_lane_generations
     articles: ["30346", "30356"]
     summary: "The 2012 and 2025/2026 catalogues use different article numbers for a Pit Stop/PIT Lane product."
