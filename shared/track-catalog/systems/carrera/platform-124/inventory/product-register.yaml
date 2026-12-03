@@ -632,7 +632,7 @@ records:
     source_ids: [carrera.catalog.2024-de-en, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
     identity_status: corroborated
     lifecycle: unknown
-    notes: "User confirmation and both the 2024 catalogue and current Carrera shop identify this as a three-section chicane. The 2025/2026 catalogue extraction's "narrowing section" description is retained as a source transcription discrepancy, not an open identity conflict."
+    notes: "User confirmation and both the 2024 catalogue and current Carrera shop identify this as a three-section chicane. The 2025/2026 catalogue extraction description of a narrowing section is retained as a source transcription discrepancy, not an open identity conflict."
   - article_number: "20604"
     commercial_name: "Shoulders for digital narrowing section 30373"
     category: digital_narrowing_shoulder
@@ -794,15 +794,16 @@ records:
     commercial_name: "Guardrail Set (catalogue description: barrier and holders, 3 m)"
     category: track_barrier
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
-    source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12]
+    source_ids: [carrera.catalog.2025-2026, carrera.catalog.2024-de-en, carrera.shop.track-components.2026-12]
     identity_status: listed_in_catalogue
     lifecycle: unknown
+    contents_summary: "Carrera 2024 catalogue specifies 24 supports, 12 end pieces and 6 connectors with the 3 m guardrail."
   - article_number: "85509"
     exact_shop_article_number: "20085509"
     commercial_name: "Track barrier, 20 m"
     category: track_barrier
     length_mm: 20000
-    applicable_ranges: [DIGITAL_124, DIGITAL_132]
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     source_ids: [carrera.catalog.2025-2026, carrera.shop.track-components.2026-12, carrera.shop.guardrail.20085509]
     identity_status: listed_in_catalogue
     lifecycle: unknown
@@ -815,7 +816,7 @@ records:
     identity_status: corroborated
     lifecycle: unknown
     contents_summary: "Carrera states 24 mounts and six tire elements, each containing nine tire stacks of three tires."
-    notes: "User confirmed this as a tire wall; Carrera's current page calls it Tire Stacks and describes a 1:24 track accessory for DIGITAL 124, DIGITAL 132 and EVOLUTION. The 2025/2026 catalogue phrase "protective wall" is consistent with the tire-wall function."
+    notes: "User confirmed this as a tire wall; Carrera's current page calls it Tire Stacks and describes a 1:24 track accessory for DIGITAL 124, DIGITAL 132 and EVOLUTION. The 2025/2026 catalogue phrase protective wall is consistent with the tire-wall function."
 
   - article_number: "30368"
     exact_shop_article_number: "20030368"
@@ -926,9 +927,10 @@ records:
     commercial_name: "Guardrail mounts"
     category: track_barrier_accessory
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
-    source_ids: [carrera.shop.track-components.2026-12]
+    source_ids: [carrera.catalog.2024-de-en, carrera.shop.track-components.2026-12]
     identity_status: listed_in_official_shop
     lifecycle: unknown
+    contents_summary: "Carrera 2024 catalogue lists 16 supports, 4 end pieces and 2 connectors."
   - article_number: "21143"
     exact_shop_article_number: "20021143"
     commercial_name: "Grand Stand Building"
