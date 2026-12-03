@@ -1,0 +1,9 @@
+system:
+  standard: LEGO-compatible
+  status: optional_interface
+grid:
+  stud_pitch_mm: {value: 8.0, status: conventional_value_to_verify}
+  plate_height_mm: {value: 3.2, status: conventional_value_to_verify}
+notes:
+  - Valider les ajustements avec des coupons de tolérance.
+  - Les tenons LEGO sont une interface décor/support optionnelle, pas un remplacement de structure porteuse.

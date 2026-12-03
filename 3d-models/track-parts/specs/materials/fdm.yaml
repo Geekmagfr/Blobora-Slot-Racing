@@ -1,0 +1,12 @@
+process: FDM
+profiles:
+  baseline:
+    nozzle_mm: 0.4
+    layer_height_mm: 0.2
+    status: provisional
+materials:
+  PLA:
+    use: prototype_candidate
+  PETG:
+    use: functional_prototype_candidate
+rule: 'Ne pas attribuer de charge admissible sans essais sur éprouvettes imprimées dans l’orientation prévue.'

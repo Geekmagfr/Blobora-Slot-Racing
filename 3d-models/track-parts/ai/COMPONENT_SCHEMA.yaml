@@ -1,0 +1,34 @@
+schema_version: 1
+component:
+  id: loop.single
+  name: Looping simple
+  category: track_element
+  status: concept
+  version: 0.1.0
+units: mm
+interfaces:
+  track_system: carrera_digital_132
+  input_interface: TBD
+  output_interface: TBD
+  lego_interface: optional
+parameters:
+  path:
+    radius_mm: {value: null, status: unknown}
+    height_mm: {value: null, status: unknown}
+    segment_count: {value: 8, status: assumed}
+  track:
+    lane_spacing_mm: {value: null, status: unknown}
+    slot_geometry_ref: specs/carrera/digital-132.yaml
+  structure:
+    wall_thickness_mm: {value: null, status: unknown}
+    rib_thickness_mm: {value: null, status: unknown}
+  manufacturing:
+    max_part_x_mm: {value: null, status: unknown}
+    max_part_y_mm: {value: null, status: unknown}
+    max_part_z_mm: {value: null, status: unknown}
+    process: FDM
+validation:
+  dimensional: not_tested
+  assembly: not_tested
+  dynamic: not_tested
+  fatigue: not_tested

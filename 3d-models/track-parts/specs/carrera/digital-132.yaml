@@ -1,0 +1,16 @@
+system:
+  manufacturer: Carrera
+  family: DIGITAL 132
+  vehicle_scale: '1:32'
+  status: target
+dimensions:
+  track_width_mm: {value: null, status: unknown}
+  lane_spacing_mm: {value: null, status: unknown}
+  slot_width_mm: {value: null, status: unknown}
+  slot_depth_mm: {value: null, status: unknown}
+  rail_geometry: {value: null, status: unknown}
+interfaces:
+  connector_geometry: {value: null, status: unknown}
+  connector_pitch_mm: {value: null, status: unknown}
+sources: []
+notes: 'Compléter depuis des documents cités ou des mesures du projet.'

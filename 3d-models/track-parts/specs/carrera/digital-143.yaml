@@ -1,0 +1,14 @@
+system:
+  manufacturer: Carrera
+  family: DIGITAL 143 / GO!
+  vehicle_scale: '1:43'
+  status: reference_only
+reference_accessory:
+  model: '20061613'
+  type: looping_set
+  piece_count: {value: 8, status: to_verify}
+  overall_dimensions_mm:
+    length: {value: null, status: unknown}
+    height: {value: null, status: unknown}
+sources: []
+notes: 'Référence de forme et modularité uniquement. Ne pas agrandir aveuglément.'
