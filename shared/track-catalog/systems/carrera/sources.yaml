@@ -5,7 +5,7 @@ sources:
     kind: manufacturer_shop_category
     url: "https://carrera-toys.com/en-eu/collections/all?page=77"
     market: EU
-    supports: [guardrails, guardrail_holders, track_accessories]
+    supports: [guardrails, guardrail_holders, track_accessories, connection_clips]
     confidence: official_shop_listing
     last_reviewed: "2026-12-03"
     notes: "Official shop listing includes 20085020 Guardrail Holder Set, 20085219 Guardrail mounts and 20085220 Guardrail Set."
