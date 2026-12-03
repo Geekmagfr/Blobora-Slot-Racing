@@ -161,8 +161,8 @@ rear_parts = [
 for y_start in (flex_y - boss_len / 2.0, -flex_y - boss_len / 2.0):
     rear_parts.append(axle_boss(rear_x, y_start, z0 + RIGID_BEAM_HEIGHT / 2.0, boss_len, boss_r, bore_r))
 for y_min in (rail_y_min_left, rail_y_min_right):
-    rear_parts.append(box(rear_x0 - 0.1, y_min, z0,
-                          -flex_length / 2.0 - (rear_x0 - 0.1), flex_width, RIGID_BEAM_HEIGHT))
+    rear_parts.append(box(rear_x0 + front_cross_thickness - 0.1, y_min, z0,
+                          -flex_length / 2.0 - (rear_x0 + front_cross_thickness - 0.1), flex_width, RIGID_BEAM_HEIGHT))
 
 # Group objects by subsystem. Separate objects preserve the modular design intent.
 root = doc.addObject("App::DocumentObjectGroup", "CORE_CHASSIS")
