@@ -28,6 +28,18 @@ sources:
     market: EU
     edition: "July 2026 lists linked by Carrera"
     evidence: "Official spare-parts finder links separate DIGITAL 124, DIGITAL 132 and EVOLUTION documents; document contents not yet parsed."
+  - source_id: carrera.shop.digital-124-accessories
+    market: EU
+    edition: "Official shop listing reviewed 2026-12-03"
+    evidence: "DIGITAL 124 accessories collection, including its second page; used for current article/name/range listings."
+  - source_id: carrera.shop.guard-rail-barriers.20021142
+    market: EU
+    edition: "Official product page reviewed 2026-12-03"
+    evidence: "Product page for 20021142; names DIGITAL 124, DIGITAL 132 and EVOLUTION."
+  - source_id: carrera.shop.track-supports.20085202
+    market: EU
+    edition: "Official product page reviewed 2026-12-03"
+    evidence: "Product page for the sharp-corner track supports set."
 records:
   - article_number: "20577"
     commercial_name: "Standard curve R1 1/30°"
