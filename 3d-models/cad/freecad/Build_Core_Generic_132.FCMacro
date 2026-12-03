@@ -59,6 +59,15 @@ def axle_boss(x, y_min, z_center, length, outer_radius, bore_radius):
 def compound(shapes):
     return Part.makeCompound([s for s in shapes if not s.isNull()])
 
+def fuse_all(shapes):
+    solids = [s for s in shapes if not s.isNull()]
+    if not solids:
+        return Part.Shape()
+    result = solids[0]
+    for item in solids[1:]:
+        result = result.fuse(item)
+    return result.removeSplitter()
+
 config_path = choose_config()
 with open(config_path, "r", encoding="utf-8") as handle:
     cfg = json.load(handle)
@@ -119,8 +128,11 @@ z0 = STRUCTURE_REFERENCE_Z
 rail_y = flex_y
 rail_y_min_left = rail_y - flex_width / 2.0
 rail_y_min_right = -rail_y - flex_width / 2.0
-front_x0 = front_x - front_cross_thickness / 2.0
-rear_x0 = rear_x - front_cross_thickness / 2.0
+# Crossmembers sit just outboard of the axle centerlines so they do not obstruct
+# the axle bores. Their slight 0.5 mm overhang beyond the nominal envelope is
+# intentional in this preview and must be reviewed in the next geometry iteration.
+front_x0 = front_x + front_cross_thickness / 2.0
+rear_x0 = rear_x - 1.5 - front_cross_thickness
 
 # FRONT MODULE: crossmember, axle bearing-boss previews and rigid forward rail stubs.
 front_parts = [
@@ -131,13 +143,10 @@ bore_r = AXLE_BORE_PREVIEW / 2.0
 boss_len = BEARING_BOSS_LENGTH
 for y_start in (flex_y - boss_len / 2.0, -flex_y - boss_len / 2.0):
     front_parts.append(axle_boss(front_x, y_start, z0 + RIGID_BEAM_HEIGHT / 2.0, boss_len, boss_r, bore_r))
+# Front rigid rail stubs overlap the crossmember slightly to form a continuous module.
 for y_min in (rail_y_min_left, rail_y_min_right):
-    front_parts.append(box(front_x0 - 1.5, y_min, z0, front_x0 - 1.5 - (front_x0 - 1.5 - (flex_length / 2.0)), flex_width, RIGID_BEAM_HEIGHT))
-
-# Correctly sized front rigid rail stubs: from the flexure end to the front crossmember.
-front_parts = front_parts[:3]
-for y_min in (rail_y_min_left, rail_y_min_right):
-    front_parts.append(box(flex_length / 2.0, y_min, z0, front_x - front_cross_thickness / 2.0 - flex_length / 2.0, flex_width, RIGID_BEAM_HEIGHT))
+    front_parts.append(box(flex_length / 2.0, y_min, z0,
+                           front_x0 + 0.1 - flex_length / 2.0, flex_width, RIGID_BEAM_HEIGHT))
 
 # FLEX MODULE: two longitudinal flexures.
 flex_parts = []
@@ -152,18 +161,18 @@ rear_parts = [
 for y_start in (flex_y - boss_len / 2.0, -flex_y - boss_len / 2.0):
     rear_parts.append(axle_boss(rear_x, y_start, z0 + RIGID_BEAM_HEIGHT / 2.0, boss_len, boss_r, bore_r))
 for y_min in (rail_y_min_left, rail_y_min_right):
-    rear_parts.append(box(rear_x + front_cross_thickness / 2.0, y_min, z0,
-                          -flex_length / 2.0 - (rear_x + front_cross_thickness / 2.0), flex_width, RIGID_BEAM_HEIGHT))
+    rear_parts.append(box(rear_x0 - 0.1, y_min, z0,
+                          -flex_length / 2.0 - (rear_x0 - 0.1), flex_width, RIGID_BEAM_HEIGHT))
 
 # Group objects by subsystem. Separate objects preserve the modular design intent.
 root = doc.addObject("App::DocumentObjectGroup", "CORE_CHASSIS")
 root.Label = "CORE CHASSIS | Generic 1:32 | G4"
 
-front = add_feature(doc, "Front_Module", "01 Front Module", compound(front_parts),
+front = add_feature(doc, "Front_Module", "01 Front Module", fuse_all(front_parts),
                     (0.82, 0.84, 0.88), role="Rigid front structure and axle support previews")
 flex_obj = add_feature(doc, "Flex_Module", "02 Flex Module", compound(flex_parts),
                        (0.95, 0.62, 0.18), role="Two symmetric longitudinal flexures")
-rear = add_feature(doc, "Rear_Module", "03 Rear Module", compound(rear_parts),
+rear = add_feature(doc, "Rear_Module", "03 Rear Module", fuse_all(rear_parts),
                    (0.35, 0.62, 0.82), role="Rigid rear structure and axle support previews")
 
 # Guide pivot envelope at the master origin. This is a placeholder, not a selected guide.
