@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 Blobora Slot Racing - Core Generic 1:32
+Original author: Eric Fourchon (Geekmag.fr / Blobora projects)
+Copyright (c) 2026 Eric Fourchon
+License: CERN-OHL-P-2.0 (see ../../LICENSE and ../../NOTICE.md)
+Source: https://github.com/Geekmagfr/Blobora-Slot-Racing/tree/main/3d-models
 FreeCAD macro: builds a first parametric layout/prototype model from the JSON parameter file.
 
 IMPORTANT:
