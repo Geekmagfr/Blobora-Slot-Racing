@@ -1,5 +1,48 @@
 schema_version: "1.3"
 sources:
+  - source_id: carrera.shop.track-components.2026-12
+    title: "Carrera official shop — track barriers and holders"
+    kind: manufacturer_shop_category
+    url: "https://carrera-toys.com/en-eu/collections/all?page=77"
+    market: EU
+    supports: [guardrails, guardrail_holders, track_accessories]
+    confidence: official_shop_listing
+    last_reviewed: "2026-12-03"
+    notes: "Official shop listing includes 20085020 Guardrail Holder Set, 20085219 Guardrail mounts and 20085220 Guardrail Set."
+  - source_id: carrera.shop.track-decorations
+    title: "Carrera official shop — track decorations"
+    kind: manufacturer_shop_category
+    url: "https://carrera-toys.com/en/collections/landing-page-buildings-figures-pimcore-import"
+    market: EU
+    supports: [trackside_decoration, tire_stacks, buildings, figures, barriers]
+    confidence: official_shop_category
+    last_reviewed: "2026-12-03"
+    notes: "Decoration collection; individual system applicability is recorded only where Carrera states it."
+  - source_id: carrera.shop.digital-124-range
+    title: "Carrera official shop — DIGITAL 124 product listing"
+    kind: manufacturer_shop_category
+    url: "https://carrera-toys.com/en-eu/collections/landing-page-digital-124-ar-pimcore-import?page=13"
+    market: EU
+    supports: [digital_124_accessories, trackside_buildings, figures]
+    confidence: official_shop_category
+    last_reviewed: "2026-12-03"
+    notes: "Pages 13–14 list the current DIGITAL 124 buildings and trackside accessories, including 20021143–20021146."
+  - source_id: carrera.shop.tire-stacks.20021130
+    title: "Carrera official shop — Tire Stacks"
+    kind: manufacturer_shop_product_page
+    url: "https://carrera-toys.com/en-eu/products/20021130-tyre-stacks"
+    market: EU
+    supports: [trackside_decoration, scale_124, applicable_ranges, component_count]
+    confidence: official_product_page
+    notes: "Carrera identifies a 1:24 track-decoration set compatible with DIGITAL 124, DIGITAL 132 and EVOLUTION."
+  - source_id: carrera.shop.grandstand-figures.20021146
+    title: "Carrera official shop — Unpainted Figure Set: Grandstand Kit"
+    kind: manufacturer_shop_product_page
+    url: "https://carrera-toys.com/en/products/20021146-50-spectators-for-grand-stand-unpainted"
+    market: EU
+    supports: [trackside_decoration, figure_set, applicable_ranges]
+    confidence: official_product_page
+    notes: "Carrera identifies a set of 50 figures for DIGITAL 124, DIGITAL 132 and EVOLUTION."
   - source_id: carrera.catalog.2025-2026
     title: "Carrera catalogue 2025/2026 — Czech-language edition"
     kind: manufacturer_catalogue
