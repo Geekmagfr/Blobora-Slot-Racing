@@ -16,7 +16,7 @@ The first register is a source-reconciled working inventory, not an exhaustive o
 
 The current Carrera DIGITAL 124 accessories listing and its second page were reviewed as a current-market discovery source. The register now includes the newly found items for Pit Lane adapters, single-lane adapters, the check lane, digital shoulder connections/complements, digital-narrowing shoulders, a DIGITAL 124 power supply, standard and sharp-corner support sets, and guard-rail barriers with debris fencing. Exact shop article numbers are retained in `exact_shop_article_number` alongside the existing suffix form.
 
-The review also confirms current shop listings for some references already present in the register, including the 20-piece track-connection clips, barrier products, shoulders and track-expansion sets. Shop presence establishes that Carrera lists an item; it does not establish a product's complete lifetime, discontinued status, historical completeness, geometry, or Builder readiness. Decorative buildings/figures and car-specific replacement parts are outside this track-piece register. The inventory remains explicitly non-exhaustive until the historical editions and all applicable manufacturer sources have been reconciled.
+The review also confirms current shop listings for some references already present in the register, including the 20-piece track-connection clips, barrier products, shoulders and track-expansion sets. Shop presence establishes that Carrera lists an item; it does not establish a product's complete lifetime, discontinued status, historical completeness, geometry, or Builder readiness. The current shop also corroborates the 2024 descriptions for articles `20020517`, `20020587`, and `20030373`; conflicting 2025/2026 descriptions remain documented until original source pages are checked. Decorative buildings/figures and car-specific replacement parts are outside this track-piece register. The inventory remains explicitly non-exhaustive until the historical editions and all applicable manufacturer sources have been reconciled.
 
 ## Conflict handling
 
@@ -26,7 +26,8 @@ Known discrepancies are recorded under `open_conflicts` in the YAML. In particul
 - 1/3 and 1/4 straights use different article numbers in 2012 and 2025/2026;
 - article 20517 has inconsistent descriptions;
 - article 20587 is a crossing in the 2012 catalogue but an overpass in the 2025/2026 catalogue;
-- the Pit Lane reference differs between the 2012 and 2025/2026 catalogues.
+- the Pit Lane reference differs between the 2012 and 2025/2026 catalogues;
+- article `30373` is described as a three-section chicane in the 2024 catalogue and current Carrera shop, but as a digital narrowing section in the 2025/2026 catalogue extraction.
 
 Do not merge or rename these records until the original catalogue pages, spare-parts lists and physical parts have been cross-checked.
 
