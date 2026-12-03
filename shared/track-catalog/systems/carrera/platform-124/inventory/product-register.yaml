@@ -292,7 +292,7 @@ records:
     category: passive_track_section
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     pack_quantity: 2
-    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
+    source_ids: [carrera.catalog.2012, carrera.catalog.2024-de-en, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
     identity_status: conflicted_description
     conflict_group: article_20517_function
     lifecycle: unknown
@@ -303,11 +303,11 @@ records:
     category: passive_track_section
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     pack_quantity: 4
-    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
+    source_ids: [carrera.catalog.2012, carrera.catalog.2024-de-en, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
     identity_status: conflicted_description
     conflict_group: article_20587_identity
     lifecycle: unknown
-    notes: "2012 lists a crossing made from four 345 mm sections; 2025/2026 lists an overpass made from four pieces with twelve supports. Physical identity and any reuse of the article number are unresolved."
+    notes: "2012 and 2024 catalogues plus the current official shop call this a four-section crossing; 2025/2026 describes an overpass with four pieces and twelve supports. The precise naming and physical identity are unresolved."
   - article_number: "20560"
     commercial_name: "Straight shoulder, standard length"
     category: straight_shoulder
@@ -605,8 +605,8 @@ records:
     commercial_name: "Digital chicane, three sections"
     category: digital_chicane
     applicable_ranges: [DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
-    identity_status: corroborated_by_2024_catalogue_and_current_shop
+    source_ids: [carrera.catalog.2024-de-en, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
+    identity_status: conflicted_description
     lifecycle: unknown
     notes: "The 2024 catalogue and current Carrera shop identify this as a chicane; the conflicting 2025/2026 catalogue extraction calls it a narrowing section. Keep the conflict visible pending inspection of the original pages."
   - article_number: "20604"
