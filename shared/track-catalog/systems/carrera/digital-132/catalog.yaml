@@ -1,0 +1,120 @@
+schema_version: "1.0"
+catalog_revision: 1
+system:
+  system_id: "carrera.digital-132"
+  manufacturer: "Carrera"
+  family: "DIGITAL 132"
+  vehicle_scale: "1:32"
+  track_scale: "1:24"
+  units: "mm"
+  source_ids:
+    - "carrera.catalog.2023"
+    - "carrera.catalog.2020"
+    - "carreraslots.track-measurements"
+
+# This first pass is an inventory of documented properties, not yet a complete
+# placement-ready geometry set. Unknown interface geometry is intentionally null.
+piece_families:
+  straight:
+    - piece_id: "carrera.digital-132.straight.standard"
+      name: {en: "Standard straight", fr: "Droite standard"}
+      category: "straight"
+      product_numbers: ["20020509"]
+      dimensions:
+        length: {value: 345, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2023"}
+        width: {value: null, unit: "mm", status: "unknown", source_id: null}
+      geometry_status: "unknown"
+      placement_ready: false
+      lane_count: 2
+      lane_geometry: null
+      ports: null
+      notes: "Nominal straight length documented; exact footprint, port and lane geometry still to be measured."
+    - piece_id: "carrera.digital-132.straight.one-third"
+      name: {en: "One-third straight", fr: "Droite 1/3"}
+      category: "straight"
+      product_numbers: ["20020611"]
+      dimensions:
+        length: {value: 115, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2023"}
+        width: {value: null, unit: "mm", status: "unknown", source_id: null}
+      geometry_status: "unknown"
+      placement_ready: false
+      lane_count: 2
+      lane_geometry: null
+      ports: null
+    - piece_id: "carrera.digital-132.straight.one-quarter"
+      name: {en: "One-quarter straight", fr: "Droite 1/4"}
+      category: "straight"
+      product_numbers: ["20020612"]
+      dimensions:
+        length: {value: 86, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2023"}
+        width: {value: null, unit: "mm", status: "unknown", source_id: null}
+      geometry_status: "unknown"
+      placement_ready: false
+      lane_count: 2
+      lane_geometry: null
+      ports: null
+  curve:
+    - piece_id: "carrera.digital-132.curve.r1.30"
+      name: {en: "R1 curve 30 degrees", fr: "Courbe R1 30 degrés"}
+      category: "curve"
+      product_numbers: ["20020577"]
+      nominal_radius: {value: 400, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2020"}
+      angle_deg: 30
+      geometry_status: "approximate"
+      placement_ready: false
+      radius_convention: "catalogue_radius_convention_to_be_verified"
+      lane_geometry: null
+      ports: null
+    - piece_id: "carrera.digital-132.curve.r1.60"
+      name: {en: "R1 curve 60 degrees", fr: "Courbe R1 60 degrés"}
+      category: "curve"
+      product_numbers: ["20020571"]
+      nominal_radius: {value: 400, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2020"}
+      angle_deg: 60
+      geometry_status: "approximate"
+      placement_ready: false
+      radius_convention: "catalogue_radius_convention_to_be_verified"
+      lane_geometry: null
+      ports: null
+    - piece_id: "carrera.digital-132.curve.r2.30"
+      name: {en: "R2 curve 30 degrees", fr: "Courbe R2 30 degrés"}
+      category: "curve"
+      product_numbers: ["20020572"]
+      nominal_radius: {value: 600, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2020"}
+      angle_deg: 30
+      geometry_status: "approximate"
+      placement_ready: false
+      radius_convention: "catalogue_radius_convention_to_be_verified"
+      lane_geometry: null
+      ports: null
+    - piece_id: "carrera.digital-132.curve.r3.30"
+      name: {en: "R3 curve 30 degrees", fr: "Courbe R3 30 degrés"}
+      category: "curve"
+      product_numbers: ["20020573"]
+      nominal_radius: {value: 800, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2020"}
+      angle_deg: 30
+      geometry_status: "approximate"
+      placement_ready: false
+      radius_convention: "catalogue_radius_convention_to_be_verified"
+      lane_geometry: null
+      ports: null
+    - piece_id: "carrera.digital-132.curve.r4.15"
+      name: {en: "R4 curve 15 degrees", fr: "Courbe R4 15 degrés"}
+      category: "curve"
+      product_numbers: ["20020578"]
+      nominal_radius: {value: 1000, unit: "mm", status: "manufacturer", source_id: "carrera.catalog.2020"}
+      angle_deg: 15
+      geometry_status: "approximate"
+      placement_ready: false
+      radius_convention: "catalogue_radius_convention_to_be_verified"
+      lane_geometry: null
+      ports: null
+
+system_interfaces:
+  lane_center_spacing_mm: null
+  slot_width_mm: null
+  slot_depth_mm: null
+  contact_strip_geometry: null
+  connector_profile: null
+  connection_tolerance_mm: null
+  note: "These values are not yet established by sufficiently reliable source or physical measurement."

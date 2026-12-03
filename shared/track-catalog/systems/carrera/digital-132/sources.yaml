@@ -1,0 +1,56 @@
+schema_version: "1.0"
+system_id: "carrera.digital-132"
+sources:
+  - source_id: "carrera.catalog.2023"
+    title: "Carrera Catalogue 2023"
+    kind: "manufacturer_catalogue"
+    url: "https://www.toy.cz/db/downloads/370_carrera_katalog_2023_original.pdf"
+    sections: ["page 3", "pages 88-89"]
+    supports: ["track_scale", "curve_radii", "piece_product_numbers", "straight_lengths"]
+    confidence: "high_for_explicitly_printed_values"
+    notes: "Manufacturer catalogue hosted by a retailer."
+  - source_id: "carrera.catalog.2020"
+    title: "Carrera Catalog 2020"
+    kind: "manufacturer_catalogue_archive"
+    url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202020.pdf"
+    sections: ["page 90"]
+    supports: ["curve_radii", "curve_angles", "piece_product_numbers"]
+    confidence: "high_for_explicitly_printed_values"
+  - source_id: "carreraslots.track-measurements"
+    title: "Carrera Track Measurements"
+    kind: "specialist_retailer_reference"
+    url: "https://www.carreraslots.com/cp_carrera_help.html"
+    supports: ["track_width", "shoulder_width", "edge_radii", "straight_lengths"]
+    confidence: "secondary_source"
+  - source_id: "ur30.track-library-format"
+    title: "Ultimate Racer 3.0 track library format guide"
+    kind: "software_documentation"
+    url: "https://www.phantomdrum.co.uk/scalexracer/circuits/ur/sxr-user-guide.pdf"
+    sections: ["Editing Track Pieces"]
+    supports: ["external_library_format_research"]
+    confidence: "format_example_only"
+  - source_id: "freeslotter.ur30.carrera132"
+    title: "Carrera DIGITAL 132 library for Ultimate Racer"
+    kind: "community_forum"
+    url: "https://www.freeslotter.de/index.php?postID=442471&thread%2F43164-streckenplaner-ultimate-racer-neue-carrera-bahnteile%2F="
+    date: "2009"
+    supports: ["historical_product_inventory", "candidate_geometry_crosscheck"]
+    confidence: "unverified_community_data"
+  - source_id: "slotforge.track-pack-format"
+    title: "SlotForge Circuit — track pack JSON"
+    kind: "third_party_software"
+    url: "https://thedutchmanjames.github.io/circuit/online/app/index.html"
+    supports: ["interoperability_research", "track_pack_concept"]
+    confidence: "format_observed_not_imported"
+  - source_id: "carrera-fun.slot-track-architect"
+    title: "Slot Track Architect"
+    kind: "third_party_software"
+    url: "https://www.carrera-fun.com/track_architect/"
+    supports: ["piece_families", "possible_catalog_crosscheck"]
+    confidence: "candidate_source_not_extracted"
+  - source_id: "trackwright.carrera"
+    title: "Trackwright Carrera Digital planner"
+    kind: "third_party_software"
+    url: "https://trackwright.com/"
+    supports: ["piece_inventory_crosscheck", "2d_3d_visual_crosscheck"]
+    confidence: "candidate_source_not_extracted"
