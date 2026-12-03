@@ -1,0 +1,500 @@
+schema_version: "1.0"
+source_id: carrera.catalog.2024-de-en
+catalogue:
+  title: "Carrera catalogue 2024 — German/English edition"
+  edition: 2024
+  market: "European / German-English edition (exact distribution territories not specified)"
+  url: "https://com.cqe.cz/db/downloads/397_carrera_carrerarc_katalog_2024_de_en.pdf"
+  evidence_pages: [87, 88, 89, 90, 91, 92, 93, 94]
+  source_class: manufacturer_catalogue_copy_hosted_by_retailer
+  notes:
+    - "The catalogue itself is Carrera-branded and bilingual German/English; the hosting domain is a third-party retailer/distributor."
+    - "Pages 87–90 explicitly show product article numbers, piece quantities and descriptions."
+    - "The catalogue overview confirms DIGITAL 124 cars 1:24, DIGITAL 132 cars 1:32, EVOLUTION cars 1:32, and all three using 1:24 track."
+    - "Article numbers are transcribed exactly as printed, including the leading 200 prefix."
+platform:
+  physical_track_scale: "1:24"
+  compatible_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+  vehicle_scales:
+    DIGITAL_124: "1:24"
+    DIGITAL_132: "1:32"
+    EVOLUTION: "1:32"
+  source_page: 3
+  status: manufacturer_catalogue_confirmed
+geometry_reference:
+  source_page: 87
+  radii:
+    R1:
+      radius_m: 0.4
+      diameter_m: 0.8
+      angles_deg: [30, 60]
+    R2:
+      radius_m: 0.6
+      diameter_m: 1.2
+      angles_deg: [30]
+    R3:
+      radius_m: 0.8
+      diameter_m: 1.6
+      angles_deg: [30]
+    R4:
+      radius_m: 1.0
+      diameter_m: 2.0
+      angles_deg: [15]
+  geometry_caution: "The catalogue labels these values r and diameter but does not define the exact geometric reference line (slot centreline, inner edge, or another datum). Do not use as validated CAD centreline radii until independently measured."
+products:
+  - article_number: "20020577"
+    legacy_number_without_prefix: "20577"
+    name: "Curve R1 1/30°"
+    category: standard_curve
+    pack_quantity: 6
+    track_sections_per_180_deg: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020571"
+    legacy_number_without_prefix: "20571"
+    name: "Curve R1 1/60°"
+    category: standard_curve
+    pack_quantity: 3
+    track_sections_per_180_deg: 3
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020572"
+    legacy_number_without_prefix: "20572"
+    name: "Curve R2 2/30°"
+    category: standard_curve
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020573"
+    legacy_number_without_prefix: "20573"
+    name: "Curve R3 3/30°"
+    category: standard_curve
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020578"
+    legacy_number_without_prefix: "20578"
+    name: "Curve R4 4/15°"
+    category: standard_curve
+    pack_quantity: 12
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020509"
+    legacy_number_without_prefix: "20509"
+    name: "Standard straight 345 mm"
+    category: straight
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020601"
+    legacy_number_without_prefix: "20601"
+    name: "Standard straight 345 mm"
+    category: straight
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+    notes: "The 2024 catalogue explicitly identifies this two-piece pack. This is the strongest currently captured evidence for the 345 mm two-piece pack number."
+  - article_number: "20020517"
+    legacy_number_without_prefix: "20517"
+    name: "Lane-change section"
+    category: passive_track_section
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+    notes: "Catalogue calls this Spurwechsel / lane change. Do not confuse it with the powered digital lane-change assemblies."
+  - article_number: "20020611"
+    legacy_number_without_prefix: "20611"
+    name: "1/3 straight 115 mm"
+    category: straight
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020612"
+    legacy_number_without_prefix: "20612"
+    name: "1/4 straight 86 mm"
+    category: straight
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020587"
+    legacy_number_without_prefix: "20587"
+    name: "Crossing / overpass track assembly"
+    category: passive_track_section
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+    notes: "The catalogue describes four track sections for a crossing. It does not describe this as a single moulded rail."
+  - article_number: "20020560"
+    legacy_number_without_prefix: "20560"
+    name: "Shoulders for standard straight"
+    category: straight_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020588"
+    legacy_number_without_prefix: "20588"
+    name: "Shoulders for 1/3 straight"
+    category: straight_shoulder
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020589"
+    legacy_number_without_prefix: "20589"
+    name: "Shoulders for 1/4 straight"
+    category: straight_shoulder
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020597"
+    legacy_number_without_prefix: "20597"
+    name: "Shoulders for crossing"
+    category: special_shoulder
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020590"
+    legacy_number_without_prefix: "20590"
+    name: "Inside shoulder R1 1/30°"
+    category: curve_inside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020551"
+    legacy_number_without_prefix: "20551"
+    name: "Inside shoulder R1 1/60°"
+    category: curve_inside_shoulder
+    pack_quantity: 3
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020591"
+    legacy_number_without_prefix: "20591"
+    name: "Inside shoulder R2 2/30°"
+    category: curve_inside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020592"
+    legacy_number_without_prefix: "20592"
+    name: "Inside shoulder R3 3/30°"
+    category: curve_inside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020593"
+    legacy_number_without_prefix: "20593"
+    name: "Inside shoulder R4 4/15°"
+    category: curve_inside_shoulder
+    pack_quantity: 12
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020567"
+    legacy_number_without_prefix: "20567"
+    name: "Outside shoulder R1 1/30°"
+    category: curve_outside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020561"
+    legacy_number_without_prefix: "20561"
+    name: "Outside shoulder R1 1/60°"
+    category: curve_outside_shoulder
+    pack_quantity: 3
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020562"
+    legacy_number_without_prefix: "20562"
+    name: "Outside shoulder R2 2/30°"
+    category: curve_outside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020563"
+    legacy_number_without_prefix: "20563"
+    name: "Outside shoulder R3 3/30°"
+    category: curve_outside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020568"
+    legacy_number_without_prefix: "20568"
+    name: "Outside shoulder R4 4/15°"
+    category: curve_outside_shoulder
+    pack_quantity: 12
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020598"
+    legacy_number_without_prefix: "20598"
+    name: "End pieces for outside shoulders"
+    category: shoulder_end_piece
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020599"
+    legacy_number_without_prefix: "20599"
+    name: "End pieces for inside edge of high banked curves"
+    category: shoulder_end_piece
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020600"
+    legacy_number_without_prefix: "20600"
+    name: "Connecting pieces from high-banked inner edge to shoulders"
+    category: connector_or_shoulder
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 87
+  - article_number: "20020579"
+    legacy_number_without_prefix: "20579"
+    name: "High banked curve R4 4/15°"
+    category: banked_curve
+    pack_quantity: 12
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020613"
+    legacy_number_without_prefix: "20613"
+    name: "Hairpin curve assembly"
+    category: special_curve_assembly
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+    notes: "The assembly contains multiple curve, straight and shoulder parts; do not model it as one unique rail piece."
+  - article_number: "20020564"
+    legacy_number_without_prefix: "20564"
+    name: "Outside shoulder for banked curve R1"
+    category: banked_curve_outside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020565"
+    legacy_number_without_prefix: "20565"
+    name: "Outside shoulder for banked curve R2"
+    category: banked_curve_outside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020566"
+    legacy_number_without_prefix: "20566"
+    name: "Outside shoulder for banked curve R3"
+    category: banked_curve_outside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020580"
+    legacy_number_without_prefix: "20580"
+    name: "Outside shoulder for banked curve R4"
+    category: banked_curve_outside_shoulder
+    pack_quantity: 12
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020569"
+    legacy_number_without_prefix: "20569"
+    name: "Inside shoulder for banked curve R1"
+    category: banked_curve_inside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020594"
+    legacy_number_without_prefix: "20594"
+    name: "Inside shoulder for banked curve R2"
+    category: banked_curve_inside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020595"
+    legacy_number_without_prefix: "20595"
+    name: "Inside shoulder for banked curve R3"
+    category: banked_curve_inside_shoulder
+    pack_quantity: 6
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20020596"
+    legacy_number_without_prefix: "20596"
+    name: "Inside shoulder for banked curve R4"
+    category: banked_curve_inside_shoulder
+    pack_quantity: 12
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 88
+  - article_number: "20030343"
+    legacy_number_without_prefix: "30343"
+    name: "Digital lane-change section, left"
+    category: digital_lane_change
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030345"
+    legacy_number_without_prefix: "30345"
+    name: "Digital lane-change section, right"
+    category: digital_lane_change
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030347"
+    legacy_number_without_prefix: "30347"
+    name: "Digital double lane-change section"
+    category: digital_lane_change
+    pack_quantity: 2
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030350"
+    legacy_number_without_prefix: "30350"
+    name: "Digital narrow section, left"
+    category: digital_narrowing
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030351"
+    legacy_number_without_prefix: "30351"
+    name: "Digital narrow section, right"
+    category: digital_narrowing
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20020603"
+    legacy_number_without_prefix: "20603"
+    name: "Outside shoulders for digital narrow section"
+    category: digital_narrowing_shoulder
+    pack_quantity: 4
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030362"
+    legacy_number_without_prefix: "30362"
+    name: "Digital lane-change curve left, inside to outside"
+    category: digital_curve_lane_change
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030363"
+    legacy_number_without_prefix: "30363"
+    name: "Digital lane-change curve left, outside to inside"
+    category: digital_curve_lane_change
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030364"
+    legacy_number_without_prefix: "30364"
+    name: "Digital lane-change curve right, inside to outside"
+    category: digital_curve_lane_change
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030365"
+    legacy_number_without_prefix: "30365"
+    name: "Digital lane-change curve right, outside to inside"
+    category: digital_curve_lane_change
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030356"
+    legacy_number_without_prefix: "30356"
+    name: "Digital Pit Lane"
+    category: digital_pit_lane
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20020602"
+    legacy_number_without_prefix: "20602"
+    name: "Outside shoulder for Pit Lane"
+    category: digital_pit_lane_shoulder
+    pack_quantity: 3
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030341"
+    legacy_number_without_prefix: "30341"
+    name: "Single-lane straight for extending Pit Lane or narrow section"
+    category: digital_single_lane_straight
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030373"
+    legacy_number_without_prefix: "30373"
+    name: "Chicane, three sections"
+    category: digital_chicane
+    pack_quantity: 3
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20020604"
+    legacy_number_without_prefix: "20604"
+    name: "Outside shoulders for chicane"
+    category: digital_chicane_shoulder
+    pack_quantity: 3
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 90
+  - article_number: "20030352"
+    legacy_number_without_prefix: "30352"
+    name: "Control Unit"
+    category: digital_control_module
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 94
+  - article_number: "20030354"
+    legacy_number_without_prefix: "30354"
+    name: "Startlight"
+    category: digital_control_module
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 94
+  - article_number: "20030355"
+    legacy_number_without_prefix: "30355"
+    name: "Lap Counter"
+    category: digital_control_module
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 94
+  - article_number: "20030357"
+    legacy_number_without_prefix: "30357"
+    name: "Position Tower"
+    category: digital_control_module
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 94
+  - article_number: "20030353"
+    legacy_number_without_prefix: "30353"
+    name: "Driver Display"
+    category: digital_control_module
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 94
+  - article_number: "20030370"
+    legacy_number_without_prefix: "30370"
+    name: "Multistart Lane for expanding to 4, 6 or 8 lanes"
+    category: digital_control_module
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132]
+    page: 94
+  - article_number: "20026953"
+    legacy_number_without_prefix: "26953"
+    name: "Track expansion set, 2.8 m"
+    category: track_expansion_set
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 93
+  - article_number: "20026955"
+    legacy_number_without_prefix: "26955"
+    name: "Track expansion set, 1.4 m"
+    category: track_expansion_set
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 92
+  - article_number: "20026956"
+    legacy_number_without_prefix: "26956"
+    name: "Track expansion set, 3.8 m"
+    category: track_expansion_set
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    page: 92
+  - article_number: "20085201"
+    name: "Track supports set standard"
+    category: track_support_accessory
+    pack_quantity: 1
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_kind: official_carrera_shop_product_page
+    source_url: "https://carrera-toys.com/de-eu/products/20085201-track-supports-set-standard"
+    notes: "Carrera shop page says six components: two short supports, two long supports and two feet."
+  - article_number: "20085202"
+    name: "Track supports set sharp corner"
+    category: track_support_accessory
+    pack_quantity: null
+    ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    source_kind: official_carrera_shop_listing
+    source_url: "https://carrera-toys.com/collections/digital-132-spare-parts?page=7"
+    notes: "Official shop listing; detailed contents not yet captured."
