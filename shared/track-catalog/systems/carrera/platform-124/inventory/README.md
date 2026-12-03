@@ -10,7 +10,7 @@ This directory separates the **commercial article-number register** from the can
 
 ## Initial status
 
-The first register is a source-reconciled working inventory, not an exhaustive or release-ready list. It covers the 2025/2026 Carrera catalogue parts overview and the 2012 shared 1:24 platform inventory. Official July 2026 spare-parts documents have been located through Carrera's own finder, but their contents still need extraction and comparison.
+The first register is a source-reconciled working inventory, not an exhaustive or release-ready list. It covers the 2025/2026 Carrera catalogue parts overview and the 2012 shared 1:24 platform inventory. The 2024 German/English Carrera catalogue has now been transcribed into a separate reconciliation file. The July 2026 documents linked by Carrera are vehicle-component spare-parts matrices, not rail-section inventories.
 
 ## Conflict handling
 
