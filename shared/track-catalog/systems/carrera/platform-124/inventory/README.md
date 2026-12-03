@@ -12,6 +12,12 @@ This directory separates the **commercial article-number register** from the can
 
 The first register is a source-reconciled working inventory, not an exhaustive or release-ready list. It covers the 2025/2026 Carrera catalogue parts overview and the 2012 shared 1:24 platform inventory. The 2024 German/English Carrera catalogue has now been transcribed into a separate reconciliation file. The July 2026 documents linked by Carrera are vehicle-component spare-parts matrices, not rail-section inventories.
 
+## Official shop review — 2026-12-03
+
+The current Carrera DIGITAL 124 accessories listing and its second page were reviewed as a current-market discovery source. The register now includes the newly found items for Pit Lane adapters, single-lane adapters, the check lane, digital shoulder connections/complements, digital-narrowing shoulders, a DIGITAL 124 power supply, standard and sharp-corner support sets, and guard-rail barriers with debris fencing. Exact shop article numbers are retained in `exact_shop_article_number` alongside the existing suffix form.
+
+The review also confirms current shop listings for some references already present in the register, including the 20-piece track-connection clips, barrier products, shoulders and track-expansion sets. Shop presence establishes that Carrera lists an item; it does not establish a product's complete lifetime, discontinued status, historical completeness, geometry, or Builder readiness. Decorative buildings/figures and car-specific replacement parts are outside this track-piece register. The inventory remains explicitly non-exhaustive until the historical editions and all applicable manufacturer sources have been reconciled.
+
 ## Conflict handling
 
 Known discrepancies are recorded under `open_conflicts` in the YAML. In particular:
