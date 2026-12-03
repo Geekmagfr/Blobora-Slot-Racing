@@ -533,10 +533,12 @@ records:
     identity_status: listed_in_catalogue
     lifecycle: unknown
   - article_number: "20603"
+    exact_shop_article_number: "20020603"
     commercial_name: "Shoulders for digital narrowing sections"
     category: digital_narrowing_shoulder
-    applicable_ranges: [DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026]
+    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
+    pack_quantity: 6
+    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
     identity_status: corroborated
     lifecycle: unknown
   - article_number: "30362"
@@ -828,14 +830,6 @@ records:
     commercial_name: "Shoulder Connecting Section"
     category: digital_shoulder_accessory
     applicable_ranges: [DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.shop.digital-124-accessories]
-    identity_status: listed_in_official_shop
-    lifecycle: unknown
-  - article_number: "20603"
-    exact_shop_article_number: "20020603"
-    commercial_name: "Shoulders for digital narrow section (6)"
-    category: digital_narrowing_shoulder
-    applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     source_ids: [carrera.shop.digital-124-accessories]
     identity_status: listed_in_official_shop
     lifecycle: unknown
