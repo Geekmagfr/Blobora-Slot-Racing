@@ -1,0 +1,100 @@
+# Dimensions de référence Carrera DIGITAL 132 / rails Carrera 1:24
+# Valeurs documentaires initiales. Ce fichier ne remplace pas un relevé métrologique.
+units: mm
+
+system:
+  manufacturer: Carrera
+  product_family: DIGITAL 132
+  vehicle_scale: "1:32"
+  track_scale: "1:24"
+  track_scale_source: "Carrera catalogue 2023, page 3"
+  note: "Les voitures sont au 1:32 ; le système de rails DIGITAL 132 est au 1:24."
+
+sources:
+  - id: S1
+    type: manufacturer_catalogue
+    url: "https://www.toy.cz/db/downloads/370_carrera_katalog_2023_original.pdf"
+    pages: "88-89"
+  - id: S2
+    type: specialist_retailer_measurement_table
+    url: "https://www.carreraslots.com/cp_carrera_help.html"
+    section: "Carrera Track Measurements"
+  - id: S3
+    type: manufacturer_catalogue_archive
+    url: "https://www.slotcar-union.com/img/cms/gallery/catalogues/Anciens/CARRERA%20Catalog%202020.pdf"
+    page: 90
+
+straight_sections:
+  standard:
+    item_number: "20020509"
+    length: {value: 345, unit: mm, status: manufacturer, source: S1, corroborated_by: S2}
+  one_third:
+    item_number: "20020611"
+    length: {value: 115, unit: mm, status: manufacturer, source: S1, corroborated_by: S2}
+  one_quarter:
+    item_number: "20020612"
+    length: {value: 86, unit: mm, status: manufacturer, source: S1, corroborated_by: S2}
+  lane_change:
+    item_number: "20020517"
+    length: {value: 345, unit: mm, status: manufacturer, source: S1, corroborated_by: S2}
+    note: "Longueur annoncée pour la pièce de changement de voie ; géométrie de trajectoire non décrite ici."
+
+track_width:
+  nominal: {value: 200, unit: mm, status: secondary_source, source: S2}
+  actual: {value: 198, unit: mm, status: secondary_source, source: S2}
+  note: "Largeur du rail principal selon le tableau revendeur ; ne pas confondre avec la largeur totale incluant les bordures."
+
+shoulder_width:
+  nominal: {value: 100, unit: mm, status: secondary_source, source: S2}
+  actual: {value: 99, unit: mm, status: secondary_source, source: S2}
+
+curves:
+  radius_convention:
+    catalogue_radius:
+      description: "Rayon R1-R4 publié par Carrera ; la convention de mesure exacte n'est pas explicitée dans le tableau du catalogue."
+      status: manufacturer
+      source: S1
+    edge_radii:
+      description: "Le tableau revendeur précise les rayons des bords intérieur et extérieur."
+      status: secondary_source
+      source: S2
+  R1:
+    catalogue_radius: {value: 400, unit: mm, status: manufacturer, source: S1}
+    inner_edge_radius: {value: 200, unit: mm, status: secondary_source, source: S2}
+    outer_edge_radius: {value: 400, unit: mm, status: secondary_source, source: S2}
+    sections:
+      - {item_number: "20020571", angle_deg: 60}
+      - {item_number: "20020577", angle_deg: 30}
+  R2:
+    catalogue_radius: {value: 600, unit: mm, status: manufacturer, source: S1}
+    inner_edge_radius: {value: 400, unit: mm, status: secondary_source, source: S2}
+    outer_edge_radius: {value: 600, unit: mm, status: secondary_source, source: S2}
+    sections:
+      - {item_number: "20020572", angle_deg: 30}
+  R3:
+    catalogue_radius: {value: 800, unit: mm, status: manufacturer, source: S1}
+    inner_edge_radius: {value: 600, unit: mm, status: secondary_source, source: S2}
+    outer_edge_radius: {value: 800, unit: mm, status: secondary_source, source: S2}
+    sections:
+      - {item_number: "20020573", angle_deg: 30}
+  R4:
+    catalogue_radius: {value: 1000, unit: mm, status: manufacturer, source: S1}
+    inner_edge_radius: {value: 800, unit: mm, status: secondary_source, source: S2}
+    outer_edge_radius: {value: 1000, unit: mm, status: secondary_source, source: S2}
+    sections:
+      - {item_number: "20020578", angle_deg: 15}
+
+unknown_interfaces:
+  lane_center_spacing_mm: {value: null, status: unknown}
+  slot_width_mm: {value: null, status: unknown}
+  slot_depth_mm: {value: null, status: unknown}
+  slot_centerline_radii_mm: {value: null, status: unknown}
+  contact_strip_width_mm: {value: null, status: unknown}
+  contact_strip_position_mm: {value: null, status: unknown}
+  connector_geometry: {value: null, status: unknown}
+  connector_pitch_mm: {value: null, status: unknown}
+  locking_clip_geometry: {value: null, status: unknown}
+
+validation:
+  physical_measurement_required: true
+  note: "Avant de figer une géométrie CAO compatible, mesurer au minimum une droite standard, une courbe de chaque rayon, l'entraxe des voies, les rainures, contacts et connecteurs."

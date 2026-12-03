@@ -2,9 +2,11 @@ system:
   manufacturer: Carrera
   family: DIGITAL 132
   vehicle_scale: '1:32'
+  track_scale: '1:24'
   status: target
+  note: "DIGITAL 132 décrit les voitures ; le catalogue Carrera 2023 indique des rails à l'échelle 1:24."
 dimensions:
-  track_width_mm: {value: null, status: unknown}
+  track_width_mm: {value: 198, status: secondary_source, source: "S2 in SOURCES.md", nominal_mm: 200}
   lane_spacing_mm: {value: null, status: unknown}
   slot_width_mm: {value: null, status: unknown}
   slot_depth_mm: {value: null, status: unknown}
@@ -12,5 +14,11 @@ dimensions:
 interfaces:
   connector_geometry: {value: null, status: unknown}
   connector_pitch_mm: {value: null, status: unknown}
-sources: []
-notes: 'Compléter depuis des documents cités ou des mesures du projet.'
+sources:
+  - "S1: Carrera catalogue 2023, see SOURCES.md"
+  - "S2: Carrera Slots track measurements, see SOURCES.md"
+  - "S3: Carrera catalogue 2020, see SOURCES.md"
+notes:
+  - "Detailed documented dimensions are in track-dimensions.yaml."
+  - "Track width is a secondary-source value and must be physically verified."
+  - "Do not infer slot or electrical interface dimensions from track-layout software."
