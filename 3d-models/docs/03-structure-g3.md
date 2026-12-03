@@ -34,7 +34,7 @@ Hypothèse initiale :
 | Nombre de flexures | 2 |
 | Largeur d'une flexure | 3 mm |
 | Épaisseur d'une flexure | 1.2 mm |
-| Position latérale indicative | Y = ±18 mm |
+| Position latérale indicative | Y = ±14 mm |
 | Rayon de raccordement minimal initial | 2 mm |
 
 Ces dimensions ne sont pas validées mécaniquement. Elles dépendent fortement du matériau, de l'orientation des couches, de la géométrie des raccordements et de la fatigue.
@@ -119,8 +119,13 @@ Orientation initiale proposée : châssis posé à plat, flexures imprimées dan
 - Les supports de paliers imprimés peuvent manquer de précision sans inserts.
 - La position du moteur ne peut être figée sans connaître le moteur et la transmission.
 - L'enveloppe 80 × 44 mm doit être confrontée aux volumes des composants réels.
-- Les flexures latérales à Y = ±18 mm doivent être vérifiées avec les traverses et les supports de paliers.
+- Les flexures latérales à Y = ±14 mm doivent être vérifiées avec les traverses et les supports de paliers.
 
 ## 10. Critère de sortie G3
 
 G3 est suffisamment documenté pour démarrer la construction du modèle maître, mais pas pour lancer une impression définitive. G4 devra d'abord créer une CAO paramétrique, vérifier les volumes et générer des coupons d'essai pour les zones fonctionnelles.
+
+
+## Addendum G4 — révision de l'écartement des flexures
+
+La première implantation à Y = ±18 mm plaçait les longerons dans la zone des alésages transversaux des paliers. Pour éviter qu'un longeron ne traverse ou n'obstrue le passage de l'axe, le paramètre de position latérale est révisé à Y = ±14 mm dans le jeu de paramètres G4. Les bossages restent positionnés plus à l'extérieur et sont repris par les traverses. Cette correction est une évolution de conception issue de la revue d'encombrement ; elle doit être contrôlée dans FreeCAD avant toute fabrication.
