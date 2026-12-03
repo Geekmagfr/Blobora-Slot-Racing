@@ -40,6 +40,14 @@ sources:
     market: EU
     edition: "Official product page reviewed 2026-12-03"
     evidence: "Product page for the sharp-corner track supports set."
+  - source_id: carrera.catalog.2024-de-en
+    market: "European / German-English edition; distribution territory not specified"
+    edition: "2024"
+    evidence: "Carrera-branded catalogue copy; pages 87–94 list 1:24-platform pieces and exact printed article numbers."
+  - source_id: carrera.shop.track-accessories
+    market: EU
+    edition: "Official shop category reviewed 2026-12-03"
+    evidence: "General racetrack accessories collection used as a discovery index; non-1:24 platform products are excluded."
 records:
   - article_number: "20577"
     commercial_name: "Standard curve R1 1/30°"
@@ -279,21 +287,23 @@ records:
     lifecycle: unknown
     notes: "Catalogue descriptions differ linguistically; both identify a narrowing/chicane section."
   - article_number: "20517"
-    commercial_name: "Lane-change / crossing section"
+    exact_shop_article_number: "20020517"
+    commercial_name: "Lane-change section"
     category: passive_track_section
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
     pack_quantity: 2
-    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026]
+    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
     identity_status: conflicted_description
     conflict_group: article_20517_function
     lifecycle: unknown
     notes: "2012 calls this a lane-change section; 2025/2026 Czech catalogue wording indicates crossing/crossover. Do not equate it with the digital actuated lane-change parts."
   - article_number: "20587"
-    commercial_name: "Crossing / overpass"
+    exact_shop_article_number: "20020587"
+    commercial_name: "Crossing"
     category: passive_track_section
     applicable_ranges: [DIGITAL_124, DIGITAL_132, EVOLUTION]
-    pack_quantity: null
-    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026]
+    pack_quantity: 4
+    source_ids: [carrera.catalog.2012, carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
     identity_status: conflicted_description
     conflict_group: article_20587_identity
     lifecycle: unknown
@@ -591,12 +601,14 @@ records:
     identity_status: corroborated
     lifecycle: unknown
   - article_number: "30373"
-    commercial_name: "Digital narrowing section"
-    category: digital_narrowing
+    exact_shop_article_number: "20030373"
+    commercial_name: "Digital chicane, three sections"
+    category: digital_chicane
     applicable_ranges: [DIGITAL_124, DIGITAL_132]
-    source_ids: [carrera.catalog.2025-2026]
-    identity_status: listed_in_catalogue
+    source_ids: [carrera.catalog.2025-2026, carrera.shop.digital-124-accessories]
+    identity_status: corroborated_by_2024_catalogue_and_current_shop
     lifecycle: unknown
+    notes: "The 2024 catalogue and current Carrera shop identify this as a chicane; the conflicting 2025/2026 catalogue extraction calls it a narrowing section. Keep the conflict visible pending inspection of the original pages."
   - article_number: "20604"
     commercial_name: "Shoulders for digital narrowing section 30373"
     category: digital_narrowing_shoulder
@@ -905,7 +917,7 @@ open_conflicts:
     summary: "The 2024 catalogue identifies 20030373 as a three-section chicane; the 2025/2026 catalogue extraction labels 30373 as a digital narrowing section."
     resolution: partially_resolved_by_2024_catalogue
     authoritative_article_number: "20030373"
-    notes: "Use the 2024 catalogue identity (three-section chicane) as the current evidence. The 2025/2026 label remains a source conflict pending original-page inspection."
+    notes: "The 2024 catalogue and current official shop identify a three-section chicane. The 2025/2026 catalogue extraction still says narrowing section; inspect the original pages before closing the conflict."
   - conflict_id: digital_pit_lane_generations
     articles: ["30346", "30356"]
     summary: "The 2012 and 2025/2026 catalogues use different article numbers for a Pit Stop/PIT Lane product."
