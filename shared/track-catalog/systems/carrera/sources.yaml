@@ -77,7 +77,7 @@ sources:
   - source_id: carrera.official.spare-parts
     title: "Carrera official spare-parts finder"
     kind: manufacturer_website
-    url: "https://carrera-toys.com/fr-eu/pages/page-de-destination-recherche-de-pieces-detachees"
+    url: "https://carrera-toys.com/en-eu/pages/landing-page-spare-parts-finder"
     market: EU
     supports: [d124_spare_parts, d132_spare_parts, evolution_spare_parts, exclusiv_spare_parts]
     confidence: official
@@ -96,16 +96,16 @@ sources:
     url: "https://drive.google.com/file/d/1-kxaRNEMZewPyYNtMtdzTX3PbW8C9pJr/view"
     market: EU
     supports: [d132_spare_parts]
-    confidence: official_document_linked_not_parsed
-    notes: "Linked from the official Carrera spare-parts finder. Google Drive preview did not expose document text in the current extraction."
+    confidence: official_document_linked_vehicle_spares_not_rail_catalogue
+    notes: "Officially linked vehicle spare-parts overview. This is a car-model/vehicle-component matrix, not a track-section parts list; do not use it to assert rail inventory completeness."
   - source_id: carrera.spares.evolution.2026-07
     title: "Carrera EVOLUTION spare parts overview — July 2026"
     kind: manufacturer_spare_parts_list
     url: "https://drive.google.com/file/d/11YfwAQm4N6Q7OzWfah2KPZdJglCpNuNK/view"
     market: EU
     supports: [evolution_spare_parts]
-    confidence: official_document_linked_not_parsed
-    notes: "Linked from the official Carrera spare-parts finder. Google Drive preview did not expose document text in the current extraction."
+    confidence: official_document_linked_vehicle_spares_not_rail_catalogue
+    notes: "Officially linked vehicle spare-parts overview. This is a car-model/vehicle-component matrix, not a track-section parts list; do not use it to assert rail inventory completeness."
   - source_id: carrera-fun.slot-track-architect
     title: "Carrera-Fun Slot Track Architect"
     kind: third_party_software
@@ -126,3 +126,19 @@ sources:
     url: "https://www.carreraslots.com/cp_carrera_help.html"
     supports: [track_width, shoulder_width, edge_radii]
     confidence: secondary_source
+  - source_id: carrera.shop.track-supports.20085201
+    title: "Carrera official shop — Track supports set standard"
+    kind: manufacturer_shop_product_page
+    url: "https://carrera-toys.com/de-eu/products/20085201-track-supports-set-standard"
+    market: EU
+    supports: [track_support_accessories, support_component_count]
+    confidence: official_product_page
+    notes: "Carrera describes a six-component set: two short supports, two long supports and two feet."
+  - source_id: carrera.shop.track-accessories
+    title: "Carrera official shop — track accessories and extensions"
+    kind: manufacturer_shop_category
+    url: "https://carrera-toys.com/en-eu/collections/landing-page-racetrack-extensions-ar-pimcore-import"
+    market: EU
+    supports: [track_accessories, track_replacement_parts, expansion_sets]
+    confidence: official_shop_category
+    notes: "Carrera states that the shop provides track connector clips, track locks, border strips and track sections. Individual product records still need to be collected and checked."
