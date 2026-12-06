@@ -48,6 +48,15 @@ Modéliser élévations, pentes et inclinaisons lorsque des limites fiables sont
 ### J12 — Simulation et fonctions avancées
 Évaluer physique, grip, dérapage, commandes et accélération GPU après validation des fondations. La simulation n'est pas une promesse de réalisme sans modèle explicité, mesures et calibrage.
 
+### J13 — Contrôle de piste et sessions de course
+Connecter une piste physique Carrera DIGITAL 124/132 depuis un navigateur compatible via Web Bluetooth (adaptateur Carrera® Bluetooth Connect), en réutilisant ou adaptant la logique protocole et métier d'Open Lap (sous licence Apache-2.0, avec conservation des avis légaux et mentions de non-affiliation).  
+**Périmètre fonctionnel :**
+- **Liaison matérielle et détection firmware :** connexion/déconnexion BLE, lecture des trames Control Unit et vérification des seuils matériels (firmware 5331+ pour feux de départ et pace car, 5336+ pour secteurs intermédiaires S1/S2/S3 via Check Lane).
+- **Commandes de piste :** séquence de départ, sortie/rappel de la pace car et activation du drapeau jaune.
+- **Réglages véhicules :** configuration individuelle par voiture (vitesse maximale, force de freinage, capacité du réservoir) et suivi de consommation carburant.
+- **Modes de jeu et télémétrie :** gestion des sessions (essais libres, qualifications au meilleur tour, courses au nombre de tours ou à la durée), chronométrage en direct, temps intermédiaires et annonces vocales d'événements.  
+**Acceptation :** la couche protocole est isolée de l'interface du portail, les navigateurs non compatibles affichent un état dégradé explicite, les droits d'accès aux commandes de piste respectent les rôles du portail et les obligations de la licence Apache-2.0 sont documentées.
+
 ## Périmètres différés
 Les autres familles de rails et échelles restent hors engagement exhaustif courant. Les fonctions de fabrication additive (loopings, adaptateurs, supports, châssis), les décors importés et les simulations restent des pistes à étudier dans [la liste dédiée](docs/FONCTIONS_DIFFEREES.md).
 
