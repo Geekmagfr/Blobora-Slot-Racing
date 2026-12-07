@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Méthode, scanner 3D, métrologie et reconstruction CAO pour Blobora Slot Racing.">
+  <title>Rétro-ingénierie — Blobora Slot Racing</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reverse-engineering.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">BLOBORA <span>SR</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html#projet">Le projet</a>
+    <a href="index.html#jalons">Jalons</a>
+    <a href="retro-ingenierie.html" aria-current="page">Rétro-ingénierie</a>
+  </nav>
+  <a class="repo" href="https://github.com/Geekmagfr/Blobora-Slot-Racing">Voir le dépôt ↗</a>
+</header>
+
+<main>
+  <section class="hero re-hero">
+    <p class="eyebrow">MESURER · RECONSTRUIRE · VALIDER</p>
+    <h1>Du réel<br><em>au modèle.</em></h1>
+    <p class="intro">Numériser les pièces, relever les cotes qui comptent et reconstruire une CAO paramétrique fiable. Une méthode commune aux châssis, aux rails et aux accessoires.</p>
+    <div class="actions">
+      <a class="button" href="../docs/RETRO_INGENIERIE.md">Lire la documentation technique ↗</a>
+      <a class="text-link" href="index.html">Retour au projet</a>
+    </div>
+    <div class="status"><b></b> Méthode définie · équipement à évaluer et acquérir</div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">UNE CHAÎNE COMPLÈTE</p>
+    <h2>Le scan n'est que le début.</h2>
+    <div class="re-steps">
+      <article><span>01</span><h3>Identifier</h3><p>Référence, provenance, photos, état et fonction mécanique de la pièce.</p></article>
+      <article><span>02</span><h3>Numériser</h3><p>Capturer les surfaces accessibles et archiver le scan brut sans le modifier.</p></article>
+      <article><span>03</span><h3>Mesurer</h3><p>Contrôler diamètres, épaisseurs, profondeurs, entraxes et interfaces fonctionnelles.</p></article>
+      <article><span>04</span><h3>Reconstruire</h3><p>Recréer une géométrie paramétrique dans FreeCAD, plutôt que figer le maillage.</p></article>
+      <article><span>05</span><h3>Contrôler</h3><p>Comparer mesures, modèle et tolérances ; vérifier les assemblages et collisions.</p></article>
+      <article><span>06</span><h3>Fabriquer</h3><p>Imprimer un prototype, contrôler la pièce et essayer son fonctionnement réel.</p></article>
+    </div>
+  </section>
+
+  <section class="section re-tools">
+    <p class="eyebrow">LE MATÉRIEL</p>
+    <h2>Deux familles d'outils qui se complètent.</h2>
+    <p class="re-lead">Le scanner restitue une forme. Les instruments de métrologie établissent les dimensions fonctionnelles. Aucun des deux ne remplace l'autre.</p>
+    <div class="re-tool-grid">
+      <article>
+        <div class="re-number">01</div><h3>Scanner 3D</h3>
+        <p>Capture les formes complexes, les courbes et les surfaces difficiles à relever point par point. Cible : pièces d'environ 10 à 300 mm.</p>
+        <p><strong>Candidat à évaluer :</strong> Revopoint INSPIRE 2, dans le budget initial inférieur à 500 €. Achat conditionné à la vérification des prix, des performances réelles et de la compatibilité Windows/macOS des ordinateurs utilisés.</p>
+      </article>
+      <article>
+        <div class="re-number">02</div><h3>Pied à coulisse numérique</h3>
+        <p>Outil polyvalent pour les dimensions extérieures et intérieures, épaisseurs, profondeurs courantes et entraxes accessibles. Privilégier un instrument de qualité avec exactitude documentée.</p>
+      </article>
+      <article>
+        <div class="re-number">03</div><h3>Micromètre</h3>
+        <p>Contrôle précis et répétable des petits diamètres, axes et épaisseurs. Un micromètre extérieur 0–25 mm constitue un bon premier équipement.</p>
+      </article>
+      <article>
+        <div class="re-number">04</div><h3>Piges et jauges de diamètre</h3>
+        <p>Contrôle des alésages et diamètres, caractérisation des ajustements et matérialisation des centres de trous à l'aide de piges étalons.</p>
+      </article>
+      <article>
+        <div class="re-number">05</div><h3>Jauge de profondeur</h3>
+        <p>Mesure des logements, lamages, rainures, épaulements et profondeurs difficiles à atteindre au pied à coulisse.</p>
+      </article>
+      <article>
+        <div class="re-number">06</div><h3>Contrôle des entraxes</h3>
+        <p>Pied à coulisse, piges, plaque de référence, équerre, trusquin ou jauge de hauteur. Toujours préciser si la cote est centre-à-centre ou bord-à-bord.</p>
+      </article>
+      <article>
+        <div class="re-number">07</div><h3>Contrôle complémentaire</h3>
+        <p>Comparateur, support, cales étalons, jauges d'épaisseur et équerre pour vérifier alignement, faux-rond, jeux et perpendicularité.</p>
+      </article>
+    </div>
+    <p class="note"><strong>À retenir :</strong> la résolution affichée par un instrument ou la précision annoncée par un fabricant ne constitue pas, à elle seule, une garantie d'exactitude sur une pièce réelle.</p>
+  </section>
+
+  <section class="section re-software">
+    <p class="eyebrow">LA CHAÎNE LOGICIELLE</p>
+    <h2>Des outils spécialisés, des formats ouverts.</h2>
+    <div class="re-software-list">
+      <div><strong>Revo Scan ou logiciel du scanner</strong><span>Acquisition, recalage initial, fusion des captures et export du maillage.</span></div>
+      <div><strong>MeshLab</strong><span>Nettoyage, inspection, simplification et réparation des maillages.</span></div>
+      <div><strong>CloudCompare</strong><span>Alignement et comparaison de nuages de points ou maillages, analyse des écarts.</span></div>
+      <div><strong>FreeCAD</strong><span>Reconstruction mécanique paramétrique ; le modèle natif devient la référence de conception.</span></div>
+      <div><strong>Slicer d'impression 3D</strong><span>Orientation, supports et préparation des exports pour la fabrication.</span></div>
+    </div>
+    <p class="note">Les scans bruts, maillages traités, mesures, fichiers CAO natifs et exports de fabrication sont conservés séparément. Le STL n'est jamais la seule source de vérité d'une pièce paramétrique.</p>
+  </section>
+
+  <section class="section re-pilot">
+    <p class="eyebrow">PREMIÈRE ÉTUDE</p>
+    <h2>Trois pièces pour éprouver la méthode.</h2>
+    <div class="cards">
+      <article><span class="icon">01</span><h3>Un châssis 1:32</h3><p>Empattement, voies, logements, axes, supports et interfaces de carrosserie.</p></article>
+      <article><span class="icon">02</span><h3>Un élément de rail</h3><p>Profil, largeur, hauteur, raccords, verrouillage et compatibilité d'échelle.</p></article>
+      <article><span class="icon">03</span><h3>Une pièce mécanique</h3><p>Alésages, épaisseurs, entraxes, surfaces d'appui et tolérances d'assemblage.</p></article>
+    </div>
+    <p class="re-lead">L'étude pilote sera considérée comme réussie lorsque le scan brut, les mesures indépendantes, la CAO paramétrique, le prototype et le compte rendu d'essai seront tous archivés.</p>
+    <a class="button" href="../docs/RETRO_INGENIERIE.md">Consulter la procédure complète ↗</a>
+  </section>
+</main>
+<footer><span>Blobora Slot Racing · Rétro-ingénierie</span><a href="https://github.com/Geekmagfr/Blobora-Slot-Racing">GitHub ↗</a></footer>
+</body>
+</html>
