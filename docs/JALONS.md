@@ -44,7 +44,7 @@ Les tests A1 doivent être exécutés dans l'environnement de référence avant 
 - **A4** — tests et simulateurs avec synthèses ciblées.
 - **A5** — intégration CI après stabilisation des commandes locales.
 
-Voir la roadmap INFRA-AI et le contrat des outils locaux.
+Voir la [roadmap INFRA-AI](ai-workflow/ROADMAP.md) et le [contrat des outils locaux](ai-workflow/LOCAL_TOOLING.md).
 
 ## Fiche de jalon
 
