@@ -1,64 +1,77 @@
-# Blobora Slot Racing — Feuille de route
+# Blobora Slot Racing — feuille de route maître
 
-Cette feuille décrit l'ordre de livraison. Un élément prévu ou à étudier n'est pas une fonction disponible. L'état du catalogue et ses critères de complétude figurent dans [shared/track-catalog/README.md](shared/track-catalog/README.md).
+Chaque domaine possède une roadmap spécialisée. Les sous-projets ne sont pas nécessairement des applications ou dépôts séparés.
 
-## Fondations existantes
+## Principes
+- Le dépôt et ses données versionnées restent la source de vérité.
+- Une spécification n'est pas une fonction implémentée.
+- Un jalon n'est terminé qu'après critères vérifiables, revue et validation explicite du propriétaire.
+- Distinguer documentation, simulation logicielle, test numérique, test matériel et validation physique.
+- Préserver catalogue, provenance, modèles 3D, paramètres et historiques. Ne pas déplacer les répertoires sans nécessité.
 
-Le dépôt contient un registre Carrera sourcé, avec des références confirmées et des réconciliations de catalogue. Le périmètre exhaustif actif porte sur la plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION. Les voitures DIGITAL 132 sont à l'échelle 1:32; leurs rails appartiennent à cette plateforme 1:24. Il ne faut pas confondre l'échelle des voitures avec celle des rails.
+## Progression des jalons
 
-## Jalons applicatifs — progression
+| ID | Jalon | Domaine | Progression connue |
+|---|---|---|---|
+| J0 | Intégration dans Blobora Portal | Plateforme | À réaliser ; contrat Portal à vérifier |
+| J1 | Identité, rôles et permissions | Plateforme | À cadrer avec Portal |
+| J2 | Contrôle de piste et sessions de course | Race Control | Spécification existante ; réalisation et validation matérielle à établir |
+| J3 | Inventaire du matériel | Inventaire | À réaliser |
+| J4 | Catalogue physique et données géométriques | Catalogue | Base existante ; consolidation en cours |
+| J5 | Builder de circuits 2D | Builder | À réaliser |
+| J6 | Stock et partage des circuits | Inventaire/Builder | À réaliser |
+| J7 | Ergonomie 2D et tactile | Builder | À réaliser |
+| J8 | Visualisation 3D | Builder | À étudier |
+| J9 | Relief et environnement réel | Builder | À étudier |
+| J10 | Échange et interopérabilité | Plateforme/Builder | À étudier |
+| J11 | Génération locale de circuits | Builder | À étudier |
+| J12 | Gestion associative | Plateforme/Inventaire | À étudier |
+| J13 | Simulation et fonctions avancées | Simulation | À étudier |
 
-### J0 — Intégration visible dans Blobora Portal
-Afficher Blobora SR dans le portail, avec sa propre entrée dans le menu latéral et une page d'accueil fonctionnelle. Examiner d'abord les conventions du dépôt Portal : découverte/activation des modules, navigation, authentification, rôles, migrations, traductions et Stock.  
-**Acceptation :** le module est détecté selon le contrat existant, l'entrée et ses liens fonctionnent, l'accès est autorisé par le portail et le français est la langue initiale.
+Aucun jalon applicatif n'est déclaré validé par cette réorganisation documentaire.
 
-### J1 — Rôles et périmètre
-Définir les permissions lecteur, gestionnaire et administrateur en réutilisant le noyau. Distinguer consultation, modification et administration; vérifier les droits côté serveur et l'isolation des organisations.
+## Roadmaps spécialisées
 
-### J2 — Inventaire
-Créer et consulter des articles, catégories, quantités, état, références, compatibilités et emplacements. Inclure rails, voitures, pièces, alimentation, manettes, adaptateurs et accessoires. Examiner le module Stock du portail avant réutilisation. Distinguer quantité possédée, requise, disponible et prêtée.
+| Domaine | Roadmap |
+|---|---|
+| Plateforme | [docs/platform/ROADMAP.md](docs/platform/ROADMAP.md) |
+| Contrôle de piste | [docs/race-control/ROADMAP.md](docs/race-control/ROADMAP.md) |
+| Catalogue de rails | [docs/track-catalog/ROADMAP.md](docs/track-catalog/ROADMAP.md) |
+| Builder | [docs/track-builder/ROADMAP.md](docs/track-builder/ROADMAP.md) |
+| Châssis et voitures | [docs/car-chassis/ROADMAP.md](docs/car-chassis/ROADMAP.md) |
+| Pièces de piste | [docs/track-parts/ROADMAP.md](docs/track-parts/ROADMAP.md) |
+| Inventaire | [docs/inventory/ROADMAP.md](docs/inventory/ROADMAP.md) |
+| Simulation | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) |
 
-### J3 — Catalogue de rails utilisable
-Stabiliser schéma, unités, profils de gamme, niveaux de validation et ports géométriques. Préserver le catalogue existant. Commencer par les rails Carrera de la plateforme 1:24 nécessaires à DIGITAL 132. Les pièces incomplètes ne sont pas prêtes pour un placement exact.
+## Correspondance des identifiants
 
-### J4 — Conception 2D
-Créer, modifier et enregistrer un circuit avec des pièces validées. Afficher échelle, dimensions, nombre de pièces, longueurs estimées et erreurs de fermeture. Les incompatibilités doivent être explicites; ne jamais inventer une correction géométrique.
+L'ancien J13 devient le nouveau J2. Les anciens J2 à J12 sont décalés de +1 ; J0 et J1 restent inchangés.
 
-### J5 — Stock et partage des circuits
-Relier le circuit à un stock réel ou à un inventaire théorique. Exporter une liste de pièces et partager selon les permissions. Distinguer clairement les pièces possédées des pièces requises.
+| Ancien | Nouveau | Sujet |
+|---|---|---|
+| J0 | J0 | Intégration portail |
+| J1 | J1 | Rôles et permissions |
+| J13 | J2 | Contrôle de piste et sessions |
+| J2 | J3 | Inventaire |
+| J3 | J4 | Catalogue |
+| J4 | J5 | Conception 2D |
+| J5 | J6 | Stock et partage |
+| J6 | J7 | Ergonomie 2D/tactile |
+| J7 | J8 | Vue 3D |
+| J8 | J9 | Relief/environnement |
+| J9 | J10 | Interopérabilité |
+| J10 | J11 | Génération locale |
+| J11 | J12 | Gestion associative |
+| J12 | J13 | Simulation |
 
-### J6 — Ergonomie 2D et tactile
-Améliorer sélection, déplacement, rotation, annulation/rétablissement, zoom, clavier et gestes tactiles. Garder les interactions accessibles et compréhensibles.
+Dans les références historiques, préciser « ancien Jx ». Les nouvelles PR/issues utilisent uniquement les identifiants actuels.
 
-### J7 — Vue 3D
-Construire une visualisation dérivée de la géométrie validée. Ajouter caméra, zoom, rotation et commandes souris/clavier/tactile. Évaluer la manette et prévoir un mode de secours. Mesurer les performances.
+## Niveaux de validation
+- **Documenté** : sources, dimensions et règles décrites.
+- **CAO générée** : fichier produit de façon reproductible.
+- **Contrôle numérique** : solides, dimensions, collisions et maillages vérifiés.
+- **Prototype imprimé** : pièce réellement fabriquée, matériau et paramètres consignés.
+- **Essai physique** : ajustement et fonctionnement testés sur composants réels.
+- **Validé** : critères satisfaits et décision humaine enregistrée.
 
-### J8 — Relief et environnement réel
-Modéliser élévations, pentes et inclinaisons lorsque des limites fiables sont disponibles. Considérer l'espace d'une pièce, les meubles et les décors 3D après maîtrise des formats, licences et unités.
-
-### J9 — Échange et interopérabilité
-Évaluer les formats ouverts et logiciels existants selon fidélité, licence, documentation et maintenabilité. Choisir les formats avant d'implémenter import/export.
-
-### J10 — Génération locale
-Étudier un générateur déterministe fonctionnant localement sans modèle distant ni jetons. Contraintes possibles : pièces en stock, quantité, dimensions, longueur, voies et difficulté. Toute proposition passe le validateur géométrique.
-
-### J11 — Gestion associative
-Étudier les liens vers Adhérents et Cotisations du portail. Ne pas dupliquer la source de vérité sur membres et groupes.
-
-### J12 — Simulation et fonctions avancées
-Évaluer physique, grip, dérapage, commandes et accélération GPU après validation des fondations. La simulation n'est pas une promesse de réalisme sans modèle explicité, mesures et calibrage.
-
-### J13 — Contrôle de piste et sessions de course
-Connecter une piste physique Carrera DIGITAL 124/132 depuis un navigateur compatible via Web Bluetooth (adaptateur Carrera® Bluetooth Connect), en réutilisant ou adaptant la logique protocole et métier d'Open Lap (sous licence Apache-2.0, avec conservation des avis légaux et mentions de non-affiliation).  
-**Périmètre fonctionnel :**
-- **Liaison matérielle et détection firmware :** connexion/déconnexion BLE, lecture des trames Control Unit et vérification des seuils matériels (firmware 5331+ pour feux de départ et pace car, 5336+ pour secteurs intermédiaires S1/S2/S3 via Check Lane).
-- **Commandes de piste :** séquence de départ, sortie/rappel de la pace car et activation du drapeau jaune.
-- **Réglages véhicules :** configuration individuelle par voiture (vitesse maximale, force de freinage, capacité du réservoir) et suivi de consommation carburant.
-- **Modes de jeu et télémétrie :** gestion des sessions (essais libres, qualifications au meilleur tour, courses au nombre de tours ou à la durée), chronométrage en direct, temps intermédiaires et annonces vocales d'événements.  
-**Acceptation :** la couche protocole est isolée de l'interface du portail, les navigateurs non compatibles affichent un état dégradé explicite, les droits d'accès aux commandes de piste respectent les rôles du portail et les obligations de la licence Apache-2.0 sont documentées.
-
-## Périmètres différés
-Les autres familles de rails et échelles restent hors engagement exhaustif courant. Les fonctions de fabrication additive (loopings, adaptateurs, supports, châssis), les décors importés et les simulations restent des pistes à étudier dans [la liste dédiée](docs/FONCTIONS_DIFFEREES.md).
-
-## Conditions de livraison
-Chaque jalon a un objectif démontrable, des critères d'acceptation, un plan de contrôle adapté, une stratégie de compatibilité et une PR assez petite pour être revue. Toute dépendance de 3D, import ou simulation nécessite une étude des licences, performances, risques et modes dégradés.
+Chaque jalon documente résultat, périmètre, exclusions, dépendances, critères d'acceptation, données/sources, contrôles qualité, limites et preuves. Ne pas démarrer un jalon fonctionnel sans accord distinct du propriétaire.

@@ -1,48 +1,38 @@
 # Blobora Slot Racing
 
-**Blobora Slot Racing** (abrégé **Blobora SR**) est un projet de module web pour [Blobora Portal](https://github.com/Geekmagfr/Blobora-Portal). Son objectif est d'aider les particuliers et les associations à gérer leur matériel de slot racing et à concevoir des circuits réalistes.
+**Blobora Slot Racing** (Blobora SR) est un projet modulaire pour [Blobora Portal](https://github.com/Geekmagfr/Blobora-Portal), consacré au slot racing : administration du matériel, conception de circuits, contrôle de piste et conception mécanique.
 
-> Le dépôt contient déjà un catalogue Carrera travaillé, avec des sources documentées et des références confirmées. Ce catalogue est une base à préserver; il ne constitue pas encore une application de gestion ou un éditeur prêt à l'emploi.
+## Feuille de route
+- [Roadmap maître](ROADMAP.md) — progression consolidée, jalons et correspondance des identifiants.
+- [Jalons](docs/JALONS.md) — critères de validation.
+- [Architecture cible](docs/ARCHITECTURE_CIBLE.md) et [qualité/sécurité](docs/QUALITE_SECURITE.md).
 
-## Cap initial
+## Domaines
 
-- Intégrer le module au portail Blobora, avec une entrée dédiée dans le menu latéral.
-- Gérer un stock de rails, voitures, pièces, alimentation et accessoires.
-- Concevoir des circuits en 2D à partir de pièces physiques compatibles.
-- Démarrer avec les rails de la plateforme Carrera 1:24, notamment les circuits Carrera DIGITAL 132 (voitures à l'échelle 1:32). La plateforme de rails Carrera concernée est physiquement à l'échelle 1:24 : ne pas confondre échelle des rails et échelle des voitures.
-- Fournir une interface traduisible, en français par défaut.
-- Respecter les rôles et permissions du portail.
-
-Les vues 3D, l'import de décors, la génération locale de circuits, la simulation et les fonctions d'impression 3D sont planifiées ou différées selon [la feuille de route](ROADMAP.md). Elles ne doivent pas être présentées comme déjà disponibles.
-
-## Documents de référence
-
-| Fichier | Objet |
+| Domaine | Roadmap |
 |---|---|
-| [Cahier des charges](docs/CAHIER_DES_CHARGES.md) | Besoins, périmètre, règles de comportement et critères d'acceptation |
-| [Jalons](docs/JALONS.md) | Découpage en livraisons petites et vérifiables |
-| [Feuille de route](ROADMAP.md) | Ordre et état des travaux |
-| [Architecture cible](docs/ARCHITECTURE_CIBLE.md) | Principes d'intégration et limites techniques |
-| [Qualité et sécurité](docs/QUALITE_SECURITE.md) | Garde-fous et critères de revue |
-| [Claude](CLAUDE.md) | Instructions de réalisation et de versionnement |
-| [ChatGPT](CHATGPT.md) | Revue transversale et entretien du mini-site |
-| [Fonctions différées](docs/FONCTIONS_DIFFEREES.md) | Idées à évaluer avant toute intégration |
-| [Changelog](CHANGELOG.md) | Changements associés aux jalons validés |
-| [Mini-site](site/index.html) | Présentation statique du projet, tenue à jour au fil des jalons |
+| Plateforme et intégration Portal | [docs/platform/ROADMAP.md](docs/platform/ROADMAP.md) |
+| Contrôle de piste, Open Lap et PWA Blobora Race | [docs/race-control/ROADMAP.md](docs/race-control/ROADMAP.md) |
+| Catalogue physique des rails | [docs/track-catalog/ROADMAP.md](docs/track-catalog/ROADMAP.md) |
+| Builder 2D/3D | [docs/track-builder/ROADMAP.md](docs/track-builder/ROADMAP.md) |
+| Châssis et voitures | [docs/car-chassis/ROADMAP.md](docs/car-chassis/ROADMAP.md) |
+| Pièces de piste imprimables | [docs/track-parts/ROADMAP.md](docs/track-parts/ROADMAP.md) |
+| Inventaire et associations | [docs/inventory/ROADMAP.md](docs/inventory/ROADMAP.md) |
+| Simulation | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) |
 
-## Règles de réalisation
+## Actifs existants à préserver
+- [Catalogue partagé](shared/track-catalog/README.md), ses références et sources.
+- [Modèles 3D](3d-models/README.md), CAO et paramètres.
+- [Étude Open Lap](docs/INTEGRATION_OPENLAP.md).
+- [Mini-site](site/index.html) et [changelog](CHANGELOG.md).
 
-1. Lire les consignes applicables avant chaque tâche.
-2. Examiner le code et les contrats du portail avant de décider d'une architecture d'intégration.
-3. Livrer un changement fonctionnel à la fois, dans une petite PR explicite.
-4. Appuyer les mesures, compatibilités et capacités annoncées sur des sources vérifiables.
-5. Conserver les données existantes et distinguer les faits, hypothèses et inconnues.
-6. Ne déclarer un jalon terminé qu'après revue humaine et validation des critères associés.
+Le périmètre exhaustif actif du catalogue concerne la plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION. Les voitures DIGITAL 132 sont à l'échelle 1:32 ; ne pas confondre échelle des rails et des voitures. Les autres familles/échelles sont différées.
 
-## État du projet
+## Règles
+Lire la roadmap du domaine avant chaque tâche. Examiner les contrats réels de Portal. Livrer un objectif vérifiable par PR. Sourcer mesures et compatibilités. Préserver catalogue, provenance, modèles 3D et historique. Distinguer documentation, CAO, contrôle numérique, prototype imprimé et essai physique. Un jalon n'est validé qu'après revue humaine et accord explicite du propriétaire.
 
-Le catalogue Carrera est en cours de consolidation. Le premier jalon applicatif vise l'apparition de l'entrée du module dans le portail. Consulter [la feuille de route](ROADMAP.md) et [le mini-site](site/index.html) pour connaître l'état réellement livré.
+## Documents IA
+[Claude](CLAUDE.md) pilote la réalisation. [ChatGPT](CHATGPT.md) assure la revue transversale et le suivi du mini-site après validation. Les fonctions différées sont dans [docs/FONCTIONS_DIFFEREES.md](docs/FONCTIONS_DIFFEREES.md).
 
 ## Licence
-
-À confirmer à partir des métadonnées et fichiers de licence déjà présents dans le dépôt. Ne pas ajouter de licence ou de dépendance sous licence incompatible sans décision du propriétaire.
+Respecter les licences locales et celles des éventuels composants tiers. Ne pas ajouter de licence ou dépendance incompatible sans décision du propriétaire.

@@ -1,47 +1,56 @@
 # Jalons et critères de livraison
 
-Les jalons suivent [ROADMAP.md](../ROADMAP.md). Une PR vise un jalon ou une tranche explicitement acceptée par le propriétaire.
+La [roadmap maître](../ROADMAP.md) fixe les identifiants actuels ; les roadmaps par domaine détaillent les composants.
 
 ## Fiche de jalon
-- **Identifiant et résultat utilisateur**
-- **État** : proposé, en cours, en revue, validé, différé
-- **Hors périmètre**
-- **Dépendances et décisions à obtenir**
-- **Critères d'acceptation observables**
-- **Données concernées et sources**
-- **Contrôles qualité et sécurité**
-- **Risques / limites**
-- **Captures demandées** : oui/non
+- Identifiant, résultat utilisateur, domaine et composants.
+- État : proposé, en cours, en revue, validé, différé.
+- Hors périmètre, dépendances et décisions à obtenir.
+- Critères observables, données et sources.
+- Contrôles qualité/sécurité, limites et preuves.
+- Niveau : documentation, simulation logicielle, test numérique, test matériel, validation physique.
 
-## J0 — Entrée du module dans le portail
-**Résultat :** l'utilisateur autorisé ouvre Blobora SR depuis une entrée dédiée du menu latéral.
+## J0 — Intégration Portal
+Découvrir le vrai contrat du portail : modules, navigation, activation, authentification, stockage, traductions et installation. Aucun contrat inventé ; aucune donnée existante supprimée ou migrée implicitement.
 
-Avant toute modification, Claude lit dans Blobora Portal les consignes, le chargement des modules, navigation, permissions, routage, langue, migrations et modèle Stock. Aucun chemin d'intégration n'est inventé.
+## J1 — Identité et permissions
+Définir les rôles et actions autorisées ; contrôler côté serveur et isoler les organisations. Réutiliser les services Portal.
+
+## J2 — Contrôle de piste et sessions de course
+
+**Architecture convenue :**
+1. **Blobora Portal** administre les référentiels (pilotes, véhicules, profils, paramètres, utilisateurs, organisations, permissions, historique et résultats) et reste source de vérité des données administratives.
+2. **Open Lap** reste une application autonome. Sa logique protocole/métier peut être étudiée ou réutilisée après audit ; son interface n'est pas remplacée. https://github.com/tkem/openlap
+3. **Blobora Race** est la PWA dédiée à la conduite des sessions en direct : préparation, départ, chronométrage, tours, secteurs, classement et événements.
+
+**Services indépendants des interfaces :** transport BLE, protocole Control Unit Carrera, domaine de course, moteur de session/télémétrie, adaptateurs Portal/Open Lap.
 
 **Critères :**
-- Installation/détection selon le contrat du portail.
-- Entrée et page utilisables sur ordinateur et téléphone.
-- Accès refusé pour un compte non autorisé.
-- Français par défaut, chaînes préparées à traduire.
-- Contrôles adaptés au contrat découvert; guide d'installation mis à jour.
-- Aucun stock, catalogue ou circuit supprimé/migré implicitement.
+- Étudier Web Bluetooth et les navigateurs/appareils cibles ; expliquer clairement les modes dégradés.
+- Ne pas supposer que tous les navigateurs mobiles prennent en charge BLE.
+- Confirmer par tests matériels les capacités et seuils firmware décrits dans l'étude Open Lap.
+- Séparer transport, protocole, logique métier et interfaces.
+- Protéger côté service les commandes sensibles.
+- Respecter Apache-2.0, les copyrights, NOTICE éventuels et signaler les modifications si du code Open Lap est repris.
+- Distinguer simulation logicielle, test BLE sur adaptateur, test Control Unit et validation sur piste réelle.
 
-**PR :** intégrer l'ossature; laisser le schéma du domaine à une PR distincte.
+État initial : étude et spécification présentes ; réalisation et validation matérielle à établir. La documentation ne vaut pas validation du jalon.
 
-## J1 — Rôles et autorisations
-Établir la matrice lecteur/gestionnaire/administrateur. Vérifier les permissions au niveau des routes/API et l'isolation inter-organisation.
+## J3 — Inventaire
+Articles, catégories, quantités, état, références, compatibilités et emplacements. Comparer au module Stock Portal. Séparer possédé, disponible, requis et prêté.
 
-## J2 — Stock initial
-Comparer les concepts au module Stock existant. Réaliser une tranche verticale : créer, consulter et modifier une référence avec droits et validation. Import/export dans une PR ultérieure.
+## J4 — Catalogue
+Préserver le registre. Périmètre exhaustif actif : plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION ; les voitures DIGITAL 132 sont à l'échelle 1:32. Voir [roadmap catalogue](track-catalog/ROADMAP.md).
 
-## J3 — Catalogue validé
-Garder les données indépendantes de la vue. Commencer par les profils Carrera nécessaires à DIGITAL 132, avec sources, unités, état de validation et ports. Valider schémas et cohérence avant usage dans le Builder.
+## J5 à J13
+- J5 Builder 2D : placement, connexions, fermeture et bilan de pièces validées.
+- J6 Stock/partage : besoins, inventaire et permissions.
+- J7 Ergonomie 2D/tactile : sélection, rotation, zoom, clavier et accessibilité.
+- J8 Vue 3D dérivée du modèle validé ; le rendu n'est pas une preuve physique.
+- J9 Relief/environnement : dimensions, pentes, collisions et sources fiables.
+- J10 Interopérabilité : formats, licences, fidélité et maintenance.
+- J11 Génération locale déterministe, avec validation géométrique.
+- J12 Gestion associative via les référentiels Portal.
+- J13 Simulation : modèle explicite, paramètres mesurés et calibration.
 
-## J4 — Éditeur 2D minimal
-Assembler un tracé simple avec quelques pièces confirmées. Valider connexions, orientation et fermeture sur cas connus. Sauvegarder/recharger et afficher le bilan matériel. Signaler les inconnues.
-
-## J5+ — Fonctions distinctes
-Relation au stock; confort 2D/tactile; vue 3D; relief/environnement; interopérabilité; génération locale; fonctions associatives; simulation.
-
-## Revue et validation
-Claude prépare la PR et résume le jalon quand ses critères sont satisfaits. Le propriétaire valide ou demande des corrections. Après validation, Claude donne à ChatGPT l'identifiant, les changements majeurs, les limites, les vérifications réellement exécutées et les chemins des captures. ChatGPT met à jour le mini-site et le changelog. Ajouter une capture seulement sur demande du propriétaire.
+Claude prépare une PR par objectif et rapporte les vérifications réellement exécutées. Le propriétaire valide le jalon. Après validation seulement, ChatGPT met à jour mini-site et changelog. Une réorganisation documentaire ne valide aucun jalon applicatif.
