@@ -42,7 +42,7 @@ La CLI commune se trouve dans scripts/ai-tools/cli.py. Chaque commande doit, dan
 - ne pas dépendre du réseau pour les contrôles locaux ;
 - ne pas écrire dans les sources par défaut.
 
-Les options globales --format et --output précèdent le nom de la sous-commande. Les rapports sont JSON par défaut ; une extension .md demande un rapport Markdown.
+Les options globales --format et --output précèdent le nom de la sous-commande. Les rapports écrits sont JSON par défaut ; une extension .md demande un rapport Markdown.
 
 Commandes de référence :
 
@@ -51,14 +51,14 @@ python3 scripts/ai-tools/cli.py inventory
 python3 scripts/ai-tools/cli.py --format json inventory
 python3 scripts/ai-tools/cli.py validate-docs --path docs/ai-workflow
 python3 scripts/ai-tools/cli.py --output .local/reports/docs.md validate-docs
+python3 scripts/ai-tools/cli.py catalog-audit
+python3 scripts/ai-tools/cli.py --format json catalog-audit
 ~~~
 
 Codes de retour :
 - 0 : succès, aucun problème bloquant détecté ;
 - 1 : contrôle exécuté, anomalies détectées ;
 - 2 : erreur d'utilisation ou d'exécution.
-
-Les scripts Python du socle utilisent d'abord la bibliothèque standard. Toute dépendance externe doit être justifiée et déclarée.
 
 ## 4. Sécurité et non-destruction
 
@@ -71,26 +71,7 @@ Les scripts Python du socle utilisent d'abord la bibliothèque standard. Toute d
 - Ne jamais exposer de secrets dans les rapports ou les logs.
 - Ne pas envoyer automatiquement de données locales vers des API ou services tiers.
 
-## 5. Arborescence cible
-
-~~~text
-scripts/
-└── ai-tools/
-    ├── README.md
-    ├── cli.py
-    ├── inventory/
-    ├── validation/
-    └── tests/
-.local/                    # rapports, caches et sorties non versionnés
-docs/
-└── ai-workflow/
-    ├── ROADMAP.md
-    └── LOCAL_TOOLING.md
-~~~
-
-Les répertoires spécialisés sont créés au fur et à mesure qu'un outil réel y est ajouté. Ne pas créer de scripts vides ou de faux points d'entrée.
-
-## 6. Formats de rapports
+## 5. Formats de rapports
 
 Chaque rapport détaillé contient au minimum :
 - nom et version de l'outil ;
@@ -102,22 +83,16 @@ Chaque rapport détaillé contient au minimum :
 
 Le résumé destiné à l'agent doit rester bref : statut, compteurs, anomalies prioritaires, fichiers concernés et commande de reproduction. Le rapport détaillé reste local ; ne pas le transmettre intégralement au modèle sans besoin de diagnostic.
 
-## 7. Validateur documentaire A1
+## 6. Audit catalogue A2
 
-Le validateur contrôle les liens Markdown relatifs, les cibles locales absentes et les ancres de titres Markdown ou identifiants HTML. Il ignore les liens externes, n'effectue aucune requête réseau et ignore les blocs de code clôturés.
+Le module `scripts/ai-tools/catalog/audit_catalog.py` utilise `yaml.safe_load` via PyYAML. Installer sa dépendance avec `python3 -m pip install -r requirements-ai-tools.txt`.
 
-Limites connues :
-- les liens externes ne sont pas vérifiés ;
-- les syntaxes Markdown complexes, références et extensions de plateforme peuvent ne pas être reconnues ;
-- le calcul des ancres est une approximation des règles GitHub ;
-- un contrôle sans anomalie ne constitue pas une preuve d'exhaustivité documentaire.
+Il inspecte les YAML sous `shared/track-catalog/`, valide les identifiants locaux, références de sources, dimensions et angles. Il ne valide pas encore l'intégralité des JSON Schema du catalogue. Les valeurs `unknown`, `approximate` et `incomplete` sont conservées comme états documentaires valides. Aucun réseau ni écriture des sources.
 
-## 8. Spécialisation par domaine
+## 7. Spécialisation par domaine
 
 - **Dépôt** : inventaire, arborescence, tailles, extensions, fichiers ignorés.
 - **Documentation** : liens internes, ancres, cohérence des jalons, liens externes sans requête réseau par défaut.
 - **Catalogue** : schéma, unités, doublons, champs obligatoires, provenance et références.
 - **CAO** : paramètres, génération FreeCAD, export STL/3MF, solides, dimensions, collisions et maillage.
 - **Tests** : exécution ciblée, collecte des résultats, synthèse des échecs et couverture disponible.
-
-Les outils spécialisés ne doivent être définis qu'après inspection des formats, sources et logiciels réellement présents dans le dépôt et l'environnement cible.
