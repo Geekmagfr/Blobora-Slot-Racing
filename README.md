@@ -6,10 +6,11 @@
 - [Roadmap maître](ROADMAP.md) — progression consolidée, jalons et correspondance des identifiants.
 - [Jalons](docs/JALONS.md) — critères de validation.
 - [Architecture cible](docs/ARCHITECTURE_CIBLE.md) et [qualité/sécurité](docs/QUALITE_SECURITE.md).
+- [Rétro-ingénierie et métrologie](docs/RETRO_INGENIERIE.md) — chaîne scan 3D, mesures, reconstruction CAO, contrôle et validation.
 
 ## Domaines
 
-| Domaine | Roadmap |
+| Domaine | Documentation |
 |---|---|
 | Plateforme et intégration Portal | [docs/platform/ROADMAP.md](docs/platform/ROADMAP.md) |
 | Contrôle de piste, Open Lap et PWA Blobora Race | [docs/race-control/ROADMAP.md](docs/race-control/ROADMAP.md) |
@@ -19,12 +20,13 @@
 | Pièces de piste imprimables | [docs/track-parts/ROADMAP.md](docs/track-parts/ROADMAP.md) |
 | Inventaire et associations | [docs/inventory/ROADMAP.md](docs/inventory/ROADMAP.md) |
 | Simulation | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) |
+| Rétro-ingénierie transversale | [docs/RETRO_INGENIERIE.md](docs/RETRO_INGENIERIE.md) |
 
 ## Actifs existants à préserver
 - [Catalogue partagé](shared/track-catalog/README.md), ses références et sources.
 - [Modèles 3D](3d-models/README.md), CAO et paramètres.
 - [Étude Open Lap](docs/INTEGRATION_OPENLAP.md).
-- [Mini-site](site/index.html) et [changelog](CHANGELOG.md).
+- [Mini-site](site/index.html), sa [page rétro-ingénierie](site/retro-ingenierie.html) et le [changelog](CHANGELOG.md).
 
 Le périmètre exhaustif actif du catalogue concerne la plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION. Les voitures DIGITAL 132 sont à l'échelle 1:32 ; ne pas confondre échelle des rails et des voitures. Les autres familles/échelles sont différées.
 
