@@ -1,6 +1,6 @@
 # Jalons et critères de livraison
 
-La roadmap maître fixe les identifiants actuels ; les roadmaps par domaine détaillent les composants.
+La [roadmap maître](../ROADMAP.md) fixe les identifiants actuels ; les roadmaps par domaine détaillent les composants.
 
 ## Chantier transversal INFRA-AI — Workflow IA & outillage local
 
