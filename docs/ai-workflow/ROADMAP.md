@@ -18,7 +18,7 @@ La réduction des tokens doit venir d'une meilleure sélection et synthèse du c
 | A0 | Immédiate | Règles agents, architecture documentaire, inventaire local testé | Terminé |
 | A1 | Haute | CLI commune, rapports JSON/Markdown, validation des liens Markdown internes | Implémenté |
 | A2 | Haute | Audit YAML local du catalogue, cohérence des identifiants et références de sources | Implémenté dans cette PR ; exécution à confirmer dans l'environnement de référence |
-| A3 | Haute | Outillage CAO/maillage FreeCAD/STL | À réaliser |
+| A3 | Haute | Outillage CAO/maillage FreeCAD/STL | En cours — contrat A3 cadré, implémentation A3.1 à réaliser |
 | A4 | Moyenne | Tests, simulateurs, rapports ciblés par domaine | À réaliser |
 | A5 | Moyenne | CI GitHub Actions et contrôles de PR | À réaliser |
 
@@ -56,6 +56,23 @@ A1 fournit le point d'entrée commun et un premier validateur documentaire. A2 a
 - Tests valides, invalides, historiques/ambigus et garde-fous de périmètre.
 - Guide de commande, limites, codes de retour et exemples.
 - Audit initial exécuté localement avant de déclarer A2 opérationnel.
+
+## A3 — outillage CAO et maillage
+
+Le contrat du pipeline est défini dans [CAD_PIPELINE.md](CAD_PIPELINE.md). Il sépare l'orchestration Python locale du moteur géométrique FreeCAD et impose des rapports explicites sur les contrôles réellement exécutés.
+
+### A3.1 — génération et contrôle FreeCAD reproductibles
+
+Issue de suivi : [#10](https://github.com/Geekmagfr/Blobora-Slot-Racing/issues/10).
+
+- Première cible : Core Generic 1:32 et macro G4 existante.
+- Sorties natives et exports STEP/STL dans `.local/cad-builds/`.
+- Rapport JSON/Markdown : validité BRep, solides, bounding boxes, volumes, exports et limites.
+- CLI Python sans dépendance FreeCAD dans l'interpréteur système.
+- Tests Python indépendants du moteur et tests géométriques exécutés dans FreeCAD.
+- Aucune validation mécanique déduite d'un contrôle numérique.
+
+La phase reste non validée tant que les tests n'ont pas été exécutés dans l'environnement FreeCAD de référence.
 
 ## Livrables
 
