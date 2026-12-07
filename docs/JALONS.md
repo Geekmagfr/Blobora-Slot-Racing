@@ -2,7 +2,39 @@
 
 La [roadmap maître](../ROADMAP.md) fixe les identifiants actuels ; les roadmaps par domaine détaillent les composants.
 
+## Chantier transversal INFRA-AI — Workflow IA & outillage local
+
+**Prioritaire, hors numérotation J0–J13.** Il ne remplace aucun jalon fonctionnel et ne modifie pas leur numérotation.
+
+### Résultat attendu
+
+Un environnement de travail reproductible où les agents disposent de consignes communes, d'outils locaux documentés et de rapports compacts pour les inventaires, validations, générations et tests.
+
+### Critères d'acceptation
+
+- Règles transversales documentées dans `AGENTS.md`.
+- Workflow et contrat de sécurité documentés dans `docs/ai-workflow/`.
+- Rapports et caches temporaires exclus du versionnement dans `.local/`.
+- Outil d'inventaire initial exécutable avec Python standard.
+- Outils de validation ajoutés progressivement avec tests et exemples.
+- Aucun outil ne modifie les sources par défaut.
+- Les erreurs, avertissements, limites et contrôles non exécutés sont explicitement rapportés.
+- Les consignes Claude et ChatGPT pointent vers les mêmes sources de vérité.
+- Aucun développement fonctionnel n'est déclaré terminé par la seule mise en place de cette infrastructure.
+
+### Étapes de validation
+
+A0 — règles, structure et inventaire initial.  
+A1 — socle CLI, rapports et validation documentaire.  
+A2 — contrôles du catalogue et des références.  
+A3 — génération CAO et contrôles géométriques.  
+A4 — tests et simulateurs avec synthèses ciblées.  
+A5 — intégration CI après stabilisation des commandes locales.
+
+L'état de chaque étape doit refléter les outils réellement présents et exécutés. Voir [roadmap INFRA-AI](ai-workflow/ROADMAP.md).
+
 ## Fiche de jalon
+
 - Identifiant, résultat utilisateur, domaine et composants.
 - État : proposé, en cours, en revue, validé, différé.
 - Hors périmètre, dépendances et décisions à obtenir.
@@ -11,9 +43,11 @@ La [roadmap maître](../ROADMAP.md) fixe les identifiants actuels ; les roadmaps
 - Niveau : documentation, simulation logicielle, test numérique, test matériel, validation physique.
 
 ## J0 — Intégration Portal
+
 Découvrir le vrai contrat du portail : modules, navigation, activation, authentification, stockage, traductions et installation. Aucun contrat inventé ; aucune donnée existante supprimée ou migrée implicitement.
 
 ## J1 — Identité et permissions
+
 Définir les rôles et actions autorisées ; contrôler côté serveur et isoler les organisations. Réutiliser les services Portal.
 
 ## J2 — Contrôle de piste et sessions de course
@@ -37,12 +71,15 @@ Définir les rôles et actions autorisées ; contrôler côté serveur et isoler
 État initial : étude et spécification présentes ; réalisation et validation matérielle à établir. La documentation ne vaut pas validation du jalon.
 
 ## J3 — Inventaire
+
 Articles, catégories, quantités, état, références, compatibilités et emplacements. Comparer au module Stock Portal. Séparer possédé, disponible, requis et prêté.
 
 ## J4 — Catalogue
+
 Préserver le registre. Périmètre exhaustif actif : plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION ; les voitures DIGITAL 132 sont à l'échelle 1:32. Voir [roadmap catalogue](track-catalog/ROADMAP.md).
 
 ## J5 à J13
+
 - J5 Builder 2D : placement, connexions, fermeture et bilan de pièces validées.
 - J6 Stock/partage : besoins, inventaire et permissions.
 - J7 Ergonomie 2D/tactile : sélection, rotation, zoom, clavier et accessibilité.
