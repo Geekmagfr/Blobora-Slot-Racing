@@ -10,7 +10,7 @@ Le socle est en cours de construction. Les outils réellement disponibles sont l
 
 | Domaine | Outil | Usage |
 |---|---|---|
-| Inventaire | `inventory/scan_repository.py` | Inventaire compact et reproductible des fichiers du dépôt |
+| Inventaire | `inventory/scan_repository.py` | Inventaire des fichiers présents, extensions et volumes |
 
 ## Exécution
 
@@ -28,13 +28,21 @@ python3 scripts/ai-tools/inventory/scan_repository.py --output .local/reports/re
 
 Le script est en lecture seule sur le dépôt ; seul le chemin explicitement donné à `--output` est écrit.
 
+## Tests
+
+Les tests utilisent uniquement la bibliothèque standard :
+
+```bash
+python3 -m unittest discover -s scripts/ai-tools/tests -v
+```
+
 ## Conventions
 
 - Python standard library en priorité.
-- Compatible avec Python 3 disponible sur Debian 12.
+- Compatible avec Python 3.10+ (Python 3.11 fourni par Debian 12).
 - Pas de dépendance réseau.
 - Lecture seule par défaut.
-- Sortie courte et exploitable par un agent ; détails structurés à la demande.
+- Sortie JSON structurée ; rapports temporaires sous `.local/`.
 - Codes de retour documentés.
 - Aucun rapport temporaire ou cache dans Git.
 
