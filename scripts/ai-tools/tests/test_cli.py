@@ -30,7 +30,7 @@ class CliTests(unittest.TestCase):
         )
 
     def test_valid_links_and_anchor(self):
-        result = self.run_cli("validate-docs", "--format", "json")
+        result = self.run_cli("--format", "json", "validate-docs")
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
         self.assertEqual(report["summary"]["error_count"], 0)
