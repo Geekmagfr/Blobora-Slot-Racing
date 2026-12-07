@@ -2,6 +2,8 @@
 
 Source : [3d-models/track-parts](../../3d-models/track-parts/) ; catalogue commun [shared/track-catalog](../../shared/track-catalog/README.md). Couvre loopings, supports, renforts, transitions, raccords et accessoires. Les sources CAO/paramètres sont maîtres ; STL/3MF sont des exports dérivés.
 
+La méthode commune de [rétro-ingénierie et métrologie](../RETRO_INGENIERIE.md) définit les procédures de scan, de mesure des profils et entraxes, de reconstruction CAO et de contrôle des prototypes. Les références Carrera doivent être mesurées et identifiées par gamme et échelle avant toute déclaration de compatibilité.
+
 | Composant | Livrable | État |
 |---|---|---|
 | Contexte et règles IA | Contraintes, provenance, validation | Documents présents |

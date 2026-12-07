@@ -2,6 +2,8 @@
 
 Source : [3d-models/cars](../../3d-models/cars/). Core Chassis paramétrique indépendant des fabricants, avec adaptateurs remplaçables pour trains roulants, moteurs, guides, transmissions et carrosseries LEGO.
 
+La méthode commune de [rétro-ingénierie et métrologie](../RETRO_INGENIERIE.md) s'applique au relevé des composants donneurs et au contrôle des interfaces. Les cotes critiques (empattement, voies, axes, logements, fixations et hauteurs) doivent être confirmées par mesure indépendante du scan.
+
 | Étape | Livrable | État documenté |
 |---|---|---|
 | G0 | Repère et principes | Défini |
