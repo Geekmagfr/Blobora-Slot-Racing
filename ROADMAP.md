@@ -8,9 +8,9 @@ Chaque domaine possède une roadmap spécialisée. Les sous-projets ne sont pas 
 
 Il met en place les règles agents, les outils locaux reproductibles, les rapports compacts, les validations et l'automatisation qualité. Claude reste responsable de la conception, du code et de l'analyse ; les scripts locaux exécutent les opérations déterministes. La qualité, les tests et la revue ne sont jamais sacrifiés pour économiser des tokens.
 
-- Roadmap INFRA-AI : docs/ai-workflow/ROADMAP.md
-- Contrat des outils locaux : docs/ai-workflow/LOCAL_TOOLING.md
-- Scripts disponibles : scripts/ai-tools/README.md
+- [Roadmap INFRA-AI](docs/ai-workflow/ROADMAP.md)
+- [Contrat des outils locaux](docs/ai-workflow/LOCAL_TOOLING.md)
+- [Scripts disponibles](scripts/ai-tools/README.md)
 
 **A0 est réalisé. A1 est implémenté dans une PR en revue** : CLI commune, rapports JSON/Markdown et premier validateur de liens Markdown. La prochaine priorité après validation A1 sera A2 : contrôles du catalogue et des références Carrera. Les développements fonctionnels restent secondaires, sauf exception explicite pour une correction urgente ou une exploration isolée.
 
