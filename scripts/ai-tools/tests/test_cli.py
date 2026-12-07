@@ -60,6 +60,15 @@ class CliTests(unittest.TestCase):
         self.assertEqual(report["summary"]["links_checked"], 1)
         self.assertEqual(report["summary"]["error_count"], 0)
 
+    def test_rejects_link_outside_repository(self):
+        (self.root / "README.md").write_text(
+            "[Outside](../../outside.md)\n", encoding="utf-8"
+        )
+        result = self.run_cli("validate-docs", "--format", "json")
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(report["issues"][0]["code"], "outside-repository")
+
     def test_report_path_is_confined_to_local(self):
         result = self.run_cli("--output", "README.md", "validate-docs")
         self.assertEqual(result.returncode, 2)
