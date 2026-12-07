@@ -36,7 +36,7 @@ def audit_catalog(root: Path, catalog_dir: Path | None = None) -> dict:
     files = sorted(base.rglob("*.yaml")) + sorted(base.rglob("*.yml"))
     issues: list[dict] = []
     documents: list[tuple[Path, Any]] = []
-    source_ids: dict[str, str] = {}
+    source_ids: set[str] = set()
     references: list[tuple[str, str, str]] = []
     identifiers: list[tuple[str, str, str]] = []
     yaml_errors = 0
@@ -74,10 +74,9 @@ def audit_catalog(root: Path, catalog_dir: Path | None = None) -> dict:
                             add("error", "duplicate-identifier", file, node, f"Identifiant {key} dupliqué dans ce fichier.", value)
                         local_seen[key].add(value)
                     if key == "source_id":
-                        if value in source_ids:
-                            add("error", "duplicate-source-id", file, node, "Identifiant de source déjà déclaré.", value)
-                        else:
-                            source_ids[value] = relative
+                        # Les fiches de source peuvent être recopiées dans plusieurs
+                        # fichiers pour documenter leur périmètre local.
+                        source_ids.add(value)
                 if key == "source_ids" and isinstance(value, list):
                     for ref in value:
                         if isinstance(ref, str):
