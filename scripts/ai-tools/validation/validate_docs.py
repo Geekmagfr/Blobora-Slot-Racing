@@ -9,6 +9,7 @@ EXCLUDED_DIRS = {".git", ".local", ".venv", "venv", "__pycache__", "node_modules
 LINK_RE = re.compile(r'!?\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s)]+))[^)]*\)')
 HEADING_RE = re.compile(r'^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 HTML_ID_RE = re.compile(r'\b(?:id|name)=["\']([^"\']+)["\']', re.IGNORECASE)
+SCHEME_RE = re.compile(r'^[a-zA-Z][a-zA-Z0-9+.-]*:')
 
 def visible_lines(lines: list[str]) -> list[str]:
     output, fence, size = [], None, 0
@@ -37,7 +38,7 @@ def slugify(value: str) -> str:
 def anchors_for(path: Path) -> set[str]:
     anchors, counts = set(), {}
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        lines = visible_lines(path.read_text(encoding="utf-8").splitlines())
     except (OSError, UnicodeError):
         return anchors
     for line in lines:
@@ -77,7 +78,7 @@ def validate_markdown(root: Path, target: Path | None = None) -> dict:
         for line_no, line in enumerate(lines, 1):
             for match in LINK_RE.finditer(line):
                 destination = (match.group(1) or match.group(2) or "").strip().strip('"')
-                if not destination or destination.startswith(("http://", "https://", "mailto:", "tel:", "data:")):
+                if not destination or destination.startswith("//") or SCHEME_RE.match(destination):
                     continue
                 checked += 1
                 parts = urlsplit(destination)
