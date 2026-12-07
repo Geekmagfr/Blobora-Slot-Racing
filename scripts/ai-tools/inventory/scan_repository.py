@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,22 +30,19 @@ EXCLUDED_DIRS = {
     "dist",
     "build",
 }
-MAX_PATHS_IN_SUMMARY = 40
 
 
 def scan_repository(root: Path) -> dict:
-    """Construit un inventaire déterministe des fichiers suivables/présents."""
+    """Construit un inventaire déterministe des fichiers présents."""
     extension_counts: Counter[str] = Counter()
     top_level_counts: Counter[str] = Counter()
     files: list[dict[str, int | str]] = []
-    skipped_directories = 0
 
-    for current, directories, filenames in __import__("os").walk(root):
+    for current, directories, filenames in os.walk(root):
         current_path = Path(current)
         directories[:] = sorted(
             name for name in directories if name not in EXCLUDED_DIRS
         )
-        skipped_directories += 0
 
         for filename in sorted(filenames):
             path = current_path / filename
@@ -73,13 +71,13 @@ def scan_repository(root: Path) -> dict:
             "total_size_bytes": total_bytes,
             "extension_counts": dict(sorted(extension_counts.items())),
             "top_level_file_counts": dict(sorted(top_level_counts.items())),
-            "paths_included_in_summary": min(len(files), MAX_PATHS_IN_SUMMARY),
         },
         "files": files,
         "limitations": [
             "Inventaire des fichiers présents, pas une preuve de suivi Git.",
             "Les répertoires exclus sont omis pour éviter les dépendances et sorties générées.",
             "Les liens symboliques ne sont pas suivis.",
+            "Le rapport complet peut contenir des chemins locaux ; ne pas le publier sans revue.",
         ],
     }
 
