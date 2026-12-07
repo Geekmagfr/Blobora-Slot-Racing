@@ -2,7 +2,20 @@
 
 Chaque domaine possède une roadmap spécialisée. Les sous-projets ne sont pas nécessairement des applications ou dépôts séparés.
 
+## Priorité transversale — INFRA-AI
+
+**Workflow IA & outillage local : priorité avant les développements fonctionnels.** Ce chantier ne prend pas de numéro J et ne décale pas J0 à J13.
+
+Il met en place les règles agents, les outils locaux reproductibles, les rapports compacts, les validations et l'automatisation qualité. Claude reste responsable de la conception, du code et de l'analyse ; les scripts locaux exécutent les opérations déterministes. La qualité, les tests et la revue ne sont jamais sacrifiés pour économiser des tokens.
+
+- [Roadmap INFRA-AI](docs/ai-workflow/ROADMAP.md)
+- [Contrat des outils locaux](docs/ai-workflow/LOCAL_TOOLING.md)
+- [Scripts disponibles](scripts/ai-tools/README.md)
+
+Les phases A0 et A1 sont prioritaires. Les développements fonctionnels peuvent faire l'objet d'une exception explicite pour une correction urgente ou une exploration isolée.
+
 ## Principes
+
 - Le dépôt et ses données versionnées restent la source de vérité.
 - Une spécification n'est pas une fonction implémentée.
 - Un jalon n'est terminé qu'après critères vérifiables, revue et validation explicite du propriétaire.
@@ -67,6 +80,7 @@ L'ancien J13 devient le nouveau J2. Les anciens J2 à J12 sont décalés de +1 ;
 Dans les références historiques, préciser « ancien Jx ». Les nouvelles PR/issues utilisent uniquement les identifiants actuels.
 
 ## Niveaux de validation
+
 - **Documenté** : sources, dimensions et règles décrites.
 - **CAO générée** : fichier produit de façon reproductible.
 - **Contrôle numérique** : solides, dimensions, collisions et maillages vérifiés.
