@@ -37,8 +37,6 @@ def audit_catalog(root: Path, catalog_dir: Path | None = None) -> dict:
     issues: list[dict] = []
     documents: list[tuple[Path, Any]] = []
     source_ids: set[str] = set()
-    references: list[tuple[str, str, str]] = []
-    identifiers: list[tuple[str, str, str]] = []
     yaml_errors = 0
 
     def add(severity: str, code: str, path: Path, node: str, message: str, target: str | None = None):
@@ -77,13 +75,6 @@ def audit_catalog(root: Path, catalog_dir: Path | None = None) -> dict:
                         # Les fiches de source peuvent être recopiées dans plusieurs
                         # fichiers pour documenter leur périmètre local.
                         source_ids.add(value)
-                if key == "source_ids" and isinstance(value, list):
-                    for ref in value:
-                        if isinstance(ref, str):
-                            references.append((relative, node, ref))
-                if key == "source_id" and isinstance(value, str) and node != "$":
-                    # Les déclarations sont retirées des références lors de la résolution.
-                    pass
                 if key.endswith("_mm") and value is not None:
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
                         add("error", "invalid-dimension", file, f"{node}.{key}",
@@ -92,19 +83,16 @@ def audit_catalog(root: Path, catalog_dir: Path | None = None) -> dict:
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 < value <= 360:
                         add("error", "invalid-angle", file, f"{node}.{key}",
                             "angle_deg doit être compris dans ]0, 360].")
-                if key == "geometry_status" and value not in GEOMETRY_STATES:
-                    add("warning", "unknown-geometry-status", file, f"{node}.{key}",
-                        "Statut géométrique non reconnu ; vérifier le vocabulaire contrôlé.", str(value))
+                if key == "geometry_status" and value is not None:
+                    if not isinstance(value, str) or value not in GEOMETRY_STATES:
+                        add("warning", "unknown-geometry-status", file, f"{node}.{key}",
+                            "Statut géométrique non reconnu ; vérifier le vocabulaire contrôlé.", str(value))
 
     declared = set(source_ids)
     for file, data in documents:
         if data is None:
             continue
-        relative = file.relative_to(root).as_posix()
-        declared_here = set()
         for node, mapping in _walk(data):
-            if isinstance(mapping.get("source_id"), str):
-                declared_here.add(mapping["source_id"])
             refs = mapping.get("source_ids")
             if isinstance(refs, list):
                 for ref in refs:
