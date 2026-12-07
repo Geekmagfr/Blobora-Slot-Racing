@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inventorie le dépôt sans modifier ses sources.
 
-Le rapport JSON est envoyé sur stdout, ou vers un fichier explicitement demandé.
+Le rapport JSON est envoyé sur stdout, ou vers un fichier sous <racine>/.local/.
 Aucune dépendance externe n'est nécessaire.
 """
 
@@ -95,7 +95,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        help="Chemin JSON de sortie. Sans cette option, le rapport est affiché.",
+        help="Chemin JSON de sortie, obligatoirement sous <racine>/.local/.",
     )
     args = parser.parse_args()
 
@@ -108,7 +108,21 @@ def main() -> int:
     rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
 
     if args.output:
-        output = args.output.expanduser().resolve()
+        local_dir = (root / ".local").resolve()
+        output = args.output.expanduser()
+        if not output.is_absolute():
+            output = root / output
+        output = output.resolve()
+
+        try:
+            output.relative_to(local_dir)
+        except ValueError:
+            print(
+                f"ERREUR: le rapport doit être écrit sous {local_dir}",
+                file=sys.stderr,
+            )
+            return 2
+
         try:
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(rendered, encoding="utf-8")
