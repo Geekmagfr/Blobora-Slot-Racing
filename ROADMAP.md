@@ -12,7 +12,7 @@ Il met en place les règles agents, les outils locaux reproductibles, les rappor
 - [Contrat des outils locaux](docs/ai-workflow/LOCAL_TOOLING.md)
 - [Scripts disponibles](scripts/ai-tools/README.md)
 
-Les phases A0 et A1 sont prioritaires. Les développements fonctionnels peuvent faire l'objet d'une exception explicite pour une correction urgente ou une exploration isolée.
+**A0 est réalisé :** règles communes, documentation, inventaire local, tests et garde-fou d'écriture dans `.local/`. La prochaine priorité est A1 : socle CLI partagé et validations documentaires. Les développements fonctionnels restent secondaires, sauf exception explicite pour une correction urgente ou une exploration isolée.
 
 ## Principes
 
@@ -41,7 +41,7 @@ Les phases A0 et A1 sont prioritaires. Les développements fonctionnels peuvent 
 | J12 | Gestion associative | Plateforme/Inventaire | À étudier |
 | J13 | Simulation et fonctions avancées | Simulation | À étudier |
 
-Aucun jalon applicatif n'est déclaré validé par cette réorganisation documentaire.
+Aucun jalon applicatif n'est déclaré validé par les travaux INFRA-AI.
 
 ## Roadmaps spécialisées
 

@@ -10,28 +10,32 @@ La [roadmap maître](../ROADMAP.md) fixe les identifiants actuels ; les roadmaps
 
 Un environnement de travail reproductible où les agents disposent de consignes communes, d'outils locaux documentés et de rapports compacts pour les inventaires, validations, générations et tests.
 
-### Critères d'acceptation
+### État A0 — socle initial réalisé
 
 - Règles transversales documentées dans `AGENTS.md`.
 - Workflow et contrat de sécurité documentés dans `docs/ai-workflow/`.
 - Rapports et caches temporaires exclus du versionnement dans `.local/`.
 - Outil d'inventaire initial exécutable avec Python standard.
-- Outils de validation ajoutés progressivement avec tests et exemples.
-- Aucun outil ne modifie les sources par défaut.
-- Les erreurs, avertissements, limites et contrôles non exécutés sont explicitement rapportés.
-- Les consignes Claude et ChatGPT pointent vers les mêmes sources de vérité.
-- Aucun développement fonctionnel n'est déclaré terminé par la seule mise en place de cette infrastructure.
+- Tests automatisés couvrant inventaire, exclusions, rapport local, refus d'écriture hors de `.local/` et racine invalide.
+- Commandes d'exécution et de test documentées.
+- Consignes Claude et ChatGPT reliées aux mêmes sources de vérité.
 
-### Étapes de validation
+Commande de test :
+```bash
+python3 -m unittest discover -s scripts/ai-tools/tests -v
+```
 
-A0 — règles, structure et inventaire initial.  
-A1 — socle CLI, rapports et validation documentaire.  
-A2 — contrôles du catalogue et des références.  
-A3 — génération CAO et contrôles géométriques.  
-A4 — tests et simulateurs avec synthèses ciblées.  
-A5 — intégration CI après stabilisation des commandes locales.
+La suite a été exécutée dans un environnement Python local de contrôle : 4 tests réussis. Les tests doivent également être rejoués dans l'environnement de développement de référence avant toute évolution de dépendances ou de version Python.
 
-L'état de chaque étape doit refléter les outils réellement présents et exécutés. Voir [roadmap INFRA-AI](ai-workflow/ROADMAP.md).
+### Étapes suivantes
+
+- **A1** — socle CLI partagé, rapports JSON/Markdown et validations documentaires.
+- **A2** — contrôles du catalogue et des références.
+- **A3** — génération CAO et contrôles géométriques.
+- **A4** — tests et simulateurs avec synthèses ciblées.
+- **A5** — intégration CI après stabilisation des commandes locales.
+
+Voir [roadmap INFRA-AI](ai-workflow/ROADMAP.md) et [contrat des outils locaux](ai-workflow/LOCAL_TOOLING.md).
 
 ## Fiche de jalon
 

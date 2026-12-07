@@ -4,7 +4,9 @@
 
 ## Priorité transversale : workflow IA & outillage local
 
-Avant les développements fonctionnels, le dépôt construit son atelier de développement reproductible : Claude conçoit, code et analyse ; les outils locaux exécutent les inventaires, générations et contrôles répétitifs. La réduction des tokens passe par des contextes ciblés et des rapports compacts, jamais par une baisse de qualité ou de couverture.
+Le socle initial **A0 est réalisé** : règles communes pour les agents, documentation du workflow, inventaire local testé et rapports isolés dans `.local/`. La priorité suivante est A1 : CLI commune et validations documentaires.
+
+Claude conçoit, code et analyse ; les outils locaux exécutent les inventaires, générations et contrôles répétitifs. La réduction des tokens passe par des contextes ciblés et des rapports compacts, jamais par une baisse de qualité ou de couverture.
 
 - [Roadmap INFRA-AI](docs/ai-workflow/ROADMAP.md) — priorité et phases de réalisation.
 - [Contrat des outils locaux](docs/ai-workflow/LOCAL_TOOLING.md) — sécurité, commandes et rapports.
