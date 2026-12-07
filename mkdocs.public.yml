@@ -1,0 +1,15 @@
+site_name: Blobora Slot Racing
+site_description: Le slot racing, du stock au circuit rêvé.
+docs_dir: hub/public
+site_dir: .local/hub-public
+strict: true
+theme:
+  name: mkdocs
+extra_css:
+  - assets/stylesheets/extra.css
+nav:
+  - Accueil: index.md
+  - Le projet: presentation.md
+  - Ce qu'on prépare: features.md
+  - Univers visuel: interface.md
+  - Journal de bord: changelog.md

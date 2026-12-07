@@ -54,3 +54,19 @@ Lire les instructions racine et la roadmap du domaine avant chaque tâche. Exami
 ## Licence
 
 Respecter les licences locales et celles des éventuels composants tiers. Ne pas ajouter de licence ou dépendance incompatible sans décision du propriétaire.
+
+
+## Project Hub — vitrine et documentation
+
+Le Project Hub devient la source éditoriale active : vitrine publique et documentation technique locale.
+
+```bash
+python3 -m pip install -r requirements-hub.txt
+python3 scripts/hub.py
+```
+
+- Prévisualisation : `python3 scripts/hub.py`
+- Validation : `python3 scripts/hub.py validate`
+- Build public : `python3 scripts/hub.py build-public`
+
+Les pages publiques sont dans `hub/public/`, les pages techniques dans `hub/internal/`. L'ancien site `site/` reste conservé en référence pendant la transition ; ne pas maintenir les contenus en parallèle.
