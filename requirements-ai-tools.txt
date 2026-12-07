@@ -1,0 +1,2 @@
+# Dépendances des outils locaux AI Tools (A2 catalogue).
+PyYAML>=6.0,<7.0

@@ -16,13 +16,13 @@ La réduction des tokens doit venir d'une meilleure sélection et synthèse du c
 | Phase | Priorité | Livrable | État |
 |---|---|---|---|
 | A0 | Immédiate | Règles agents, architecture documentaire, inventaire local testé | Terminé |
-| A1 | Haute | CLI commune, rapports JSON/Markdown, validation des liens Markdown internes | Implémenté dans cette PR ; exécution à confirmer dans l'environnement de référence |
-| A2 | Haute | Outils catalogue, références Carrera et cohérence des données | À réaliser |
+| A1 | Haute | CLI commune, rapports JSON/Markdown, validation des liens Markdown internes | Implémenté |
+| A2 | Haute | Audit YAML local du catalogue, cohérence des identifiants et références de sources | Implémenté dans cette PR ; exécution à confirmer dans l'environnement de référence |
 | A3 | Haute | Outillage CAO/maillage FreeCAD/STL | À réaliser |
 | A4 | Moyenne | Tests, simulateurs, rapports ciblés par domaine | À réaliser |
 | A5 | Moyenne | CI GitHub Actions et contrôles de PR | À réaliser |
 
-A1 fournit le point d'entrée commun et un premier validateur documentaire. Il ne prétend pas valider toutes les extensions Markdown ni les liens externes. Les phases A2 et A3 seront conçues après inspection des données et logiciels réellement présents.
+A1 fournit le point d'entrée commun et un premier validateur documentaire. A2 ajoute un audit structurel prudent : il ne modifie pas les sources, ne consulte pas le réseau et ne transforme pas les inconnues en erreurs.
 
 ## A0 — critères de sortie
 
@@ -46,6 +46,17 @@ A1 fournit le point d'entrée commun et un premier validateur documentaire. Il n
 - Tests automatisés couvrant cas valides, anomalies et garde-fous d'écriture.
 - Documentation des commandes, limites et codes de retour.
 
+## A2 — critères de sortie
+
+- Lecture YAML sûre via PyYAML déclaré comme dépendance dédiée.
+- Contrôle des fichiers YAML du catalogue et rapport exploitable par la CLI commune.
+- Détection des erreurs de syntaxe, identifiants dupliqués dans un fichier, références de sources absentes, dimensions incohérentes et angles invalides.
+- Les statuts unknown, approximate et incomplete restent acceptés.
+- Aucune réécriture automatique, fusion de doublons, inférence de dimension ou requête réseau.
+- Tests valides, invalides, historiques/ambigus et garde-fous de périmètre.
+- Guide de commande, limites, codes de retour et exemples.
+- Audit initial exécuté localement avant de déclarer A2 opérationnel.
+
 ## Livrables
 
 - Règles agents : AGENTS.md.
@@ -53,6 +64,7 @@ A1 fournit le point d'entrée commun et un premier validateur documentaire. Il n
 - Guide et commandes : scripts/ai-tools/README.md.
 - CLI : scripts/ai-tools/cli.py.
 - Validateur documentaire : scripts/ai-tools/validation/validate_docs.py.
+- Audit catalogue : scripts/ai-tools/catalog/audit_catalog.py.
 - Tests : scripts/ai-tools/tests/.
 
 ## Conditions de démarrage d'un développement fonctionnel
