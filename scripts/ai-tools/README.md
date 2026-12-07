@@ -2,11 +2,15 @@
 
 Outils déterministes destinés à réduire les opérations répétitives et le bruit dans le contexte des agents IA.
 
-## État
+## État du socle A0
 
-Le socle est en cours de construction. Les outils réellement disponibles sont listés ci-dessous ; une fonctionnalité simplement prévue ne doit pas être présentée comme implémentée.
+- Inventaire de dépôt disponible.
+- Tests automatisés du scanner disponibles.
+- Rapports JSON complets conservés dans `.local/`.
+- Aucun accès réseau ni dépendance tierce.
+- Aucun outil ne modifie les sources du dépôt.
 
-## Outils disponibles
+## Outil disponible
 
 | Domaine | Outil | Usage |
 |---|---|---|
@@ -20,30 +24,32 @@ Depuis la racine du dépôt :
 python3 scripts/ai-tools/inventory/scan_repository.py
 ```
 
-Pour écrire le rapport JSON dans le répertoire local ignoré par Git :
+Écrire un rapport local :
 
 ```bash
-python3 scripts/ai-tools/inventory/scan_repository.py --output .local/reports/repository-inventory.json
+python3 scripts/ai-tools/inventory/scan_repository.py \
+  --output .local/reports/repository-inventory.json
 ```
 
-Le script est en lecture seule sur le dépôt ; seul le chemin explicitement donné à `--output` est écrit.
+Pour éviter toute écriture accidentelle dans les sources, `--output` n'accepte que des chemins situés sous `.local/`. Le répertoire est ignoré par Git.
 
 ## Tests
 
-Les tests utilisent uniquement la bibliothèque standard :
+Python 3.10+ et bibliothèque standard uniquement :
 
 ```bash
 python3 -m unittest discover -s scripts/ai-tools/tests -v
 ```
 
-## Conventions
+Les tests couvrent l'ordre déterministe, l'exclusion des répertoires générés, la production d'un rapport, le refus d'écrire hors de `.local/` et les erreurs de racine.
+
+## Contrat commun
 
 - Python standard library en priorité.
-- Compatible avec Python 3.10+ (Python 3.11 fourni par Debian 12).
 - Pas de dépendance réseau.
-- Lecture seule par défaut.
-- Sortie JSON structurée ; rapports temporaires sous `.local/`.
-- Codes de retour documentés.
+- Lecture seule sur les sources.
+- Sortie JSON structurée ; détails temporaires sous `.local/`.
+- Codes de retour : `0` succès, `2` erreur d'utilisation ou d'exécution.
 - Aucun rapport temporaire ou cache dans Git.
 
 Voir [le contrat des outils locaux](../../docs/ai-workflow/LOCAL_TOOLING.md) et [la roadmap INFRA-AI](../../docs/ai-workflow/ROADMAP.md).
