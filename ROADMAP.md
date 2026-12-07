@@ -12,7 +12,7 @@ Il met en place les règles agents, les outils locaux reproductibles, les rappor
 - [Contrat des outils locaux](docs/ai-workflow/LOCAL_TOOLING.md)
 - [Scripts disponibles](scripts/ai-tools/README.md)
 
-**A0 est réalisé :** règles communes, documentation, inventaire local, tests et garde-fou d'écriture dans `.local/`. La prochaine priorité est A1 : socle CLI partagé et validations documentaires. Les développements fonctionnels restent secondaires, sauf exception explicite pour une correction urgente ou une exploration isolée.
+**A0 est réalisé. A1 est implémenté dans une PR en revue** : CLI commune, rapports JSON/Markdown et premier validateur de liens Markdown. La prochaine priorité après validation A1 sera A2 : contrôles du catalogue et des références Carrera. Les développements fonctionnels restent secondaires, sauf exception explicite pour une correction urgente ou une exploration isolée.
 
 ## Principes
 
@@ -47,14 +47,14 @@ Aucun jalon applicatif n'est déclaré validé par les travaux INFRA-AI.
 
 | Domaine | Roadmap |
 |---|---|
-| Plateforme | [docs/platform/ROADMAP.md](docs/platform/ROADMAP.md) |
-| Contrôle de piste | [docs/race-control/ROADMAP.md](docs/race-control/ROADMAP.md) |
-| Catalogue de rails | [docs/track-catalog/ROADMAP.md](docs/track-catalog/ROADMAP.md) |
-| Builder | [docs/track-builder/ROADMAP.md](docs/track-builder/ROADMAP.md) |
-| Châssis et voitures | [docs/car-chassis/ROADMAP.md](docs/car-chassis/ROADMAP.md) |
-| Pièces de piste | [docs/track-parts/ROADMAP.md](docs/track-parts/ROADMAP.md) |
-| Inventaire | [docs/inventory/ROADMAP.md](docs/inventory/ROADMAP.md) |
-| Simulation | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) |
+| Plateforme | docs/platform/ROADMAP.md |
+| Contrôle de piste | docs/race-control/ROADMAP.md |
+| Catalogue de rails | docs/track-catalog/ROADMAP.md |
+| Builder | docs/track-builder/ROADMAP.md |
+| Châssis et voitures | docs/car-chassis/ROADMAP.md |
+| Pièces de piste | docs/track-parts/ROADMAP.md |
+| Inventaire | docs/inventory/ROADMAP.md |
+| Simulation | docs/simulator/ROADMAP.md |
 
 ## Correspondance des identifiants
 

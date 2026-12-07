@@ -15,34 +15,45 @@ La réduction des tokens doit venir d'une meilleure sélection et synthèse du c
 
 | Phase | Priorité | Livrable | État |
 |---|---|---|---|
-| A0 | Immédiate | Règles agents, architecture documentaire, inventaire local testé | **Terminé dans cette PR** |
-| A1 | Haute | Socle CLI, rapports JSON/Markdown, validation des liens et documents | À réaliser |
+| A0 | Immédiate | Règles agents, architecture documentaire, inventaire local testé | Terminé |
+| A1 | Haute | CLI commune, rapports JSON/Markdown, validation des liens Markdown internes | Implémenté dans cette PR ; exécution à confirmer dans l'environnement de référence |
 | A2 | Haute | Outils catalogue, références Carrera et cohérence des données | À réaliser |
 | A3 | Haute | Outillage CAO/maillage FreeCAD/STL | À réaliser |
 | A4 | Moyenne | Tests, simulateurs, rapports ciblés par domaine | À réaliser |
 | A5 | Moyenne | CI GitHub Actions et contrôles de PR | À réaliser |
 
-A0 est un socle initial et volontairement minimal ; A1 étend le contrat aux validateurs documentaires et aux rapports communs. Les phases A2 et A3 seront conçues après inspection des données et logiciels réellement présents.
+A1 fournit le point d'entrée commun et un premier validateur documentaire. Il ne prétend pas valider toutes les extensions Markdown ni les liens externes. Les phases A2 et A3 seront conçues après inspection des données et logiciels réellement présents.
 
 ## A0 — critères de sortie
 
-- Règles transversales documentées dans `AGENTS.md`.
+- Règles transversales documentées dans AGENTS.md.
 - Consignes Claude et ChatGPT alignées sur les mêmes sources de vérité.
-- Workflow et contrat de sécurité documentés dans `docs/ai-workflow/`.
-- Répertoire `.local/` exclu du versionnement.
+- Workflow et contrat de sécurité documentés dans docs/ai-workflow/.
+- Répertoire .local/ exclu du versionnement.
 - Premier outil d'inventaire local, sans dépendance tierce.
-- Rapport JSON compact et reproductible.
-- Écriture des rapports limitée à `.local/`.
+- Écriture des rapports limitée à .local/.
 - Tests automatisés couvrant les cas nominaux et les erreurs.
-- Commandes d'exécution et de test documentées.
+
+## A1 — critères de sortie
+
+- CLI commune avec sous-commandes explicites et aide intégrée.
+- Commandes d'inventaire et de validation documentaire.
+- Résumé court par défaut ; JSON et Markdown à la demande.
+- Métadonnées de rapport : outil/version, date, commit si disponible, paramètres, compteurs et limites.
+- Écriture des rapports strictement limitée à .local/.
+- Validation des liens relatifs, cibles absentes et ancres Markdown/HTML.
+- Liens externes ignorés, sans requête réseau.
+- Tests automatisés couvrant cas valides, anomalies et garde-fous d'écriture.
+- Documentation des commandes, limites et codes de retour.
 
 ## Livrables
 
-- [Règles agents](../../AGENTS.md).
-- [Spécification des outils locaux](LOCAL_TOOLING.md).
-- [Guide et commandes des scripts](../../scripts/ai-tools/README.md).
-- [Scanner du dépôt](../../scripts/ai-tools/inventory/scan_repository.py).
-- Tests du scanner dans `scripts/ai-tools/tests/`.
+- Règles agents : AGENTS.md.
+- Contrat des outils : LOCAL_TOOLING.md.
+- Guide et commandes : scripts/ai-tools/README.md.
+- CLI : scripts/ai-tools/cli.py.
+- Validateur documentaire : scripts/ai-tools/validation/validate_docs.py.
+- Tests : scripts/ai-tools/tests/.
 
 ## Conditions de démarrage d'un développement fonctionnel
 

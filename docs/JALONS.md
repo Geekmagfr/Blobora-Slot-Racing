@@ -12,30 +12,39 @@ Un environnement de travail reproductible où les agents disposent de consignes 
 
 ### État A0 — socle initial réalisé
 
-- Règles transversales documentées dans `AGENTS.md`.
-- Workflow et contrat de sécurité documentés dans `docs/ai-workflow/`.
-- Rapports et caches temporaires exclus du versionnement dans `.local/`.
+- Règles transversales documentées dans AGENTS.md.
+- Workflow et contrat de sécurité documentés dans docs/ai-workflow/.
+- Rapports et caches temporaires exclus du versionnement dans .local/.
 - Outil d'inventaire initial exécutable avec Python standard.
-- Tests automatisés couvrant inventaire, exclusions, rapport local, refus d'écriture hors de `.local/` et racine invalide.
+- Tests automatisés couvrant inventaire, exclusions, rapport local, refus d'écriture hors de .local/ et racine invalide.
 - Commandes d'exécution et de test documentées.
-- Consignes Claude et ChatGPT reliées aux mêmes sources de vérité.
+
+### État A1 — CLI et validation documentaire implémentées
+
+- CLI commune dans scripts/ai-tools/cli.py.
+- Sous-commandes inventory et validate-docs.
+- Résumé court par défaut, rapports JSON et Markdown à la demande.
+- Validation des liens relatifs, des cibles locales et des ancres Markdown/HTML.
+- Aucun accès réseau ; liens externes ignorés.
+- Rapports limités à .local/.
+- Tests automatisés ajoutés pour les cas valides, anomalies et garde-fous.
 
 Commande de test :
-```bash
-python3 -m unittest discover -s scripts/ai-tools/tests -v
-```
 
-La suite a été exécutée dans un environnement Python local de contrôle : 4 tests réussis. Les tests doivent également être rejoués dans l'environnement de développement de référence avant toute évolution de dépendances ou de version Python.
+~~~bash
+python3 -m unittest discover -s scripts/ai-tools/tests -v
+~~~
+
+Les tests A1 doivent être exécutés dans l'environnement de référence avant de considérer la phase validée. La mise en place du code et la réussite des tests sont deux états distincts.
 
 ### Étapes suivantes
 
-- **A1** — socle CLI partagé, rapports JSON/Markdown et validations documentaires.
 - **A2** — contrôles du catalogue et des références.
 - **A3** — génération CAO et contrôles géométriques.
 - **A4** — tests et simulateurs avec synthèses ciblées.
 - **A5** — intégration CI après stabilisation des commandes locales.
 
-Voir [roadmap INFRA-AI](ai-workflow/ROADMAP.md) et [contrat des outils locaux](ai-workflow/LOCAL_TOOLING.md).
+Voir la [roadmap INFRA-AI](ai-workflow/ROADMAP.md) et le [contrat des outils locaux](ai-workflow/LOCAL_TOOLING.md).
 
 ## Fiche de jalon
 
@@ -80,7 +89,7 @@ Articles, catégories, quantités, état, références, compatibilités et empla
 
 ## J4 — Catalogue
 
-Préserver le registre. Périmètre exhaustif actif : plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION ; les voitures DIGITAL 132 sont à l'échelle 1:32. Voir [roadmap catalogue](track-catalog/ROADMAP.md).
+Préserver le registre. Périmètre exhaustif actif : plateforme physique Carrera 1:24, utilisée par DIGITAL 124, DIGITAL 132 et EVOLUTION ; les voitures DIGITAL 132 sont à l'échelle 1:32. Voir la roadmap catalogue.
 
 ## J5 à J13
 
