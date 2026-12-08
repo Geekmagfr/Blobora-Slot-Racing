@@ -36,4 +36,8 @@ L'agent reste responsable du raisonnement, de la conception, du code, de l'inter
 - Les outils sont non destructifs par défaut. Toute écriture dans les sources exige une option explicite et une confirmation du périmètre.
 - Ne jamais cacher un échec derrière un résumé « vert ».
 
+## CI et qualification des changements
+
+Suivre [la stratégie de validation continue](docs/CI-STRATEGY.md). Avant chaque PR, qualifier les changements : documentation, exemples/commandes, catalogue YAML/JSON, scripts, code, génération CAO ou PR mixte. Une PR rédactionnelle ne déclenche pas automatiquement les traitements FreeCAD, la génération géométrique ou les tests applicatifs. Les catalogues, schémas, scripts et exemples exécutables restent validés de manière ciblée. Distinguer contrôles numériques, simulation, prototype fabriqué et essais physiques ; aucun ne vaut preuve pour les autres. Une CI verte ne valide pas une décision d'architecture ou une dimension non mesurée. Rapporter les contrôles passés, échoués, ignorés, non applicables et manuels.
+
 Voir [la stratégie de workflow IA](docs/ai-workflow/ROADMAP.md) et [les outils locaux](docs/ai-workflow/LOCAL_TOOLING.md).
